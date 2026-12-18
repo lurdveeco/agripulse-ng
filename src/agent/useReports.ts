@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { placeById, KWARA_LGAS } from '../data/places'
-import { SAMPLES } from '../data/samples'
+import { SAMPLES, sampleById, type SampleId } from '../data/samples'
 import { sampleReports } from '../data/sampleReports'
 import { mergeReports, type RadarReport } from '../lib/radar'
 import { withTimeout } from '../lib/withTimeout'
@@ -18,6 +18,13 @@ const VISITED_KEY = 'agripulse.visited'
 const CHANNEL = 'agripulse-reports'
 const FRESH_MS = 8000
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+export interface SentReport {
+  /** The report id, or null when Supabase will assign it and Realtime delivers it */
+  id: string | null
+  disease: string
+  lga: string
+}
 
 type Msg = { type: 'insert'; report: RadarReport } | { type: 'visited'; id: string }
 
@@ -70,7 +77,8 @@ export interface ReportsApi {
   note: string | null
   addFromRun: (r: RunResult) => void
   markVisited: (id: string) => Promise<void>
-  simulate: () => Promise<void>
+  /** A report from "another phone" (random), or from the feature-phone USSD menu (given crop and LGA). */
+  simulate: (opts?: { sampleId?: SampleId; placeId?: string }) => Promise<SentReport>
 }
 
 export function useReports(onNew: (message: string) => void, offline: boolean): ReportsApi {
@@ -187,17 +195,18 @@ export function useReports(onNew: (message: string) => void, offline: boolean): 
   )
 
   /** A report "from a second phone": a real insert when live, a local one in Demo mode. */
-  const simulate = useCallback(async () => {
-    const sample = SAMPLES[Math.floor(Math.random() * SAMPLES.length)]
-    const place = KWARA_LGAS[Math.floor(Math.random() * KWARA_LGAS.length)]
-    const p = placeById(place.id)
+  const simulate = useCallback(async (opts?: { sampleId?: SampleId; placeId?: string }): Promise<SentReport> => {
+    const sample = sampleById(opts?.sampleId) ?? SAMPLES[Math.floor(Math.random() * SAMPLES.length)]
+    const p = placeById(opts?.placeId ?? KWARA_LGAS[Math.floor(Math.random() * KWARA_LGAS.length)].id)
+    const sent = { disease: sample.preset.disease, lga: p.name }
     if (supabaseConfigured && !offline) {
       const out = await withTimeout(
         (signal) => saveReportRemote({ crop: sample.crop, lga: p.name, state: p.state, lat: p.lat, lon: p.lon, note: '', preset: sample.preset }, signal),
         () => null,
       )
-      if (out.status === 'completed') return // Realtime delivers it, with the toast and ripple
-      setNote(`Fallback used: simulated on this device (${out.fallbackReason})`)
+      // Realtime delivers it, with the toast and ripple
+      if (out.status === 'completed' && out.value) return { ...sent, id: out.value.id }
+      setNote(`Fallback used: simulated on this device (${out.status === 'completed' ? 'no id returned' : out.fallbackReason})`)
     }
     const r: RadarReport = {
       id: `SIM-${Date.now().toString(36).toUpperCase().slice(-6)}`,
@@ -216,6 +225,7 @@ export function useReports(onNew: (message: string) => void, offline: boolean): 
     saveLocalReport(r)
     incoming(r, true)
     broadcast({ type: 'insert', report: r })
+    return { ...sent, id: r.id }
   }, [offline, incoming])
 
   return { reports, fresh, source, realtime, note, addFromRun, markVisited, simulate }

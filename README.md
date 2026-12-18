@@ -75,6 +75,14 @@ You do these steps yourself, in your own terminal. **Never paste keys into chat 
    anon / publishable key is designed to be public). Restart `npm run dev`. The header pill turns
    green: "Live: Gemini + Supabase".
 
+## Deploy the web app
+
+The app is a static site (`npm run build` → `dist/`), so any static host works. Page refreshes on
+`/officer` and `/build-log` are handled by `public/_redirects` (Netlify) and `vercel.json` (Vercel).
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the host's environment settings to go live;
+without them the deployed app runs in Demo mode. Never put `GEMINI_API_KEY` in the host settings:
+it lives only in Supabase secrets.
+
 ## How the backend works
 
 - **analyze-farm** (`supabase/functions/analyze-farm`): photo + crop + LGA + note → Gemini

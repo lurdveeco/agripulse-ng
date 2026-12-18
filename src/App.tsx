@@ -18,6 +18,7 @@ import { OfficerView } from './components/OfficerView'
 import { useReports } from './agent/useReports'
 import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { BuildLogPage } from './components/BuildLogPage'
+import { FeaturePhone } from './components/FeaturePhone'
 import { JudgeDemo } from './demo/JudgeDemo'
 import { t, type Lang } from './data/i18n'
 import { DEFAULT_PLACE_ID } from './data/places'
@@ -77,6 +78,11 @@ export default function App() {
   useEffect(() => {
     document.documentElement.lang = lang === 'pcm' ? 'en' : lang
   }, [lang])
+
+  useEffect(() => {
+    const page = location.pathname === '/officer' ? 'Extension officer · ' : location.pathname === '/build-log' ? 'How I built this · ' : ''
+    document.title = `${page}AgriPulse NG`
+  }, [location.pathname])
 
   const toggleTheme = () => {
     const next = !light
@@ -160,6 +166,7 @@ export default function App() {
             </section>
           )}
           <RadarCard api={reports} result={result} />
+          <FeaturePhone result={result} crop={form.crop} placeId={form.placeId} forceRainOn={form.forceRain} offline={offline} api={reports} />
         </div>
       </main>
 

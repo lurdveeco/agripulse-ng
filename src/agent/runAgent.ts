@@ -104,6 +104,20 @@ export interface RunResult {
   followupLocal: string
 }
 
+/** Selling hubs for a crop, priced per 100 kg bag, with transport from this place. */
+export function sellingHubs(place: Place, crop: Crop): Hub[] {
+  const econ = CROP_ECONOMICS[crop]
+  return SELLING_HUB_IDS.map((id) => {
+    const h = HUBS.find((x) => x.id === id)!
+    return {
+      id,
+      name: `${h.name.replace(' Agro-Input Zone', '')}, ${h.city}`,
+      pricePerBag: Math.round((econ.farmgatePerBag * HUB_PRICE_FACTOR[id]) / 100) * 100,
+      transportPerBag: transportPerBag(distanceKm(place, h)),
+    }
+  })
+}
+
 export const LOW_CONFIDENCE = 60
 export const SAVE_MIN_CONFIDENCE = 40
 export const LOW_CONF_THOUGHT = 'Low confidence — asking for a clearer photo and escalating to the LGA extension desk'
@@ -380,16 +394,7 @@ export async function runAgent(
     async () => {
       const inputHub =
         HUBS.find((h) => h.id === place.hubId) ?? nearest(place, HUBS) ?? HUBS[0]
-      const hubs: Hub[] = SELLING_HUB_IDS.map((id) => {
-        const h = HUBS.find((x) => x.id === id)!
-        return {
-          id,
-          name: `${h.name.replace(' Agro-Input Zone', '')}, ${h.city}`,
-          pricePerBag: Math.round((econ.farmgatePerBag * HUB_PRICE_FACTOR[id]) / 100) * 100,
-          transportPerBag: transportPerBag(distanceKm(place, h)),
-        }
-      })
-      const market = bestMarket(econ.farmgatePerBag, hubs, bags)
+      const market = bestMarket(econ.farmgatePerBag, sellingHubs(place, crop), bags)
       const best = market.hub
         ? `Best market: ${market.hub.name} → +${formatNaira(market.extraProfit)} for ${bags} bags`
         : 'Best market: sell at the farmgate (no hub pays more after transport)'

@@ -1,9 +1,9 @@
 {
-  "passed": 184,
+  "passed": 192,
   "failed": 0,
-  "total": 184,
-  "test_files": 22,
-  "ran_at": "2026-12-18T13:33:31.153Z",
+  "total": 192,
+  "test_files": 23,
+  "ran_at": "2026-12-18T13:42:51.586Z",
   "tool": "vitest",
   "files": [
     {
@@ -99,6 +99,11 @@
     {
       "file": "sprayWindow.test.ts",
       "passed": 16,
+      "failed": 0
+    },
+    {
+      "file": "ussd.test.ts",
+      "passed": 8,
       "failed": 0
     },
     {
