@@ -9,7 +9,7 @@
  *  - rain ≥ 40% within 3 h → "Rain risk — re-planning" + a second
  *    find_spray_window call that returns the next safe 2-hour window
  *
- * Every external call goes through withTimeout (8 s, labelled fallback, F3).
+ * Every external call goes through withTimeout (8 s, 30 s for Gemini photos, labelled fallback, F3).
  */
 import { CROP_ECONOMICS, DEFAULT_BAGS_TO_SELL, HUB_PRICE_FACTOR, LABOUR_PER_KNAPSACK, transportPerBag, type Crop } from '../data/crops'
 import { HUBS, SELLING_HUB_IDS, placeById, type HubPlace, type Place } from '../data/places'
@@ -23,7 +23,7 @@ import { forceRain, seasonalForecast, type Forecast } from '../lib/openMeteo'
 import { costOfInaction, cropValue, labourCost, returnOnSpend, timingSaving, type ReturnOnSpend } from '../lib/savings'
 import { addHoursLocal, findSprayWindow, formatWindowLabel, maxRainAhead, planSpray, type SprayPlan, type SprayWindow } from '../lib/sprayWindow'
 import { fallbackDiagnosis, validateDiagnosis, type Diagnosis, type Treatment } from '../lib/validateDiagnosis'
-import { withTimeout } from '../lib/withTimeout'
+import { GEMINI_STEP_TIMEOUT_MS, withTimeout } from '../lib/withTimeout'
 import { analyzeLeafRemote, fetchForecast, fetchReportsRemote, saveFollowup, saveLocalReport, saveReportRemote, supabaseConfigured } from './services'
 import { formatDay, lagosNowLocal, prefersReducedMotion } from './time'
 
@@ -251,7 +251,7 @@ export async function runAgent(
       const out = await withTimeout(
         (signal) => analyzeLeafRemote({ imageDataUrl: input.photoDataUrl!, ...placeArgs }, signal),
         () => null,
-        { forceFallback: input.offline },
+        { forceFallback: input.offline, timeoutMs: GEMINI_STEP_TIMEOUT_MS },
       )
       if (out.status === 'fallback' || out.value === null) {
         return { value: fallbackDiagnosis(), observation: '', fallbackReason: out.fallbackReason }

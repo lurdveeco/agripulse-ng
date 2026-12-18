@@ -19,8 +19,12 @@ import {
   type LabelRead,
 } from './gemini.ts'
 
-/** Server-side Gemini budget: below the browser's 8 s so a structured fallback still arrives. */
-export const GEMINI_TIMEOUT_MS = 7000
+/**
+ * Server-side Gemini budget. A real leaf photo with the full schema (4 languages,
+ * lesion boxes) takes 8-15 s, so 7 s always fell back. Kept below the browser's
+ * GEMINI_STEP_TIMEOUT_MS (30 s) so a structured fallback still arrives.
+ */
+export const GEMINI_TIMEOUT_MS = 25_000
 export const SAVE_MIN_CONFIDENCE = 40
 export const MAX_IMAGE_CHARS = 3_000_000
 

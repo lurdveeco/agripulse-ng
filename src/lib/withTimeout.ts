@@ -5,6 +5,8 @@
  */
 
 export const DEFAULT_TIMEOUT_MS = 8000
+/** Gemini Vision steps: the server gives Gemini 25 s, so the browser waits a little longer. */
+export const GEMINI_STEP_TIMEOUT_MS = 30_000
 
 export type StepStatus = 'completed' | 'fallback'
 

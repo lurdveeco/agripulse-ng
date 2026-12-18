@@ -4,7 +4,7 @@ import type { RunResult } from '../agent/runAgent'
 import { readLabelRemote } from '../agent/services'
 import { concentrationFrom, sampleLabels } from '../data/sampleLabels'
 import { checkLabel, type LabelCheckResult, type LabelFields, type LabelVerdict } from '../lib/labelCheck'
-import { withTimeout } from '../lib/withTimeout'
+import { GEMINI_STEP_TIMEOUT_MS, withTimeout } from '../lib/withTimeout'
 import { downscaleImage } from '../utils/image'
 
 const VERDICT: Record<LabelVerdict, { text: string; cls: string; Icon: typeof CheckCircle2 }> = {
@@ -60,6 +60,7 @@ export function LabelGuard({ r }: { r: RunResult }) {
       const img = await downscaleImage(file, 1024)
       const out = await withTimeout((signal) => readLabelRemote(img.dataUrl, recommended, signal), () => null as LabelFields | null, {
         forceFallback: r.input.offline,
+        timeoutMs: GEMINI_STEP_TIMEOUT_MS,
       })
       setScan({
         imageUrl: img.dataUrl,
