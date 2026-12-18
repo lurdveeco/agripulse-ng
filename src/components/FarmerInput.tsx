@@ -59,15 +59,21 @@ export function FarmerInput({ form, onChange, lang, running, onRun }: Props) {
   async function handleFile(file: File | undefined) {
     if (!file) return
     setPhotoError(null)
-    if (!file.type.startsWith('image/')) {
-      setPhotoError('That file is not an image. Please choose a photo.')
+    // Windows often gives no type for .jfif/.heic files, so trust the extension too and let the decoder decide.
+    const looksLikeImage = file.type.startsWith('image/') || /\.(jpe?g|jfif|pjpeg|pjp|png|webp|gif|bmp|avif|heic|heif)$/i.test(file.name)
+    if (!looksLikeImage) {
+      setPhotoError('That file is not an image. Please choose a photo (JPG, PNG or WebP).')
       return
     }
     try {
       const { dataUrl, w, h } = await downscaleImage(file, 1024)
       onChange({ photoDataUrl: dataUrl, photoSize: { w, h }, sampleId: null })
     } catch {
-      setPhotoError('Could not read that photo. Try another one.')
+      setPhotoError(
+        /\.(heic|heif)$/i.test(file.name) || /heic|heif/i.test(file.type)
+          ? 'This browser cannot open HEIC (iPhone) photos. Please save it as JPG, or take the photo with "Take photo".'
+          : 'Could not read that photo. Try another one (JPG, PNG or WebP).',
+      )
     }
   }
 
@@ -131,7 +137,17 @@ export function FarmerInput({ form, onChange, lang, running, onRun }: Props) {
           setDragOver(false)
           void handleFile(e.dataTransfer.files?.[0])
         }}
-        className={`relative grid min-h-36 place-items-center overflow-hidden rounded-xl border-2 border-dashed p-3 text-center transition-colors ${
+        role="button"
+        tabIndex={0}
+        aria-label="Choose a leaf photo"
+        onClick={() => fileRef.current?.click()}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            fileRef.current?.click()
+          }
+        }}
+        className={`relative grid min-h-36 cursor-pointer place-items-center overflow-hidden rounded-xl border-2 border-dashed p-3 text-center transition-colors ${
           dragOver ? 'border-emerald bg-emerald/10' : 'border-emerald/30'
         }`}
       >
@@ -140,7 +156,7 @@ export function FarmerInput({ form, onChange, lang, running, onRun }: Props) {
         ) : (
           <div className="text-sm text-ink-muted">
             <ImagePlus className="mx-auto mb-1 size-7 text-emerald" aria-hidden />
-            Drag a leaf photo here
+            Drag a leaf photo here, or tap to choose
           </div>
         )}
       </div>
