@@ -1,0 +1,7 @@
+{
+  "image": "my-maize-leaf-01.jpg",
+  "expected": "Fall Armyworm",
+  "agent_answer": "Fall Armyworm",
+  "correct": true,
+  "confidence": 88
+}

@@ -9,6 +9,9 @@ interface Props {
   mode: ServiceMode
   light: boolean
   onTheme: () => void
+  onDemo: () => void
+  onBuildLog: () => void
+  demoRunning: boolean
 }
 
 const PILL: Record<ServiceMode, { text: string; cls: string }> = {
@@ -17,7 +20,7 @@ const PILL: Record<ServiceMode, { text: string; cls: string }> = {
   offline: { text: 'Offline demo', cls: 'bg-gold/15 text-gold ring-gold/40' },
 }
 
-export function Header({ lang, onLang, mode, light, onTheme }: Props) {
+export function Header({ lang, onLang, mode, light, onTheme, onDemo, onBuildLog, demoRunning }: Props) {
   const pill = PILL[mode]
   return (
     <header className="header-glow px-4 pt-5 pb-6 sm:px-6">
@@ -59,9 +62,9 @@ export function Header({ lang, onLang, mode, light, onTheme }: Props) {
 
           <button
             type="button"
-            className="tap glass inline-flex items-center gap-1.5 rounded-xl px-3 text-sm opacity-60"
-            title="Build log page arrives in Phase 6"
-            disabled
+            onClick={onBuildLog}
+            className="tap glass inline-flex items-center gap-1.5 rounded-xl px-3 text-sm"
+            aria-label="How I built this"
           >
             <BookOpen className="size-4" aria-hidden />
             <span className="hidden sm:inline">How I built this</span>
@@ -69,9 +72,9 @@ export function Header({ lang, onLang, mode, light, onTheme }: Props) {
 
           <button
             type="button"
-            className="tap inline-flex items-center gap-1.5 rounded-xl bg-gold px-3 text-sm font-bold text-slate-botanical opacity-60 shadow-[0_0_20px_rgba(245,158,11,0.35)]"
-            title="Judge Demo arrives in Phase 6"
-            disabled
+            onClick={onDemo}
+            disabled={demoRunning}
+            className="tap inline-flex items-center gap-1.5 rounded-xl bg-gold px-3 text-sm font-bold text-slate-botanical shadow-[0_0_20px_rgba(245,158,11,0.35)] transition hover:brightness-110 disabled:opacity-60"
           >
             <Play className="size-4" aria-hidden />
             <span>60-sec Judge Demo</span>

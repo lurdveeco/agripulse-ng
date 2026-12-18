@@ -132,7 +132,7 @@ export function Academy({ r, lang }: { r: RunResult; lang: Lang }) {
         <div className="flex gap-2" aria-hidden>
           {lessons.map((l, i) => <span key={l.id} className={`size-2 rounded-full ${i === index ? 'bg-emerald' : 'bg-emerald/25'}`} />)}
         </div>
-        <button type="button" onClick={() => go(Math.min(lessons.length - 1, index + 1))} disabled={index === lessons.length - 1} aria-label="Next lesson" className="tap grid place-items-center rounded-xl disabled:opacity-30">
+        <button type="button" onClick={() => go(Math.min(lessons.length - 1, index + 1))} disabled={index === lessons.length - 1} aria-label="Next lesson" data-demo="lesson-next" className="tap grid place-items-center rounded-xl disabled:opacity-30">
           <ChevronRight className="size-5" aria-hidden />
         </button>
       </div>
@@ -154,6 +154,7 @@ export function Academy({ r, lang }: { r: RunResult; lang: Lang }) {
                       <input
                         type="radio"
                         name={`quiz-${qi}`}
+                        data-demo={oi === q.answer ? 'quiz-right' : undefined}
                         checked={chosen}
                         onChange={() => {
                           setChecked(false)
@@ -172,7 +173,7 @@ export function Academy({ r, lang }: { r: RunResult; lang: Lang }) {
           </li>
         ))}
       </ol>
-      <button type="button" onClick={check} disabled={answers.some((a) => a === null)} className="tap mt-3 w-full rounded-xl bg-emerald px-3 text-sm font-bold text-slate-botanical disabled:opacity-50">
+      <button type="button" data-demo="quiz-check" onClick={check} disabled={answers.some((a) => a === null)} className="tap mt-3 w-full rounded-xl bg-emerald px-3 text-sm font-bold text-slate-botanical disabled:opacity-50">
         {ui('check')}
       </button>
       {checked && (

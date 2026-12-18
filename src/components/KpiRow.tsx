@@ -39,7 +39,7 @@ export function KpiRow({ r }: { r: RunResult }) {
   const m = r.money
   const { roi } = m
   return (
-    <section aria-label="Wealth KPIs">
+    <section id="kpi" aria-label="Wealth KPIs" className="scroll-mt-4">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <Tile
           icon={<Clock className="size-5" aria-hidden />}

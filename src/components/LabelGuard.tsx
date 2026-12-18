@@ -95,7 +95,7 @@ export function LabelGuard({ r }: { r: RunResult }) {
         <button type="button" onClick={() => pickSample('good')} className="tap glass inline-flex items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold">
           <ScanLine className="size-4 text-emerald" aria-hidden /> Sample: good label
         </button>
-        <button type="button" onClick={() => pickSample('expired')} className="tap glass inline-flex items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold">
+        <button type="button" data-demo="label-expired" onClick={() => pickSample('expired')} className="tap glass inline-flex items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold">
           <ScanLine className="size-4 text-gold" aria-hidden /> Sample: expired label
         </button>
       </div>

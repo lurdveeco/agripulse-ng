@@ -1,9 +1,9 @@
 {
-  "passed": 173,
+  "passed": 184,
   "failed": 0,
-  "total": 173,
-  "test_files": 19,
-  "ran_at": "2026-12-18T13:21:19.224Z",
+  "total": 184,
+  "test_files": 22,
+  "ran_at": "2026-12-18T13:33:31.153Z",
   "tool": "vitest",
   "files": [
     {
@@ -19,6 +19,16 @@
     {
       "file": "samples.test.ts",
       "passed": 10,
+      "failed": 0
+    },
+    {
+      "file": "script.test.ts",
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "file": "buildLog.test.ts",
+      "passed": 5,
       "failed": 0
     },
     {
@@ -54,6 +64,11 @@
     {
       "file": "openMeteo.test.ts",
       "passed": 5,
+      "failed": 0
+    },
+    {
+      "file": "phoneUrl.test.ts",
+      "passed": 3,
       "failed": 0
     },
     {

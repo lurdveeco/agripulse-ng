@@ -16,7 +16,9 @@ import { Academy } from './components/Academy'
 import { RadarCard } from './components/RadarCard'
 import { OfficerView } from './components/OfficerView'
 import { useReports } from './agent/useReports'
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { BuildLogPage } from './components/BuildLogPage'
+import { JudgeDemo } from './demo/JudgeDemo'
 import { t, type Lang } from './data/i18n'
 import { DEFAULT_PLACE_ID } from './data/places'
 import { useTripleKey } from './utils/hooks'
@@ -42,6 +44,15 @@ export default function App() {
   const [running, setRunning] = useState(false)
   const [toast, setToast] = useState<string | null>(null)
   const handleRef = useRef<RunHandle | null>(null)
+  const [demo, setDemo] = useState(false)
+  const navigate = useNavigate()
+  const location = useLocation()
+
+  const startDemo = () => {
+    if (location.pathname !== '/') navigate('/')
+    window.scrollTo({ top: 0 })
+    setDemo(true)
+  }
 
   const mode: ServiceMode = offline ? 'offline' : supabaseConfigured ? 'live' : 'demo'
 
@@ -101,10 +112,20 @@ export default function App() {
 
   return (
     <div className="min-h-dvh bg-surface text-ink">
-      <Header lang={lang} onLang={setLang} mode={mode} light={light} onTheme={toggleTheme} />
+      <Header
+        lang={lang}
+        onLang={setLang}
+        mode={mode}
+        light={light}
+        onTheme={toggleTheme}
+        onDemo={startDemo}
+        onBuildLog={() => navigate('/build-log')}
+        demoRunning={demo}
+      />
 
       <Routes>
         <Route path="/officer" element={<OfficerView api={reports} />} />
+        <Route path="/build-log" element={<BuildLogPage />} />
         <Route
           path="*"
           element={
@@ -146,6 +167,7 @@ export default function App() {
       <div className="fixed inset-x-0 bottom-0 z-20 border-t border-emerald/20 bg-surface/90 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
         <button
           type="button"
+          data-demo="run"
           onClick={run}
           disabled={running}
           className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald text-base font-bold text-slate-botanical shadow-[0_0_30px_rgba(16,185,129,0.4)] disabled:opacity-70"
@@ -159,8 +181,10 @@ export default function App() {
         />
       </Routes>
 
+      {demo && <JudgeDemo onClose={() => setDemo(false)} />}
+
       {toast && (
-        <div className="fixed inset-x-0 bottom-24 z-30 flex justify-center px-3 lg:bottom-6" role="status">
+        <div className={`fixed inset-x-0 z-[60] flex justify-center px-3 ${demo ? 'top-4' : 'bottom-24 lg:bottom-6'}`} role="status">
           <div className="glass rounded-xl bg-surface/95 px-4 py-3 text-sm font-semibold shadow-lg">{toast}</div>
         </div>
       )}

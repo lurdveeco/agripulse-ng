@@ -136,7 +136,7 @@ export function RadarCard({ api, result }: { api: ReportsApi; result: RunResult 
       </div>
 
       {result && (
-        <div className="mt-4 rounded-xl border border-emerald/30 bg-emerald/5 p-3 text-sm" aria-label="Routing receipt">
+        <div data-demo="receipt" className="mt-4 rounded-xl border border-emerald/30 bg-emerald/5 p-3 text-sm" aria-label="Routing receipt">
           <p className="mb-1 flex items-center gap-1 font-semibold"><ClipboardList className="size-4 text-emerald" aria-hidden /> Routing receipt</p>
           <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
             <dt className="text-ink-muted">Report ID</dt><dd className="naira break-all">{result.report.id}</dd>
@@ -162,7 +162,7 @@ export function RadarCard({ api, result }: { api: ReportsApi; result: RunResult 
       </ul>
 
       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-        <button type="button" onClick={() => void api.simulate()} className="tap glass inline-flex items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold">
+        <button type="button" data-demo="simulate" onClick={() => void api.simulate()} className="tap glass inline-flex items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold">
           <Smartphone className="size-4 text-emerald" aria-hidden /> Simulate a report from another phone
         </button>
         <Link to="/officer" className="tap glass inline-flex items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold">

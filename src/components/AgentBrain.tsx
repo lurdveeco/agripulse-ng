@@ -69,7 +69,7 @@ export function AgentBrain({ steps, lang, canReplay, running, onReplay }: Props)
           const st = STATUS[s.status]
           const last = i === steps.length - 1
           return (
-            <li key={s.key} className="relative flex gap-3 pb-4 last:pb-0">
+            <li key={s.key} data-step={s.key} className="relative flex gap-3 pb-4 last:pb-0">
               {!last && <span className="absolute top-7 left-3 h-[calc(100%-1.5rem)] w-px bg-emerald/25" aria-hidden />}
               <div className="shrink-0 pt-0.5">
                 <Dot status={s.status} />

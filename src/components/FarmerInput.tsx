@@ -171,6 +171,7 @@ export function FarmerInput({ form, onChange, lang, running, onRun }: Props) {
             <button
               key={s.id}
               type="button"
+              data-demo={`sample-${s.id}`}
               onClick={() => onChange({ sampleId: s.id, crop: s.crop, photoDataUrl: null, photoSize: undefined })}
               aria-pressed={active}
               className={`tap flex flex-col items-center gap-1 rounded-xl border p-1.5 text-center text-[11px] leading-tight font-semibold transition ${
@@ -270,13 +271,14 @@ export function FarmerInput({ form, onChange, lang, running, onRun }: Props) {
 
       {/* Demo control */}
       <label className="tap mt-4 flex cursor-pointer items-center gap-3 rounded-xl border border-gold/30 bg-gold/5 px-3 text-sm">
-        <input type="checkbox" checked={form.forceRain} onChange={(e) => onChange({ forceRain: e.target.checked })} className="size-5 accent-[#F59E0B]" />
+        <input type="checkbox" data-demo="force-rain" checked={form.forceRain} onChange={(e) => onChange({ forceRain: e.target.checked })} className="size-5 accent-[#F59E0B]" />
         <CloudRain className="size-4 text-gold" aria-hidden />
         <span>Demo: force rain in the next 3 h</span>
       </label>
 
       <button
         type="button"
+        data-demo="run"
         onClick={onRun}
         disabled={running}
         className="mt-4 hidden min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald text-base font-bold text-slate-botanical shadow-[0_0_30px_rgba(16,185,129,0.4)] transition hover:brightness-110 disabled:opacity-70 lg:flex"

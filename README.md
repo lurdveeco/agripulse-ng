@@ -20,6 +20,10 @@ To demo a "second phone" with no keys, open the app in two tabs and press "Simul
 another phone": the new report appears on both radars with a toast. With Supabase connected, the
 report is a real insert delivered by Realtime to every phone.
 
+The gold "60-sec Judge Demo" button plays a timed script that clicks through the real app (Pause, Skip,
+Esc to close). "How I built this" (/build-log) shows `src/data/buildLog.json`, `testResults.json`
+(refresh it with `npm run test:record`) and `evalResults.json`; each has a template row to copy.
+
 Other commands:
 
 | Command | What it does |

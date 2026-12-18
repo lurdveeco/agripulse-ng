@@ -134,6 +134,15 @@ textarea {
   }
 }
 
+/* F6 Judge Demo: the card the demo is talking about */
+.demo-spot {
+  outline: 3px solid #f59e0b;
+  outline-offset: 4px;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.12), 0 0 40px rgba(245, 158, 11, 0.35);
+  transition: outline-color 0.3s, box-shadow 0.3s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

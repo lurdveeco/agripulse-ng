@@ -10,7 +10,8 @@ import { useElementSize } from '../utils/hooks'
 function LesionImage({ src, lesions }: { src: string; lesions: Lesion[] }) {
   const { ref, w, h } = useElementSize<HTMLDivElement>()
   return (
-    <div ref={ref} className="relative overflow-hidden rounded-xl">
+    // self-start: in a grid row the wrapper must not stretch taller than the photo, or the boxes drift below it.
+    <div ref={ref} className="relative self-start overflow-hidden rounded-xl">
       <img src={src} alt="Leaf with the areas the AI looked at outlined" className="block h-auto w-full" />
       {w > 0 &&
         lesions.map((l, i) => {

@@ -51,6 +51,7 @@ export function PlanCard({ r, uiLang }: { r: RunResult; uiLang: Lang }) {
           <button
             key={t.id}
             role="tab"
+            data-demo={`plan-tab-${t.id}`}
             aria-selected={lang === t.id}
             onClick={() => {
               stopSpeaking()
@@ -78,7 +79,7 @@ export function PlanCard({ r, uiLang }: { r: RunResult; uiLang: Lang }) {
         <a href={whatsappLink(text)} target="_blank" rel="noopener noreferrer" className="tap inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-3 text-sm font-bold text-slate-botanical">
           <MessageCircle className="size-4" aria-hidden /> Open WhatsApp
         </a>
-        <button type="button" onClick={readAloud} aria-pressed={speaking} className="tap glass inline-flex items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold">
+        <button type="button" data-demo="read-aloud" onClick={readAloud} aria-pressed={speaking} className="tap glass inline-flex items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold">
           {speaking ? <Square className="size-4 text-critical" aria-hidden /> : <Volume2 className="size-4 text-emerald" aria-hidden />}
           {speaking ? 'Stop' : 'Read aloud'}
         </button>
