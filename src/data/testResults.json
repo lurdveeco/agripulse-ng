@@ -1,9 +1,9 @@
 {
-  "passed": 192,
+  "passed": 199,
   "failed": 0,
-  "total": 192,
-  "test_files": 23,
-  "ran_at": "2026-12-18T13:42:51.586Z",
+  "total": 199,
+  "test_files": 24,
+  "ran_at": "2026-12-18T15:25:28.022Z",
   "tool": "vitest",
   "files": [
     {
@@ -74,6 +74,11 @@
     {
       "file": "plan.test.ts",
       "passed": 15,
+      "failed": 0
+    },
+    {
+      "file": "publicConfig.test.ts",
+      "passed": 7,
       "failed": 0
     },
     {

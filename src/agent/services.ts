@@ -8,9 +8,13 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js'
 import { openMeteoUrl, parseOpenMeteo, type Forecast } from '../lib/openMeteo'
 import type { LabelFields } from '../lib/labelCheck'
 import type { OutbreakReport } from '../data/sampleReports'
+import { pickSupabaseConfig } from '../lib/publicConfig'
 
-const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
+// Public by design; env values override only with a browser-safe key (see publicConfig.ts).
+const { url: SUPABASE_URL, key: SUPABASE_ANON_KEY } = pickSupabaseConfig(
+  import.meta.env.VITE_SUPABASE_URL as string | undefined,
+  import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined,
+)
 
 export const supabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY)
 
