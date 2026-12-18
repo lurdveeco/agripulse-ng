@@ -61,7 +61,7 @@ You do these steps yourself, in your own terminal. **Never paste keys into chat 
 4. **Store the Gemini key as a server-side secret** (it never reaches the browser):
 
    ```powershell
-   npx supabase secrets set GEMINI_API_KEY=your-key GEMINI_MODEL=gemini-2.5-flash
+   npx supabase secrets set GEMINI_API_KEY=your-key GEMINI_MODEL=gemini-3.1-flash-lite
    ```
 
 5. **Deploy the Edge Functions**:
@@ -95,7 +95,7 @@ it lives only in Supabase secrets.
 - **mark-visited**: sets a report's status to `visited`. **Demo only: it has no authentication in
   this prototype**, so anyone with the URL can mark a report visited. A real deployment needs
   extension-officer sign-in.
-- The model name comes from the `GEMINI_MODEL` secret (default `gemini-2.5-flash`); the key from
+- The model name comes from the `GEMINI_MODEL` secret (code default `gemini-2.5-flash`, but Google no longer offers it to new keys, so set `gemini-3.1-flash-lite`: about 4 s per diagnosis in testing); the key from
   `GEMINI_API_KEY`, server-side only.
 
 ### Data and privacy
