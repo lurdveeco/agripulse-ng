@@ -51,9 +51,12 @@ export const SPRAY_RULES = {
   windMarginalKmh: 15,
   tempUnsafeC: 34,
   tempMarginalC: 31,
-  /** Night is hour < nightEndHour or hour >= nightStartHour */
+  /**
+   * Night is hour < nightEndHour or hour >= nightStartHour.
+   * Ilorin sunrise in December is about 06:45, so 06:00 is still dark.
+   */
   nightStartHour: 19,
-  nightEndHour: 6,
+  nightEndHour: 7,
 } as const
 
 /** Local hour (0–23) from "YYYY-MM-DDTHH:mm". */

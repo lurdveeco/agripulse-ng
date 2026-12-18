@@ -1,20 +1,58 @@
-import { useState } from 'react'
-import { Leaf, Moon, Sun, CheckCircle2, Sprout } from 'lucide-react'
-import { formatNaira, formatNairaSigned, PRICE_LABEL } from './lib/format'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Play, Sprout } from 'lucide-react'
+import { initialSteps, runAgent, type AgentStep, type RunHandle, type RunResult } from './agent/runAgent'
+import { supabaseConfigured } from './agent/services'
+import { AgentBrain } from './components/AgentBrain'
+import { CureTabs } from './components/CureTabs'
+import { DiagnosisCard } from './components/DiagnosisCard'
+import { FarmerInput, type FarmerForm } from './components/FarmerInput'
+import { Header, type ServiceMode } from './components/Header'
+import { KpiRow } from './components/KpiRow'
+import { SprayPlanner } from './components/SprayPlanner'
+import { t, type Lang } from './data/i18n'
+import { DEFAULT_PLACE_ID } from './data/places'
+import { useTripleKey } from './utils/hooks'
 
-/**
- * Phase 0 shell: proves the design tokens, fonts, icons, light/dark switch
- * and ₦ formatter work. The real header and columns arrive in Phase 2.
- */
-const SWATCHES = [
-  { name: 'Emerald', hex: '#10B981', cls: 'bg-emerald' },
-  { name: 'Forest', hex: '#14532D', cls: 'bg-forest' },
-  { name: 'Harvest gold', hex: '#F59E0B', cls: 'bg-gold' },
-  { name: 'Critical', hex: '#EF4444', cls: 'bg-critical' },
-]
+const DEFAULT_FORM: FarmerForm = {
+  sampleId: 'maize-faw',
+  photoDataUrl: null,
+  note: '',
+  crop: 'Maize',
+  farmSize: 1,
+  unit: 'acres',
+  placeId: DEFAULT_PLACE_ID,
+  forceRain: false,
+}
 
 export default function App() {
+  const [lang, setLang] = useState<Lang>('en')
   const [light, setLight] = useState(false)
+  const [form, setForm] = useState<FarmerForm>(DEFAULT_FORM)
+  const [offline, setOffline] = useState(false)
+  const [steps, setSteps] = useState<AgentStep[]>(initialSteps)
+  const [result, setResult] = useState<RunResult | null>(null)
+  const [running, setRunning] = useState(false)
+  const [toast, setToast] = useState<string | null>(null)
+  const handleRef = useRef<RunHandle | null>(null)
+
+  const mode: ServiceMode = offline ? 'offline' : supabaseConfigured ? 'live' : 'demo'
+
+  const showToast = useCallback((msg: string) => {
+    setToast(msg)
+    window.setTimeout(() => setToast(null), 2800)
+  }, [])
+
+  // F3: press D three times to toggle the Offline demo switch
+  useTripleKey('d', () => {
+    setOffline((o) => {
+      showToast(o ? 'Offline demo OFF: live calls enabled' : 'Offline demo ON: every step uses its fallback')
+      return !o
+    })
+  })
+
+  useEffect(() => {
+    document.documentElement.lang = lang === 'pcm' ? 'en' : lang
+  }, [lang])
 
   const toggleTheme = () => {
     const next = !light
@@ -23,76 +61,78 @@ export default function App() {
     document.documentElement.classList.toggle('dark', !next)
   }
 
+  const run = useCallback(async () => {
+    if (handleRef.current) handleRef.current.cancelled = true
+    const handle: RunHandle = { cancelled: false }
+    handleRef.current = handle
+    setRunning(true)
+    setResult(null)
+    if (window.matchMedia('(max-width: 1023px)').matches) {
+      document.getElementById('agent-brain')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+    try {
+      const farmSize = Number.isFinite(form.farmSize) && form.farmSize > 0 ? form.farmSize : 1
+      const r = await runAgent({ ...form, farmSize, offline, lang }, setSteps, handle)
+      if (!handle.cancelled && r) setResult(r)
+    } catch (err) {
+      // runAgent never throws by design; this is a last-resort guard against a blank screen.
+      console.warn('Agent run failed', err)
+      showToast('Something went wrong. Showing what we have.')
+    } finally {
+      if (!handle.cancelled) setRunning(false)
+    }
+  }, [form, offline, lang, showToast])
+
   return (
     <div className="min-h-dvh bg-surface text-ink">
-      <header className="header-glow px-4 pt-6 pb-8 sm:px-8">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-emerald/15 ring-1 ring-emerald/40">
-              <Leaf className="size-6 text-emerald" aria-hidden />
-            </div>
-            <div className="min-w-0">
-              <h1 className="text-xl font-bold tracking-tight">AgriPulse NG</h1>
-              <p className="truncate text-sm text-ink-muted">
-                Autonomous Crop Health &amp; Farm Wealth Agent
-              </p>
-            </div>
+      <Header lang={lang} onLang={setLang} mode={mode} light={light} onTheme={toggleTheme} />
+
+      <main className="mx-auto grid max-w-7xl gap-4 px-3 pb-28 sm:px-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:pb-12">
+        <div className="flex min-w-0 flex-col gap-4">
+          <FarmerInput form={form} onChange={(p) => setForm((f) => ({ ...f, ...p }))} lang={lang} running={running} onRun={run} />
+          <div id="agent-brain" className="scroll-mt-4">
+            <AgentBrain steps={steps} lang={lang} canReplay={result !== null} running={running} onReplay={run} />
           </div>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="tap glass grid place-items-center rounded-xl"
-            aria-label={light ? 'Switch to dark mode' : 'Switch to light mode'}
-          >
-            {light ? <Moon className="size-5" aria-hidden /> : <Sun className="size-5" aria-hidden />}
-          </button>
         </div>
-      </header>
 
-      <main className="mx-auto grid max-w-6xl gap-4 px-4 pb-16 sm:px-8 lg:grid-cols-2">
-        <section className="glass fade-up p-5" style={{ animationDelay: '0ms' }}>
-          <h2 className="mb-3 flex items-center gap-2 font-semibold">
-            <CheckCircle2 className="size-5 text-emerald" aria-hidden />
-            Phase 0 setup check
-          </h2>
-          <ul className="space-y-2 text-sm text-ink-muted">
-            <li>Vite + React + TypeScript + Tailwind running</li>
-            <li>Plus Jakarta Sans for UI, JetBrains Mono for numbers</li>
-            <li>lucide-react icons, emerald glass cards, reduced-motion respected</li>
-            <li>Dark default, light mode via the sun/moon button</li>
-          </ul>
-        </section>
-
-        <section className="glass fade-up p-5" style={{ animationDelay: '80ms' }}>
-          <h2 className="mb-3 font-semibold">Naira formatter (JetBrains Mono)</h2>
-          <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-            <span className="naira text-3xl font-bold text-gold">{formatNaira(18500)}</span>
-            <span className="naira text-2xl font-semibold text-emerald">
-              {formatNairaSigned(190000)}
-            </span>
-            <span className="naira text-xl">{formatNaira(310000)}</span>
-          </div>
-          <p className="mt-2 text-xs text-ink-muted">Sample values · {PRICE_LABEL}</p>
-        </section>
-
-        <section className="glass fade-up p-5 lg:col-span-2" style={{ animationDelay: '160ms' }}>
-          <h2 className="mb-3 flex items-center gap-2 font-semibold">
-            <Sprout className="size-5 text-emerald" aria-hidden />
-            Accent palette
-          </h2>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {SWATCHES.map((s) => (
-              <div key={s.name} className="flex items-center gap-3">
-                <span className={`size-10 shrink-0 rounded-lg ${s.cls}`} aria-hidden />
-                <div className="min-w-0 text-sm">
-                  <div className="font-medium">{s.name}</div>
-                  <div className="font-mono text-xs text-ink-muted">{s.hex}</div>
-                </div>
+        <div className="flex min-w-0 flex-col gap-4" aria-live="polite">
+          {result ? (
+            <>
+              <KpiRow r={result} />
+              <DiagnosisCard key={result.report.id} r={result} />
+              <CureTabs r={result} />
+              <SprayPlanner r={result} />
+            </>
+          ) : (
+            <section className="glass grid min-h-64 place-items-center p-6 text-center">
+              <div>
+                <Sprout className="mx-auto mb-2 size-10 text-emerald" aria-hidden />
+                <p className="font-semibold">{running ? 'The agent is working through its tools…' : 'Pick a sample or snap a leaf, then run the agent.'}</p>
+                <p className="mt-1 text-sm text-ink-muted">Works offline with sample data. No sign-up, no names or phone numbers.</p>
               </div>
-            ))}
-          </div>
-        </section>
+            </section>
+          )}
+        </div>
       </main>
+
+      {/* Mobile: sticky bottom Run button */}
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-emerald/20 bg-surface/90 px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+        <button
+          type="button"
+          onClick={run}
+          disabled={running}
+          className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald text-base font-bold text-slate-botanical shadow-[0_0_30px_rgba(16,185,129,0.4)] disabled:opacity-70"
+        >
+          <Play className="size-5" aria-hidden />
+          {running ? t('running', lang) : t('run', lang)}
+        </button>
+      </div>
+
+      {toast && (
+        <div className="fixed inset-x-0 bottom-24 z-30 flex justify-center px-3 lg:bottom-6" role="status">
+          <div className="glass rounded-xl bg-surface/95 px-4 py-3 text-sm font-semibold shadow-lg">{toast}</div>
+        </div>
+      )}
     </div>
   )
 }

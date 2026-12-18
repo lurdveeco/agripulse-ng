@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { planDose, toAcres, toHectares, type DoseInput } from './dose'
+import { parseQuantity, planDose, toAcres, toHectares, type DoseInput } from './dose'
+
+describe('parseQuantity', () => {
+  it('reads ml, litres, grams and kilograms', () => {
+    expect(parseQuantity('20 ml')).toEqual({ amount: 20, base: 'ml' })
+    expect(parseQuantity('1 L bottle')).toEqual({ amount: 1000, base: 'ml' })
+    expect(parseQuantity('1.5 litres')).toEqual({ amount: 1500, base: 'ml' })
+    expect(parseQuantity('40 g')).toEqual({ amount: 40, base: 'g' })
+    expect(parseQuantity('1 kg pack')).toEqual({ amount: 1000, base: 'g' })
+  })
+  it('returns null when there is no amount', () => {
+    expect(parseQuantity('a handful')).toBeNull()
+    expect(parseQuantity('')).toBeNull()
+    expect(parseQuantity('0 ml')).toBeNull()
+  })
+})
 
 const base: DoseInput = {
   farmSize: 1,

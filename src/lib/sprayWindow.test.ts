@@ -46,11 +46,11 @@ describe('rateHour rules', () => {
     expect(rateHour(forecast({ 14: { tempC: 34 } }), 14).rating).toBe('marginal')
   })
 
-  it('night hours (19:00–05:59) are unsafe', () => {
+  it('night hours (19:00–06:59) are unsafe', () => {
     const hours = forecast()
     expect(rateHour(hours, 19).rating).toBe('unsafe')
-    expect(rateHour(hours, 5).rating).toBe('unsafe')
-    expect(rateHour(hours, 6).rating).toBe('safe')
+    expect(rateHour(hours, 6).rating).toBe('unsafe')
+    expect(rateHour(hours, 7).rating).toBe('safe')
     expect(rateHour(hours, 18).rating).toBe('safe')
     expect(rateHour(hours, 22).reasons).toContain('night')
   })
@@ -60,9 +60,9 @@ describe('findSprayWindow', () => {
   it('picks the earliest safe 2-hour block', () => {
     const w = findSprayWindow(forecast(), 0)
     expect(w).toEqual({
-      startIndex: 6,
-      start: '2026-12-18T06:00',
-      end: '2026-12-18T08:00',
+      startIndex: 7,
+      start: '2026-12-18T07:00',
+      end: '2026-12-18T09:00',
       durationH: 2,
     })
   })
@@ -81,8 +81,8 @@ describe('findSprayWindow', () => {
     const wet: Record<number, Partial<HourForecast>> = {}
     for (let i = 12; i <= 19; i++) wet[i] = { precipProb: 70 }
     const w = findSprayWindow(forecast(wet), 12)
-    expect(w?.start).toBe('2026-12-19T06:00')
-    expect(w?.end).toBe('2026-12-19T08:00')
+    expect(w?.start).toBe('2026-12-19T07:00')
+    expect(w?.end).toBe('2026-12-19T09:00')
   })
 
   it('returns null when there is no safe block', () => {

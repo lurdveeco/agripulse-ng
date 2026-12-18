@@ -28,6 +28,34 @@ export function toHectares(size: number, unit: FarmUnit): number {
   return toAcres(size, unit) / ACRES_PER_UNIT.hectares
 }
 
+/** "1 acre", "2.5 acres", "1 hectare", "3 plots" */
+export function formatFarm(size: number, unit: FarmUnit): string {
+  return `${size} ${size === 1 ? unit.slice(0, -1) : unit}`
+}
+
+export interface Quantity {
+  /** Amount in the base unit */
+  amount: number
+  base: 'ml' | 'g'
+}
+
+/**
+ * Read an amount from text such as "20 ml", "1 L bottle", "1.5 litres",
+ * "40 g" or "1 kg pack". Litres and kilograms are converted to ml and g.
+ */
+export function parseQuantity(text: string | null | undefined): Quantity | null {
+  if (!text) return null
+  const m = text.match(/(\d+(?:[.,]\d+)?)\s*(ml|millilit(?:re|er)s?|l|lit(?:re|er)s?|kg|g|grams?)\b/i)
+  if (!m) return null
+  const value = Number(m[1].replace(',', '.'))
+  const unit = m[2].toLowerCase()
+  if (!Number.isFinite(value) || value <= 0) return null
+  if (unit === 'ml' || unit.startsWith('millilit')) return { amount: value, base: 'ml' }
+  if (unit === 'l' || unit.startsWith('lit')) return { amount: value * 1000, base: 'ml' }
+  if (unit === 'kg') return { amount: value * 1000, base: 'g' }
+  return { amount: value, base: 'g' }
+}
+
 export interface DoseInput {
   farmSize: number
   unit: FarmUnit
