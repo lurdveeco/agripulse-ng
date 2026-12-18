@@ -9,6 +9,10 @@ import { FarmerInput, type FarmerForm } from './components/FarmerInput'
 import { Header, type ServiceMode } from './components/Header'
 import { KpiRow } from './components/KpiRow'
 import { SprayPlanner } from './components/SprayPlanner'
+import { MarketCard } from './components/MarketCard'
+import { PlanCard } from './components/PlanCard'
+import { LabelGuard } from './components/LabelGuard'
+import { Academy } from './components/Academy'
 import { t, type Lang } from './data/i18n'
 import { DEFAULT_PLACE_ID } from './data/places'
 import { useTripleKey } from './utils/hooks'
@@ -101,13 +105,17 @@ export default function App() {
               <KpiRow r={result} />
               <DiagnosisCard key={result.report.id} r={result} />
               <CureTabs r={result} />
+              <LabelGuard key={'label-' + result.report.id} r={result} />
               <SprayPlanner r={result} />
+              <MarketCard key={'market-' + result.report.id} r={result} />
+              <PlanCard key={'plan-' + result.report.id} r={result} uiLang={lang} />
+              <Academy key={'academy-' + result.report.id} r={result} lang={lang} />
             </>
           ) : (
             <section className="glass grid min-h-64 place-items-center p-6 text-center">
               <div>
                 <Sprout className="mx-auto mb-2 size-10 text-emerald" aria-hidden />
-                <p className="font-semibold">{running ? 'The agent is working through its tools…' : 'Pick a sample or snap a leaf, then run the agent.'}</p>
+                <p className="font-semibold">{running ? 'The agent is working through its toolsÃ¢â‚¬Â¦' : 'Pick a sample or snap a leaf, then run the agent.'}</p>
                 <p className="mt-1 text-sm text-ink-muted">Works offline with sample data. No sign-up, no names or phone numbers.</p>
               </div>
             </section>

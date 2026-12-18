@@ -5,6 +5,7 @@
  */
 import { openMeteoUrl, parseOpenMeteo, type Forecast } from '../lib/openMeteo'
 import type { Diagnosis } from '../lib/validateDiagnosis'
+import type { LabelFields } from '../lib/labelCheck'
 import type { OutbreakReport } from '../data/sampleReports'
 
 const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL as string | undefined
@@ -34,6 +35,12 @@ export async function saveReportRemote(
   if (!supabaseConfigured) throw new Error('Supabase not connected yet (Demo mode)')
   // Phase 4: POST to the analyze-farm Edge Function (service role inserts).
   throw new Error('Supabase report insert not deployed yet')
+}
+
+/** Label fields read by Gemini Vision (check-label Edge Function, Phase 4). */
+export async function readLabelRemote(_imageDataUrl: string, _signal: AbortSignal): Promise<LabelFields> {
+  if (!supabaseConfigured) throw new Error('Gemini not connected yet (Demo mode)')
+  throw new Error('check-label Edge Function not deployed yet')
 }
 
 /* ---------- Local, device-only storage (no names or phone numbers) ---------- */

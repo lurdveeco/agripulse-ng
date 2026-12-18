@@ -1,0 +1,191 @@
+/**
+ * The farmer's numbered plan in English, Pidgin, Yorùbá and Hausa. Pure.
+ * Steps: problem, what to buy, how to mix, WHEN to spray, safety.
+ * Yorùbá and Hausa should be checked by a native speaker before judging.
+ */
+import { formatNaira } from './format'
+import type { Severity } from './validateDiagnosis'
+
+export type PlanLang = 'en' | 'pcm' | 'yo' | 'ha'
+
+export interface PlanCure {
+  active: string
+  packs: number
+  packUnit: string
+  costMin: number
+  costMax: number
+  dose: string
+  knapsacks: number
+  phiDays: number | null
+}
+
+export interface PlanInput {
+  disease: string
+  crop: string
+  severity: Severity
+  lowConfidence: boolean
+  isVirus: boolean
+  chemical: PlanCure | null
+  organic: PlanCure | null
+  /** e.g. "1 acre" */
+  farm: string
+  /** English window label, e.g. "Tomorrow 07:00–09:00", or null if none */
+  windowLabel: string | null
+  safeNow: boolean
+  /** "HH:mm" end of the window when spraying now */
+  windowEnd?: string
+}
+
+const CROP: Record<PlanLang, Record<string, string>> = {
+  en: {},
+  pcm: {},
+  yo: { Maize: 'àgbàdo', Cassava: 'ẹ̀gẹ́', Yam: 'iṣu', Rice: 'ìrẹsì', Tomato: 'tòmátì', Soybeans: 'sóyà', Sorghum: 'ọkà bàbà', Cowpea: 'ẹ̀wà' },
+  ha: { Maize: 'masara', Cassava: 'rogo', Yam: 'doya', Rice: 'shinkafa', Tomato: 'tumatir', Soybeans: 'waken soya', Sorghum: 'dawa', Cowpea: 'wake' },
+}
+
+const SEV: Record<PlanLang, Record<Severity, string>> = {
+  en: { Low: 'low', Moderate: 'moderate', Critical: 'critical' },
+  pcm: { Low: 'small', Moderate: 'medium', Critical: 'serious' },
+  yo: { Low: 'kékeré', Moderate: 'àárín', Critical: 'líle' },
+  ha: { Low: 'kaɗan', Moderate: 'matsakaici', Critical: 'mai tsanani' },
+}
+
+const DAY: Record<PlanLang, { Today: string; Tomorrow: string }> = {
+  en: { Today: 'Today', Tomorrow: 'Tomorrow' },
+  pcm: { Today: 'Today', Tomorrow: 'Tomorrow' },
+  yo: { Today: 'Lónìí', Tomorrow: 'Lọ́la' },
+  ha: { Today: 'Yau', Tomorrow: 'Gobe' },
+}
+
+/** Translate the leading "Today"/"Tomorrow" of a window label. */
+export function localizeWindow(label: string, lang: PlanLang): string {
+  return label.replace(/^(Today|Tomorrow)\b/, (m) => DAY[lang][m as 'Today' | 'Tomorrow'])
+}
+
+const price = (c: PlanCure) => `${formatNaira(c.costMin)}–${formatNaira(c.costMax)}`
+
+type T = {
+  problem: (p: PlanInput, crop: string, sev: string) => string
+  problemUnclear: string
+  buy: (chem: PlanCure | null, org: PlanCure | null) => string
+  buyNothing: string
+  virusFirst: string
+  mix: (c: PlanCure, farm: string) => string
+  mixNone: string
+  when: (w: string) => string
+  whenNow: (end: string) => string
+  whenNone: string
+  whenWait: string
+  safety: (phi: number | null) => string
+  safetyWait: string
+}
+
+const TEXT: Record<PlanLang, T> = {
+  en: {
+    problem: (p, crop, sev) => `Problem: ${p.disease} on your ${crop.toLowerCase()} (${sev}).`,
+    problemUnclear: 'Problem: not clear from this photo.',
+    buy: (c, o) =>
+      [
+        c ? `Buy: ${c.packs} × ${c.packUnit} of ${c.active} (about ${price(c)})` : null,
+        o ? `${c ? 'or' : 'Buy:'} ${o.packs} × ${o.packUnit} of ${o.active} (organic, about ${price(o)})` : null,
+      ]
+        .filter(Boolean)
+        .join(' ') + '.',
+    buyNothing: 'Buy nothing yet. Retake the photo in daylight; the LGA extension officer will check.',
+    virusFirst: 'Pull out and burn sick plants, then replant clean resistant stems.',
+    mix: (c, farm) => `Mix: ${c.dose} in one 15 L knapsack. You need ${c.knapsacks} knapsacks for ${farm}.`,
+    mixNone: 'Mix: do not mix any chemical until the problem is confirmed.',
+    when: (w) => `When: spray ${w}.`,
+    whenNow: (end) => `When: spray now, before ${end}.`,
+    whenNone: 'When: no safe time in the next 48 hours. Check again tomorrow.',
+    whenWait: 'When: do not spray yet.',
+    safety: (phi) => `Safety: wear gloves and a mask, keep children away.${phi ? ` Wait ${phi} days before harvest.` : ''}`,
+    safetyWait: 'Safety: keep chemicals locked away until the officer confirms.',
+  },
+  pcm: {
+    problem: (p, crop, sev) => `Wahala: ${p.disease} don enter your ${crop.toLowerCase()} (${sev}).`,
+    problemUnclear: 'Wahala: the picture no clear.',
+    buy: (c, o) =>
+      [
+        c ? `Buy: ${c.packs} × ${c.packUnit} of ${c.active} (about ${price(c)})` : null,
+        o ? `${c ? 'or' : 'Buy:'} ${o.packs} × ${o.packUnit} of ${o.active} (organic, about ${price(o)})` : null,
+      ]
+        .filter(Boolean)
+        .join(' ') + '.',
+    buyNothing: 'No buy anything yet. Snap the leaf again for daylight; extension officer go check am.',
+    virusFirst: 'Pull the sick plants comot, burn dem, then plant clean stem wey fit resist am.',
+    mix: (c, farm) => `Mix: ${c.dose} inside one 15 litre knapsack. You go need ${c.knapsacks} knapsack for ${farm}.`,
+    mixNone: 'Mix: no mix any chemical until dem confirm wetin dey worry the plant.',
+    when: (w) => `When: spray ${w}.`,
+    whenNow: (end) => `When: spray now, before ${end}.`,
+    whenNone: 'When: no safe time for the next 48 hours. Check again tomorrow.',
+    whenWait: 'When: no spray yet.',
+    safety: (phi) => `Safety: wear glove and mask, make pikin no come near.${phi ? ` Wait ${phi} days before you harvest.` : ''}`,
+    safetyWait: 'Safety: lock the chemical for one place until officer confirm.',
+  },
+  yo: {
+    problem: (p, crop, sev) => `Ìṣòro: ${p.disease} ló kọlu ${crop} rẹ (${sev}).`,
+    problemUnclear: 'Ìṣòro: fọ́tò yìí kò ṣe kedere.',
+    buy: (c, o) =>
+      [
+        c ? `Ra: ${c.packs} × ${c.packUnit} ${c.active} (nǹkan bí ${price(c)})` : null,
+        o ? `${c ? 'tàbí' : 'Ra:'} ${o.packs} × ${o.packUnit} ${o.active} (ti àdánidá, nǹkan bí ${price(o)})` : null,
+      ]
+        .filter(Boolean)
+        .join(' ') + '.',
+    buyNothing: 'Má ṣe ra nǹkankan síbẹ̀. Ya fọ́tò ewé náà lẹ́ẹ̀kan sí i ní ojúmọmọ; òṣìṣẹ́ àgbẹ̀ LGA yóò wá wò ó.',
+    virusFirst: 'Fa àwọn igi tó ń ṣàìsàn tu, kí o sun wọ́n, lẹ́yìn náà gbin igi tó mọ́ tó lè dènà àrùn náà.',
+    mix: (c, farm) => `Bí a ṣe ń pò: pò ${c.dose} sínú omi lítà 15 inú ẹ̀rọ ìfọ́nká kan. O nílò ẹ̀rọ ${c.knapsacks} fún oko ${farm}.`,
+    mixNone: 'Bí a ṣe ń pò: má ṣe po oògùn kankan títí a ó fi mọ ohun tó ń ṣe é dájú.',
+    when: (w) => `Ìgbà wo: fọ́n ní ${w}.`,
+    whenNow: (end) => `Ìgbà wo: fọ́n báyìí, kí ó tó di ${end}.`,
+    whenNone: 'Ìgbà wo: kò sí àkókò tó dára láàrin wákàtí 48. Tún ṣàyẹ̀wò lọ́la.',
+    whenWait: 'Ìgbà wo: má ṣe fọ́n síbẹ̀.',
+    safety: (phi) => `Ààbò: wọ ìbọ̀wọ́ àti ìbòmú, pa àwọn ọmọdé mọ́ kúrò.${phi ? ` Dúró ọjọ́ ${phi} kí o tó kórè.` : ''}`,
+    safetyWait: 'Ààbò: ti oògùn pa mọ́ títí òṣìṣẹ́ yóò fi jẹ́rìí sí i.',
+  },
+  ha: {
+    problem: (p, crop, sev) => `Matsala: ${p.disease} ta kama ${crop} ɗinka (${sev}).`,
+    problemUnclear: 'Matsala: hoton bai fito sosai ba.',
+    buy: (c, o) =>
+      [
+        c ? `Saya: ${c.packs} × ${c.packUnit} na ${c.active} (kusan ${price(c)})` : null,
+        o ? `${c ? 'ko' : 'Saya:'} ${o.packs} × ${o.packUnit} na ${o.active} (na halitta, kusan ${price(o)})` : null,
+      ]
+        .filter(Boolean)
+        .join(' ') + '.',
+    buyNothing: "Kada ka sayi komai tukuna. Sake ɗaukar hoton ganye da hasken rana; jami'in gona na LGA zai duba.",
+    virusFirst: 'Cire shukokin da suka kamu ka ƙone su, sannan ka shuka sabbin iri masu jure cutar.',
+    mix: (c, farm) => `Gaurayawa: zuba ${c.dose} a cikin ruwa lita 15 na injin feshi ɗaya. Kana bukatar cika ${c.knapsacks} don gonar ${farm}.`,
+    mixNone: 'Gaurayawa: kada ka gauraya kowane magani sai an tabbatar da cutar.',
+    when: (w) => `Yaushe: ka fesa ${w}.`,
+    whenNow: (end) => `Yaushe: ka fesa yanzu, kafin ${end}.`,
+    whenNone: 'Yaushe: babu lokaci mai kyau cikin awa 48. Sake dubawa gobe.',
+    whenWait: 'Yaushe: kada ka fesa tukuna.',
+    safety: (phi) => `Tsaro: saka safar hannu da takunkumi, ka nisantar da yara.${phi ? ` Jira kwana ${phi} kafin girbi.` : ''}`,
+    safetyWait: "Tsaro: ajiye magunguna a kulle har sai jami'i ya tabbatar.",
+  },
+}
+
+/** The 5 numbered plan steps in one language. */
+export function buildPlan(p: PlanInput, lang: PlanLang): string[] {
+  const t = TEXT[lang]
+  if (p.lowConfidence) return [t.problemUnclear, t.buyNothing, t.mixNone, t.whenWait, t.safetyWait]
+
+  const crop = lang === 'yo' || lang === 'ha' ? (CROP[lang][p.crop] ?? p.crop) : p.crop
+  const spray = p.chemical ?? p.organic
+  const buy = (p.isVirus ? `${t.virusFirst} ` : '') + (p.chemical || p.organic ? t.buy(p.chemical, p.organic) : '')
+  const when = p.safeNow && p.windowEnd ? t.whenNow(p.windowEnd) : p.windowLabel ? t.when(localizeWindow(p.windowLabel, lang)) : t.whenNone
+  return [
+    t.problem(p, crop, SEV[lang][p.severity]),
+    buy.trim(),
+    spray ? t.mix(spray, p.farm) : t.mixNone,
+    when,
+    t.safety(spray?.phiDays ?? null),
+  ]
+}
+
+/** Plain text for WhatsApp, numbered. */
+export function planToText(steps: string[], title = 'AgriPulse NG plan'): string {
+  return `${title}\n${steps.map((s, i) => `${i + 1}. ${s}`).join('\n')}\n(Sample advice. Verify dosage with a certified agro-dealer.)`
+}
