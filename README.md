@@ -15,7 +15,12 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. Other commands:
+Open http://localhost:5173. The extension officer view is at http://localhost:5173/officer.
+To demo a "second phone" with no keys, open the app in two tabs and press "Simulate a report from
+another phone": the new report appears on both radars with a toast. With Supabase connected, the
+report is a real insert delivered by Realtime to every phone.
+
+Other commands:
 
 | Command | What it does |
 | --- | --- |

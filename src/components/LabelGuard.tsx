@@ -90,7 +90,7 @@ export function LabelGuard({ r }: { r: RunResult }) {
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
         <button type="button" disabled={busy} onClick={() => fileRef.current?.click()} className="tap inline-flex items-center justify-center gap-2 rounded-xl bg-emerald px-3 text-sm font-bold text-slate-botanical disabled:opacity-60">
-          <Camera className="size-4" aria-hidden /> {busy ? 'Reading labelâ€¦' : 'Photograph label'}
+          <Camera className="size-4" aria-hidden /> {busy ? 'Reading label…' : 'Photograph label'}
         </button>
         <button type="button" onClick={() => pickSample('good')} className="tap glass inline-flex items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold">
           <ScanLine className="size-4 text-emerald" aria-hidden /> Sample: good label

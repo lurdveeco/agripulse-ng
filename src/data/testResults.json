@@ -1,9 +1,9 @@
 {
-  "passed": 162,
+  "passed": 173,
   "failed": 0,
-  "total": 162,
-  "test_files": 17,
-  "ran_at": "2026-12-18T12:52:44.891Z",
+  "total": 173,
+  "test_files": 19,
+  "ran_at": "2026-12-18T13:21:19.224Z",
   "tool": "vitest",
   "files": [
     {
@@ -42,6 +42,11 @@
       "failed": 0
     },
     {
+      "file": "mapGeo.test.ts",
+      "passed": 6,
+      "failed": 0
+    },
+    {
       "file": "market.test.ts",
       "passed": 9,
       "failed": 0
@@ -54,6 +59,11 @@
     {
       "file": "plan.test.ts",
       "passed": 15,
+      "failed": 0
+    },
+    {
+      "file": "radar.test.ts",
+      "passed": 5,
       "failed": 0
     },
     {

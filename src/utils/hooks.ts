@@ -40,6 +40,16 @@ export function useElementSize<T extends HTMLElement>() {
   return { ref, ...size }
 }
 
+/** The current time, refreshed every `everyMs` (for "5 min ago" labels and 7-day windows). */
+export function useNow(everyMs = 30_000): number {
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), everyMs)
+    return () => window.clearInterval(id)
+  }, [everyMs])
+  return now
+}
+
 /** F3: call `onTrigger` when the key is pressed `times` times within `windowMs` (ignored while typing). */
 export function useTripleKey(key: string, onTrigger: () => void, times = 3, windowMs = 1200) {
   const cb = useRef(onTrigger)

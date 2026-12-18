@@ -13,6 +13,10 @@ import { MarketCard } from './components/MarketCard'
 import { PlanCard } from './components/PlanCard'
 import { LabelGuard } from './components/LabelGuard'
 import { Academy } from './components/Academy'
+import { RadarCard } from './components/RadarCard'
+import { OfficerView } from './components/OfficerView'
+import { useReports } from './agent/useReports'
+import { Route, Routes } from 'react-router-dom'
 import { t, type Lang } from './data/i18n'
 import { DEFAULT_PLACE_ID } from './data/places'
 import { useTripleKey } from './utils/hooks'
@@ -41,10 +45,15 @@ export default function App() {
 
   const mode: ServiceMode = offline ? 'offline' : supabaseConfigured ? 'live' : 'demo'
 
+  const toastTimer = useRef<number | undefined>(undefined)
   const showToast = useCallback((msg: string) => {
     setToast(msg)
-    window.setTimeout(() => setToast(null), 2800)
+    window.clearTimeout(toastTimer.current)
+    toastTimer.current = window.setTimeout(() => setToast(null), 3500)
   }, [])
+
+  const reports = useReports(showToast, offline)
+  const { addFromRun } = reports
 
   // F3: press D three times to toggle the Offline demo switch
   useTripleKey('d', () => {
@@ -77,7 +86,10 @@ export default function App() {
     try {
       const farmSize = Number.isFinite(form.farmSize) && form.farmSize > 0 ? form.farmSize : 1
       const r = await runAgent({ ...form, farmSize, offline, lang }, setSteps, handle)
-      if (!handle.cancelled && r) setResult(r)
+      if (!handle.cancelled && r) {
+        setResult(r)
+        addFromRun(r)
+      }
     } catch (err) {
       // runAgent never throws by design; this is a last-resort guard against a blank screen.
       console.warn('Agent run failed', err)
@@ -85,12 +97,18 @@ export default function App() {
     } finally {
       if (!handle.cancelled) setRunning(false)
     }
-  }, [form, offline, lang, showToast])
+  }, [form, offline, lang, showToast, addFromRun])
 
   return (
     <div className="min-h-dvh bg-surface text-ink">
       <Header lang={lang} onLang={setLang} mode={mode} light={light} onTheme={toggleTheme} />
 
+      <Routes>
+        <Route path="/officer" element={<OfficerView api={reports} />} />
+        <Route
+          path="*"
+          element={
+            <>
       <main className="mx-auto grid max-w-7xl gap-4 px-3 pb-28 sm:px-6 lg:grid-cols-[minmax(0,420px)_minmax(0,1fr)] lg:pb-12">
         <div className="flex min-w-0 flex-col gap-4">
           <FarmerInput form={form} onChange={(p) => setForm((f) => ({ ...f, ...p }))} lang={lang} running={running} onRun={run} />
@@ -115,11 +133,12 @@ export default function App() {
             <section className="glass grid min-h-64 place-items-center p-6 text-center">
               <div>
                 <Sprout className="mx-auto mb-2 size-10 text-emerald" aria-hidden />
-                <p className="font-semibold">{running ? 'The agent is working through its toolsÃ¢â‚¬Â¦' : 'Pick a sample or snap a leaf, then run the agent.'}</p>
+                <p className="font-semibold">{running ? 'The agent is working through its tools…' : 'Pick a sample or snap a leaf, then run the agent.'}</p>
                 <p className="mt-1 text-sm text-ink-muted">Works offline with sample data. No sign-up, no names or phone numbers.</p>
               </div>
             </section>
           )}
+          <RadarCard api={reports} result={result} />
         </div>
       </main>
 
@@ -135,6 +154,10 @@ export default function App() {
           {running ? t('running', lang) : t('run', lang)}
         </button>
       </div>
+            </>
+          }
+        />
+      </Routes>
 
       {toast && (
         <div className="fixed inset-x-0 bottom-24 z-30 flex justify-center px-3 lg:bottom-6" role="status">
