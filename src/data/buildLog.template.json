@@ -1,0 +1,7 @@
+{
+  "time": "2026-12-18 12:00",
+  "prompt_to_agent": "What I asked the AI agent to do",
+  "what_agent_did": "What the agent built or changed",
+  "how_i_checked": "How I verified it (tests, screenshot, manual run)",
+  "what_i_fixed_or_decided": "What I corrected or decided myself"
+}
