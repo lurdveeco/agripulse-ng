@@ -42,3 +42,6 @@ desktop.ini
 
 # Claude local settings
 .claude/settings.local.json
+
+# Raw Vitest JSON report (summary goes to src/data/testResults.json)
+.vitest-results.json
