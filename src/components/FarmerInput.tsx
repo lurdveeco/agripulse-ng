@@ -47,6 +47,7 @@ const field = 'tap w-full rounded-xl border border-emerald/25 bg-black/10 px-3 t
 
 export function FarmerInput({ form, onChange, lang, running, onRun }: Props) {
   const fileRef = useRef<HTMLInputElement>(null)
+  const cameraRef = useRef<HTMLInputElement>(null)
   const [dragOver, setDragOver] = useState(false)
   const [photoError, setPhotoError] = useState<string | null>(null)
   const [listening, setListening] = useState(false)
@@ -144,14 +145,30 @@ export function FarmerInput({ form, onChange, lang, running, onRun }: Props) {
         )}
       </div>
       <div className="mt-2 flex gap-2">
-        <button type="button" className="tap glass inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold" onClick={() => fileRef.current?.click()}>
-          <Camera className="size-4 text-emerald" aria-hidden /> Take or choose photo
+        <button type="button" className="tap glass inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold" onClick={() => cameraRef.current?.click()}>
+          <Camera className="size-4 text-emerald" aria-hidden /> Take photo
         </button>
+        <button type="button" className="tap glass inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold" onClick={() => fileRef.current?.click()}>
+          <ImagePlus className="size-4 text-emerald" aria-hidden /> Choose photo
+        </button>
+        {/* capture opens the camera only, so the gallery picker is a separate input without it */}
+        <input
+          ref={cameraRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          className="sr-only"
+          tabIndex={-1}
+          aria-label="Take leaf photo"
+          onChange={(e) => {
+            void handleFile(e.target.files?.[0])
+            e.target.value = ''
+          }}
+        />
         <input
           ref={fileRef}
           type="file"
           accept="image/*"
-          capture="environment"
           className="sr-only"
           aria-label="Leaf photo"
           onChange={(e) => {
