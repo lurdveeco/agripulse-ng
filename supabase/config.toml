@@ -1,0 +1,17 @@
+# Minimal Supabase CLI config for AgriPulse NG.
+# The functions are public endpoints for a no-sign-up demo, so they don't
+# require a user JWT. They validate every input and write with the service role.
+project_id = "agripulse-ng"
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[functions.analyze-farm]
+verify_jwt = false
+
+[functions.check-label]
+verify_jwt = false
+
+[functions.mark-visited]
+verify_jwt = false

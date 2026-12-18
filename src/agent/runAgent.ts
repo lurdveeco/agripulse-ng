@@ -24,7 +24,7 @@ import { costOfInaction, cropValue, labourCost, returnOnSpend, timingSaving, typ
 import { addHoursLocal, findSprayWindow, formatWindowLabel, maxRainAhead, planSpray, type SprayPlan, type SprayWindow } from '../lib/sprayWindow'
 import { fallbackDiagnosis, validateDiagnosis, type Diagnosis, type Treatment } from '../lib/validateDiagnosis'
 import { withTimeout } from '../lib/withTimeout'
-import { analyzeLeafRemote, fetchForecast, saveFollowup, saveLocalReport, saveReportRemote } from './services'
+import { analyzeLeafRemote, fetchForecast, fetchReportsRemote, saveFollowup, saveLocalReport, saveReportRemote, supabaseConfigured } from './services'
 import { formatDay, lagosNowLocal, prefersReducedMotion } from './time'
 
 export type ToolName =
@@ -206,6 +206,10 @@ export async function runAgent(
   const nowLocal = lagosNowLocal()
   const imageUrl = sample ? svgToDataUrl(sample.svg) : input.photoDataUrl
 
+  const placeArgs = { crop, lga: place.name, state: place.state, lat: place.lat, lon: place.lon, note: input.note }
+  /** What analyze-farm did with an uploaded photo (it saves qualifying reports itself). */
+  const remote: { value: { report: { id: string } | null; saveError?: string } | null } = { value: null }
+
   /* 1. analyze_leaf ------------------------------------------------- */
   const imageArg = sample
     ? `sample:${sample.id}`
@@ -231,14 +235,19 @@ export async function runAgent(
         return { value: fallbackDiagnosis(), observation: '', fallbackReason: 'No photo provided' }
       }
       const out = await withTimeout(
-        (signal) => analyzeLeafRemote({ imageDataUrl: input.photoDataUrl!, crop, lga: place.name, note: input.note }, signal),
+        (signal) => analyzeLeafRemote({ imageDataUrl: input.photoDataUrl!, ...placeArgs }, signal),
         () => null,
         { forceFallback: input.offline },
       )
       if (out.status === 'fallback' || out.value === null) {
         return { value: fallbackDiagnosis(), observation: '', fallbackReason: out.fallbackReason }
       }
-      const v = validateDiagnosis(out.value, 'gemini')
+      if (out.value.fallbackReason) {
+        // The server answered but used its structured fallback (no key, timeout, bad answer).
+        return { value: fallbackDiagnosis(), observation: '', fallbackReason: `Server fallback: ${out.value.fallbackReason}` }
+      }
+      remote.value = { report: out.value.report, saveError: out.value.saveError }
+      const v = validateDiagnosis(out.value.diagnosis, 'gemini')
       return v.ok
         ? { value: v.diagnosis, observation: '' }
         : { value: v.diagnosis, observation: '', fallbackReason: `Invalid answer: ${v.errors[0]}` }
@@ -399,20 +408,26 @@ export async function runAgent(
     },
     async () => {
       const nowMs = Date.now()
-      // Count other farms' reports (samples now, Supabase in Phase 4), not this device's own repeat runs.
-      const all: OutbreakReport[] = sampleReports(nowMs)
-      const nearby = countNearbyRecent(
-        place,
-        all.filter((r) => r.disease === diagnosis.disease),
-        30,
-        nowMs - 7 * 86_400_000,
-      )
+      // Other farms' reports in the last 7 days: Supabase when live, else the 12 samples.
+      // This device's own repeat runs are not counted.
+      const listed = supabaseConfigured
+        ? await withTimeout((signal) => fetchReportsRemote(7, signal), () => sampleReports(nowMs), { forceFallback: input.offline })
+        : null
+      const all: OutbreakReport[] = listed?.value ?? sampleReports(nowMs)
+      const countNearby = (excludeId?: string) =>
+        countNearbyRecent(
+          place,
+          all.filter((r) => r.disease === diagnosis.disease && r.id !== excludeId),
+          30,
+          nowMs - 7 * 86_400_000,
+        )
       const id = `AP-${nowMs.toString(36).toUpperCase().slice(-6)}`
       const shouldSave = !diagnosis.healthy && diagnosis.confidence >= SAVE_MIN_CONFIDENCE
       if (!shouldSave) {
         return {
-          value: { id, desk, status: 'Received' as const, savedTo: 'not saved' as const, nearbyCount: nearby },
+          value: { id, desk, status: 'Received' as const, savedTo: 'not saved' as const, nearbyCount: countNearby() },
           observation: `${id} → ${desk} · Received · escalated for a field visit (confidence below ${SAVE_MIN_CONFIDENCE}%, not logged on the radar)`,
+          fallbackReason: listed?.status === 'fallback' ? listed.fallbackReason : undefined,
         }
       }
       const base = {
@@ -426,17 +441,22 @@ export async function runAgent(
         confidence: diagnosis.confidence,
         status: 'received' as const,
       }
-      const out = await withTimeout((signal) => saveReportRemote({ ...base, diagnosis }, signal), () => null, {
-        forceFallback: input.offline,
-      })
+      // Uploaded photos were already saved by analyze-farm; samples are saved now with source=preset.
+      const out: { value: { id: string } | null; status: 'completed' | 'fallback'; fallbackReason?: string } = remote.value
+        ? remote.value.report
+          ? { value: remote.value.report, status: 'completed' }
+          : { value: null, status: 'fallback', fallbackReason: remote.value.saveError ? `Save failed: ${remote.value.saveError}` : 'Report not saved' }
+        : sample
+          ? await withTimeout((signal) => saveReportRemote({ ...placeArgs, preset: sample.preset }, signal), () => null, { forceFallback: input.offline })
+          : { value: null, status: 'fallback', fallbackReason: 'Supabase not connected (Demo mode)' }
       const savedTo = out.status === 'completed' && out.value ? ('supabase' as const) : ('device' as const)
       const finalId = out.value?.id ?? id
       if (savedTo === 'device') saveLocalReport({ ...base, id: finalId, createdAtMs: nowMs, sample: true })
-      const count = nearby + 1
+      const count = countNearby(finalId) + 1
       return {
         value: { id: finalId, desk, status: 'Received' as const, savedTo, nearbyCount: count },
-        observation: `${finalId} → ${desk} · Received · saved ${savedTo === 'supabase' ? 'to Supabase' : 'on this device'} · ${count} ${diagnosis.disease} report${count === 1 ? '' : 's'} within 30 km in 7 days`,
-        fallbackReason: out.status === 'fallback' ? out.fallbackReason : undefined,
+        observation: `${finalId.length > 12 ? finalId.slice(0, 8) : finalId} → ${desk} · Received · saved ${savedTo === 'supabase' ? 'to Supabase' : 'on this device'} · ${count} ${diagnosis.disease} report${count === 1 ? '' : 's'} within 30 km in 7 days`,
+        fallbackReason: out.status === 'fallback' ? out.fallbackReason : listed?.status === 'fallback' ? listed.fallbackReason : undefined,
       }
     },
   )

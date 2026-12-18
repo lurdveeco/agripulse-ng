@@ -1,9 +1,9 @@
 {
-  "passed": 138,
+  "passed": 162,
   "failed": 0,
-  "total": 138,
-  "test_files": 15,
-  "ran_at": "2026-12-18T12:39:18.150Z",
+  "total": 162,
+  "test_files": 17,
+  "ran_at": "2026-12-18T12:52:44.891Z",
   "tool": "vitest",
   "files": [
     {
@@ -29,6 +29,11 @@
     {
       "file": "format.test.ts",
       "passed": 5,
+      "failed": 0
+    },
+    {
+      "file": "gemini.test.ts",
+      "passed": 8,
       "failed": 0
     },
     {
@@ -79,6 +84,11 @@
     {
       "file": "withTimeout.test.ts",
       "passed": 5,
+      "failed": 0
+    },
+    {
+      "file": "handlers.test.ts",
+      "passed": 16,
       "failed": 0
     }
   ]

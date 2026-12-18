@@ -18,7 +18,8 @@ export interface OutbreakReport {
   severity: Severity
   confidence: number
   status: 'received' | 'visited'
-  sample: true
+  /** true for seeded demo data */
+  sample: boolean
 }
 
 const SEED: [string, string, string, Severity, number, number][] = [

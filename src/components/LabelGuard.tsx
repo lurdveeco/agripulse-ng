@@ -1,4 +1,4 @@
-﻿import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Camera, CheckCircle2, CircleHelp, OctagonX, ScanLine, ShieldCheck, TriangleAlert } from 'lucide-react'
 import type { RunResult } from '../agent/runAgent'
 import { readLabelRemote } from '../agent/services'
@@ -58,7 +58,7 @@ export function LabelGuard({ r }: { r: RunResult }) {
     setBusy(true)
     try {
       const img = await downscaleImage(file, 1024)
-      const out = await withTimeout((signal) => readLabelRemote(img.dataUrl, signal), () => null as LabelFields | null, {
+      const out = await withTimeout((signal) => readLabelRemote(img.dataUrl, recommended, signal), () => null as LabelFields | null, {
         forceFallback: r.input.offline,
       })
       setScan({

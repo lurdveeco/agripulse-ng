@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:record": "vitest run --reporter=default --reporter=json --outputFile=.vitest-results.json && node scripts/write-test-results.mjs"
+    "test:record": "vitest run --reporter=default --reporter=json --outputFile=.vitest-results.json && node scripts/write-test-results.mjs",
+    "sync:functions": "node scripts/sync-functions.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
