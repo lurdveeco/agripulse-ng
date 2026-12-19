@@ -1,11 +1,16 @@
 {
-  "passed": 200,
+  "passed": 221,
   "failed": 0,
-  "total": 200,
-  "test_files": 24,
-  "ran_at": "2026-12-19T05:44:43.707Z",
+  "total": 221,
+  "test_files": 25,
+  "ran_at": "2026-12-19T08:28:40.130Z",
   "tool": "vitest",
   "files": [
+    {
+      "file": "runAgent.test.ts",
+      "passed": 8,
+      "failed": 0
+    },
     {
       "file": "academy.test.ts",
       "passed": 4,
@@ -73,7 +78,7 @@
     },
     {
       "file": "plan.test.ts",
-      "passed": 15,
+      "passed": 23,
       "failed": 0
     },
     {
@@ -103,12 +108,12 @@
     },
     {
       "file": "sprayWindow.test.ts",
-      "passed": 16,
+      "passed": 18,
       "failed": 0
     },
     {
       "file": "ussd.test.ts",
-      "passed": 8,
+      "passed": 11,
       "failed": 0
     },
     {

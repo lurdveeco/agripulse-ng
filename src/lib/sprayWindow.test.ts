@@ -4,6 +4,7 @@ import {
   findSprayWindow,
   formatWindowLabel,
   hasRainRisk,
+  maxRainAhead,
   planSpray,
   rateHour,
   type HourForecast,
@@ -30,6 +31,18 @@ describe('rateHour rules', () => {
     expect(rateHour(hours, 8).rating).toBe('unsafe') // rain 2 h ahead
     expect(rateHour(hours, 8).reasons[0]).toContain('rain 40%')
     expect(rateHour(hours, 7).rating).toBe('safe') // rain is 3 h ahead: outside [7, 10)
+  })
+
+  it('missing rain data is unknown: never safe, never a spray window', () => {
+    const hours = forecast({ 9: { precipProb: null } })
+    expect(maxRainAhead(hours, 8)).toBeNull()
+    expect(rateHour(hours, 8)).toMatchObject({ rating: 'marginal', reasons: ['rain forecast missing'] })
+    const none = forecast().map((h) => ({ ...h, precipProb: null }))
+    expect(planSpray(none, 8)).toMatchObject({ safeNow: false, window: null })
+  })
+
+  it('known rain still counts when a nearby hour is missing', () => {
+    expect(maxRainAhead(forecast({ 9: { precipProb: null }, 10: { precipProb: 70 } }), 8)).toBe(70)
   })
 
   it('rain at 39% is only marginal', () => {

@@ -8,8 +8,8 @@
 export interface HourForecast {
   /** Local time, "YYYY-MM-DDTHH:mm" */
   time: string
-  /** Precipitation probability, % */
-  precipProb: number
+  /** Precipitation probability, %; null when the forecast has no value for this hour */
+  precipProb: number | null
   /** Wind speed at 10 m, km/h */
   windKmh: number
   /** Air temperature, °C */
@@ -70,17 +70,23 @@ export function isNight(time: string): boolean {
   return h < SPRAY_RULES.nightEndHour || h >= SPRAY_RULES.nightStartHour
 }
 
-/** Highest rain chance in the hours [index, index + lookahead). */
+/**
+ * Highest rain chance in the hours [index, index + lookahead).
+ * Null (unknown) if any of those hours has no rain value, unless a known hour is already unsafe.
+ */
 export function maxRainAhead(
   hours: HourForecast[],
   index: number,
   lookaheadH: number = SPRAY_RULES.rainLookaheadH,
-): number {
+): number | null {
   let max = 0
+  let unknown = false
   for (let i = index; i < Math.min(hours.length, index + lookaheadH); i++) {
-    max = Math.max(max, hours[i].precipProb)
+    const p = hours[i].precipProb
+    if (p === null) unknown = true
+    else max = Math.max(max, p)
   }
-  return max
+  return unknown && max < SPRAY_RULES.rainUnsafePct ? null : max
 }
 
 /** Rate one hour. Rain is judged over the next 3 h, because rain soon after spraying washes it off. */
@@ -90,7 +96,9 @@ export function rateHour(hours: HourForecast[], index: number): RatedHour {
   const unsafe: string[] = []
   const marginal: string[] = []
 
-  if (rain >= SPRAY_RULES.rainUnsafePct) unsafe.push(`rain ${rain}% within 3 h`)
+  // Unknown rain is never "safe", so no spray window is built on missing data.
+  if (rain === null) marginal.push('rain forecast missing')
+  else if (rain >= SPRAY_RULES.rainUnsafePct) unsafe.push(`rain ${rain}% within 3 h`)
   else if (rain >= SPRAY_RULES.rainMarginalPct) marginal.push(`rain ${rain}% within 3 h`)
 
   if (h.windKmh >= SPRAY_RULES.windUnsafeKmh) unsafe.push(`wind ${h.windKmh} km/h`)
@@ -112,7 +120,7 @@ export function rateHours(hours: HourForecast[]): RatedHour[] {
 
 /** True if rain ≥ 40% appears within the next 3 h from `fromIndex`. */
 export function hasRainRisk(hours: HourForecast[], fromIndex = 0): boolean {
-  return maxRainAhead(hours, fromIndex) >= SPRAY_RULES.rainUnsafePct
+  return (maxRainAhead(hours, fromIndex) ?? 0) >= SPRAY_RULES.rainUnsafePct
 }
 
 /** Add whole hours to a local "YYYY-MM-DDTHH:mm" string, without time zones. */

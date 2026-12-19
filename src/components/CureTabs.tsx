@@ -5,7 +5,7 @@ import { VIRUS_NOTE } from '../data/samples'
 import { formatFarm } from '../lib/dose'
 import { formatNaira, PRICE_LABEL } from '../lib/format'
 
-function CurePanel({ c, farm }: { c: CureCalc; farm: string }) {
+function CurePanel({ c, farm, checkHarvestWait }: { c: CureCalc; farm: string; checkHarvestWait: boolean }) {
   const t = c.treatment
   const d = c.dose
   return (
@@ -37,6 +37,7 @@ function CurePanel({ c, farm }: { c: CureCalc; farm: string }) {
           <li key={s}>{s}</li>
         ))}
         <li>Spray {d.knapsacks} knapsack loads to cover {farm}.</li>
+        {checkHarvestWait && <li>Check the label for how many days to wait before harvest.</li>}
       </ol>
     </div>
   )
@@ -46,6 +47,14 @@ export function CureTabs({ r }: { r: RunResult }) {
   const [tab, setTab] = useState<'organic' | 'chemical'>('organic')
   const farm = formatFarm(r.input.farmSize, r.input.unit)
   const current = tab === 'organic' ? r.cures.organic : r.cures.chemical
+  if (r.healthy) {
+    return (
+      <section className="glass fade-up p-4 sm:p-5" style={{ animationDelay: '160ms' }} aria-labelledby="cure-h">
+        <h2 id="cure-h" className="mb-2 text-lg font-bold">No spray needed</h2>
+        <p className="text-sm text-ink-muted">This leaf looks healthy, so there is nothing to buy or mix. Check 20 plants in a W shape every week.</p>
+      </section>
+    )
+  }
   return (
     <section className="glass fade-up p-4 sm:p-5" style={{ animationDelay: '160ms' }} aria-labelledby="cure-h">
       <h2 id="cure-h" className="mb-3 text-lg font-bold">Cure, dosage &amp; price</h2>
@@ -78,9 +87,9 @@ export function CureTabs({ r }: { r: RunResult }) {
 
       <div role="tabpanel">
         {r.lowConfidence ? (
-          <p className="text-sm text-ink-muted">No cure advice until the diagnosis is confirmed. Retake the photo or wait for the extension officer.</p>
+          <p className="text-sm text-ink-muted">No cure advice until the diagnosis is confirmed. Retake the photo or show the leaf to your extension officer.</p>
         ) : current ? (
-          <CurePanel c={current} farm={farm} />
+          <CurePanel c={current} farm={farm} checkHarvestWait={!r.sample} />
         ) : (
           <p className="text-sm text-ink-muted">No {tab} option for this problem.</p>
         )}

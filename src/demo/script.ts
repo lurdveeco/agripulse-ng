@@ -145,8 +145,8 @@ export const DEMO_STEPS: DemoStep[] = [
   },
   {
     id: 'radar',
-    caption: 'The outbreak reaches the LGA extension desk live',
-    detail: 'A report from another phone lands on the radar, and every report is routed to its LGA desk.',
+    caption: 'The outbreak shows on the radar and the officer view live',
+    detail: 'A report from another phone lands on the radar, and saved reports are grouped by LGA for the extension officer.',
     ms: 6000,
     async run(c) {
       c.spot(SECTION('radar-h'))

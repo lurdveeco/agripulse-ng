@@ -1,5 +1,4 @@
-import { useState } from 'react'
-import { Camera, ScanSearch, Send, Sun } from 'lucide-react'
+import { Camera, ScanSearch, Sun } from 'lucide-react'
 import type { RunResult } from '../agent/runAgent'
 import { formatNaira } from '../lib/format'
 import { scaleBox } from '../lib/scaleBox'
@@ -60,7 +59,6 @@ const SEV: Record<Severity, string> = {
 
 export function DiagnosisCard({ r }: { r: RunResult }) {
   const d = r.diagnosis
-  const [sent, setSent] = useState(false)
   return (
     <section className="glass fade-up p-4 sm:p-5" style={{ animationDelay: '120ms' }} aria-labelledby="dx-h">
       <h2 id="dx-h" className="mb-3 flex items-center gap-2 text-lg font-bold">
@@ -90,19 +88,11 @@ export function DiagnosisCard({ r }: { r: RunResult }) {
                 <li className="flex items-center gap-2"><Camera className="size-4 text-gold" aria-hidden /> One leaf only</li>
                 <li className="flex items-center gap-2"><ScanSearch className="size-4 text-gold" aria-hidden /> Fill the frame with the leaf</li>
               </ul>
-              <button
-                type="button"
-                onClick={() => setSent(true)}
-                disabled={sent}
-                className="tap mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gold px-3 font-bold text-slate-botanical disabled:opacity-80"
-              >
-                <Send className="size-4" aria-hidden /> {sent ? 'Sent to LGA extension desk' : 'Send to LGA extension desk'}
-              </button>
-              {sent && (
-                <p className="mt-1.5 text-[12px] text-ink-muted" role="status">
-                  Routing receipt: {r.report.id} · {r.report.desk} · {r.report.status}
-                </p>
-              )}
+              <p className="mt-3 text-sm" role="status">
+                {r.report.savedTo === 'supabase'
+                  ? `Report saved for the ${r.report.desk}. Officers can see it in the officer view.`
+                  : 'Not sent to the extension desk. Show this leaf to your LGA extension officer.'}
+              </p>
             </div>
           ) : (
             <>
@@ -114,10 +104,12 @@ export function DiagnosisCard({ r }: { r: RunResult }) {
                   <li key={s}>{s}</li>
                 ))}
               </ul>
-              <p className="mt-3 rounded-xl border border-critical/30 bg-critical/10 p-3 text-sm">
-                If untreated: about <span className="naira font-bold">{d.yield_loss_pct}%</span> yield loss ≈{' '}
-                <span className="naira font-bold text-critical">{formatNaira(r.money.protect)}</span> on your farm
-              </p>
+              {!r.healthy && (
+                <p className="mt-3 rounded-xl border border-critical/30 bg-critical/10 p-3 text-sm">
+                  If untreated: about <span className="naira font-bold">{d.yield_loss_pct}%</span> yield loss ≈{' '}
+                  <span className="naira font-bold text-critical">{formatNaira(r.money.protect)}</span> on your farm
+                </p>
+              )}
             </>
           )}
           <p className="mt-2 text-[11px] text-ink-muted">

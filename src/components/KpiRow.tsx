@@ -46,11 +46,15 @@ export function KpiRow({ r }: { r: RunResult }) {
           label="₦ saved by smart timing"
           value={m.timingSaved}
           caption={
-            r.lowConfidence
+            r.healthy
+              ? 'Healthy leaf: no spray needed'
+              : r.lowConfidence
               ? 'No spray advised until confirmed'
               : m.delayRecommended
                 ? 'Spray not wasted before bad weather'
-                : 'Safe to spray now: nothing wasted'
+                : r.plan.safeNow
+                  ? 'Safe to spray now: nothing wasted'
+                  : 'Rain forecast missing: no figure'
           }
           tone="gold"
           delay={0}
@@ -66,9 +70,9 @@ export function KpiRow({ r }: { r: RunResult }) {
         />
         <Tile
           icon={<ShieldCheck className="size-5" aria-hidden />}
-          label="Crop value protected"
+          label={r.cures.isVirus ? 'Crop value at risk' : 'Crop value protected'}
           value={m.protect}
-          caption={r.lowConfidence ? 'Waiting for a clear diagnosis' : `${r.diagnosis.yield_loss_pct}% of ${formatNaira(m.cropValue)} crop`}
+          caption={r.healthy ? 'Healthy leaf: no loss expected' : r.lowConfidence ? 'Waiting for a clear diagnosis' : `${r.diagnosis.yield_loss_pct}% of ${formatNaira(m.cropValue)} crop`}
           tone="emerald"
           delay={160}
         />

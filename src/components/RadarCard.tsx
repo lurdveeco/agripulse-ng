@@ -141,8 +141,8 @@ export function RadarCard({ api, result }: { api: ReportsApi; result: RunResult 
           <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
             <dt className="text-ink-muted">Report ID</dt><dd className="naira break-all">{result.report.id}</dd>
             <dt className="text-ink-muted">LGA desk</dt><dd>{result.report.desk}</dd>
-            <dt className="text-ink-muted">Status</dt><dd className="font-semibold text-emerald">{result.report.status}</dd>
-            <dt className="text-ink-muted">Saved</dt><dd>{result.report.savedTo === 'supabase' ? 'Supabase' : result.report.savedTo === 'device' ? 'This device (demo)' : 'Not on the radar (low confidence), desk notified'}</dd>
+            <dt className="text-ink-muted">Status</dt><dd className={`font-semibold ${result.report.status === 'Received' ? 'text-emerald' : 'text-gold'}`}>{result.report.status}</dd>
+            <dt className="text-ink-muted">Saved</dt><dd>{result.report.savedTo === 'supabase' ? 'Supabase' : result.report.savedTo === 'device' ? 'This device only (demo)' : result.diagnosis.healthy ? 'No report needed: no disease found' : 'Not saved (low confidence): show the leaf to your extension officer'}</dd>
           </dl>
         </div>
       )}

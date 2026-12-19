@@ -50,6 +50,18 @@ describe('buildPlan', () => {
     expect(steps.join(' ')).not.toContain('emamectin')
   })
 
+  for (const lang of ['en', 'pcm', 'yo', 'ha'] as const) {
+    it(`${lang}: healthy leaf has nothing to buy, mix or spray`, () => {
+      const text = buildPlan({ ...base, healthy: true }, lang).join(' ')
+      expect(text).not.toMatch(/₦|emamectin|20 ml|07:00|undefined/)
+    })
+
+    it(`${lang}: unknown harvest wait adds a "check the label" line`, () => {
+      const unknown = buildPlan({ ...base, chemical: { ...base.chemical!, phiDays: null } }, lang)[4]
+      expect(unknown.length).toBeGreaterThan(buildPlan({ ...base, chemical: null, organic: null }, lang)[4].length)
+    })
+  }
+
   it('virus: remove sick plants first', () => {
     expect(buildPlan({ ...base, isVirus: true }, 'en')[1].startsWith('Pull out and burn sick plants')).toBe(true)
   })

@@ -72,7 +72,20 @@ describe('USSD screens', () => {
   })
 
   it('option 1 gives a routing receipt', () => {
-    expect(reportScreen('SIM-1A2B3C', 'Fall Armyworm', 'Oyun')).toContain('sent to Oyun Extension Desk (sample)')
+    expect(reportScreen('SIM-1A2B3C', 'Fall Armyworm', 'Oyun', true)).toContain('sent to Oyun Extension Desk (sample)')
+  })
+
+  it('option 1 says "Not sent" when the report stayed on the phone', () => {
+    const s = reportScreen('SIM-1A2B3C', 'Fall Armyworm', 'Oyun', false)
+    expect(s).toContain('Not sent')
+    expect(s).not.toContain('Received')
+  })
+
+  it('option 2 never says safe for a healthy or unclear leaf, or with rain unknown', () => {
+    const safe = { ...base, safeNow: true, rainPct: 5 }
+    expect(sprayScreen({ ...safe, hold: 'healthy' })).toContain('NO SPRAY NEEDED')
+    expect(sprayScreen({ ...safe, hold: 'unclear' })).toContain('DO NOT SPRAY YET')
+    expect(sprayScreen({ ...base, rainPct: null, windowLabel: null })).toContain('Rain forecast missing')
   })
 })
 
@@ -84,6 +97,13 @@ describe('one-SMS plan', () => {
     expect(s).toMatch(/^AgriPulse: Fall Armyworm on Maize\. Spray (Tomorrow|Tmrw) 07:00-09:00\./)
     expect(s).toContain('Gloves+mask')
     expect(planSms({ ...plan, chemical: { ...plan.chemical!, dose: '20 ml' } })).toMatch(/Mix 20 ml per 15L knap(sack)?/)
+  })
+
+  it('healthy leaf: no spray needed', () => {
+    const s = planSms({ ...plan, healthy: true })
+    expect(s).toContain('No spray needed')
+    expect(s).not.toMatch(/Mix|emamectin|Gloves/)
+    expect(s.length).toBeLessThanOrEqual(SMS_MAX)
   })
 
   it('handles virus and low-confidence plans', () => {

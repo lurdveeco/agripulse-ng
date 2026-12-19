@@ -104,9 +104,11 @@ export function MarketCard({ r }: { r: RunResult }) {
         </div>
       </div>
 
-      <button type="button" onClick={openInvoice} className="tap glass mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold">
-        <FileText className="size-4 text-gold" aria-hidden /> Generate Order Invoice
-      </button>
+      {!r.healthy && (
+        <button type="button" onClick={openInvoice} className="tap glass mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl px-3 text-sm font-semibold">
+          <FileText className="size-4 text-gold" aria-hidden /> Generate Order Invoice
+        </button>
+      )}
       <p className="mt-2 text-[11px] text-ink-muted">Sample prices and transport, {PRICE_LABEL}. Transport ≈ ₦2,000 + ₦8 per km per bag.</p>
 
       {invoice && <InvoiceModal inv={invoice} onClose={() => setInvoice(null)} />}

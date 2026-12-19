@@ -24,6 +24,8 @@ export interface SentReport {
   id: string | null
   disease: string
   lga: string
+  /** True only when Supabase saved it; false means it stayed on this device */
+  saved: boolean
 }
 
 type Msg = { type: 'insert'; report: RadarReport } | { type: 'visited'; id: string }
@@ -205,7 +207,7 @@ export function useReports(onNew: (message: string) => void, offline: boolean): 
         () => null,
       )
       // Realtime delivers it, with the toast and ripple
-      if (out.status === 'completed' && out.value) return { ...sent, id: out.value.id }
+      if (out.status === 'completed' && out.value) return { ...sent, id: out.value.id, saved: true }
       setNote(`Fallback used: simulated on this device (${out.status === 'completed' ? 'no id returned' : out.fallbackReason})`)
     }
     const r: RadarReport = {
@@ -225,7 +227,7 @@ export function useReports(onNew: (message: string) => void, offline: boolean): 
     saveLocalReport(r)
     incoming(r, true)
     broadcast({ type: 'insert', report: r })
-    return { ...sent, id: r.id }
+    return { ...sent, id: r.id, saved: false }
   }, [offline, incoming])
 
   return { reports, fresh, source, realtime, note, addFromRun, markVisited, simulate }

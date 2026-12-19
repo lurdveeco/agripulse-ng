@@ -52,7 +52,7 @@ export function FeaturePhone({ result, crop, placeId, forceRainOn, offline, api 
     // Same decision as the app: reuse this run's forecast for this place, or fetch it now (8 s timeout, labelled fallback).
     if (result && result.place.id === place.id) {
       const saved = result.money.delayRecommended ? result.money.timingSaved : undefined
-      show('result', sprayScreen(sprayFacts(place.name, result.forecast, result.plan, saved)))
+      show('result', sprayScreen(sprayFacts(place.name, result.forecast, result.plan, saved, result.healthy ? 'healthy' : result.lowConfidence ? 'unclear' : undefined)))
     } else {
       const nowLocal = lagosNowLocal()
       const out = await withTimeout((signal) => fetchForecast(place.lat, place.lon, signal), () => seasonalForecast(nowLocal), { forceFallback: offline })
@@ -74,7 +74,7 @@ export function FeaturePhone({ result, crop, placeId, forceRainOn, offline, api 
     setBusy(true)
     show('result', 'Sending report...')
     const sent = await api.simulate({ sampleId: choice.sampleId, placeId: kwaraPlace.id })
-    show('result', reportScreen(sent.id ?? 'sent', sent.disease, sent.lga))
+    show('result', reportScreen(sent.id ?? 'sent', sent.disease, sent.lga, sent.saved))
     setBusy(false)
   }
 

@@ -9,8 +9,8 @@ export interface CurrentWeather {
   tempC: number
   humidityPct: number
   windKmh: number
-  /** Rain chance for the current hour, % */
-  precipProb: number
+  /** Rain chance for the current hour, %; null if unknown */
+  precipProb: number | null
 }
 
 export interface Forecast {
@@ -49,7 +49,7 @@ export function parseOpenMeteo(json: unknown): Forecast {
   if (!h?.time?.length || !j.current?.time) throw new Error('Unexpected Open-Meteo response')
   const hours: HourForecast[] = h.time.map((time, i) => ({
     time,
-    precipProb: n(h.precipitation_probability?.[i]),
+    precipProb: h.precipitation_probability?.[i] ?? null,
     windKmh: n(h.wind_speed_10m?.[i]),
     tempC: n(h.temperature_2m?.[i]),
   }))
@@ -110,6 +110,6 @@ export function forceRain(f: Forecast, pct = 70): Forecast {
   const start = f.nowIndex + 1
   const endOfDay = f.hours.findIndex((h, i) => i > f.nowIndex && hourOf(h.time) >= 19)
   const end = Math.max(start + 3, endOfDay < 0 ? start + 3 : endOfDay)
-  const hours = f.hours.map((h, i) => (i >= start && i < end ? { ...h, precipProb: Math.max(h.precipProb, pct) } : h))
+  const hours = f.hours.map((h, i) => (i >= start && i < end ? { ...h, precipProb: Math.max(h.precipProb ?? 0, pct) } : h))
   return { ...f, hours, rainForced: true, current: { ...f.current } }
 }

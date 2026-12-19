@@ -138,5 +138,12 @@
     "what_agent_did": "Filled this build log from the real history: my messages, the phase results, test counts and every problem I reported with its cause and fix. Updated the test badge to 200/200.",
     "how_i_checked": "Asked for every problem I reported to be listed with my own words.",
     "what_i_fixed_or_decided": "Decided the log should show my exact requests for each fix."
+  },
+  {
+    "time": "2026-12-19 09:30",
+    "prompt_to_agent": "F8 QA review, then: Fix the 6 suggested, then push",
+    "what_agent_did": "The review found 42 problems: 3 critical, 9 high, 22 medium and 8 low (docs/qa-review.md). Fixed six. (1) A healthy leaf now shows 'No spray needed' instead of a buy and spray plan. (3) The app says a report was received only when it was really saved; otherwise it says 'Not sent'. (4) Uploaded photos now say to check the label for the days to wait before harvest. (7) 'SAFE TO SPRAY NOW' is hidden when the diagnosis is unclear or the leaf is healthy. (8) Missing rain data is unknown, not 0%. (12) No return figure is shown for a virus that no spray cures. Added tests for each.",
+    "how_i_checked": "Read the ranked QA list and chose which fixes to make.",
+    "what_i_fixed_or_decided": "Chose to fix 1, 3, 4, 7, 8 and 12 before judging (the unsafe or misleading ones); left the rest listed in docs/qa-review.md."
   }
 ]

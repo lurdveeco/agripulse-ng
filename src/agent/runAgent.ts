@@ -5,7 +5,7 @@
  *
  * Branches visible in the trace:
  *  - confidence < 60%  → "Low confidence — asking for a clearer photo and
- *    escalating to the LGA extension desk", chemical advice skipped
+ *    pointing to the LGA extension officer", chemical advice skipped
  *  - rain ≥ 40% within 3 h → "Rain risk — re-planning" + a second
  *    find_spray_window call that returns the next safe 2-hour window
  *
@@ -80,6 +80,8 @@ export interface RunResult {
   imageUrl: string | null
   diagnosis: Diagnosis
   lowConfidence: boolean
+  /** Confidently healthy: no cures, no spray plan, no costs */
+  healthy: boolean
   place: Place
   forecast: Forecast
   plan: SprayPlan
@@ -99,7 +101,8 @@ export interface RunResult {
     bags: number
     inputHub: HubPlace
   }
-  report: { id: string; desk: string; status: 'Received'; savedTo: 'supabase' | 'device' | 'not saved'; nearbyCount: number }
+  /** "Received" only when Supabase saved the report, so the officer view can show it */
+  report: { id: string; desk: string; status: 'Received' | 'Not sent'; savedTo: 'supabase' | 'device' | 'not saved'; nearbyCount: number }
   lessonTitle: string
   followupLocal: string
 }
@@ -120,7 +123,7 @@ export function sellingHubs(place: Place, crop: Crop): Hub[] {
 
 export const LOW_CONFIDENCE = 60
 export const SAVE_MIN_CONFIDENCE = 40
-export const LOW_CONF_THOUGHT = 'Low confidence — asking for a clearer photo and escalating to the LGA extension desk'
+export const LOW_CONF_THOUGHT = 'Low confidence — asking for a clearer photo and pointing to the LGA extension officer'
 export const RAIN_THOUGHT = 'Rain risk — re-planning'
 
 export const TOOL_ORDER: ToolName[] = [
@@ -268,7 +271,8 @@ export async function runAgent(
     },
   )
   if (handle.cancelled) return null
-  const lowConfidence = diagnosis.healthy ? false : diagnosis.confidence < LOW_CONFIDENCE
+  const lowConfidence = diagnosis.confidence < LOW_CONFIDENCE
+  const healthy = diagnosis.healthy && !lowConfidence
   steps[0].observation = diagnosis.source === 'fallback'
     ? `No reliable diagnosis · confidence 0% · ${steps[0].fallbackReason ?? 'fallback'}`
     : `${diagnosis.disease} (${diagnosis.pathogen}) · ${diagnosis.confidence}% confidence · ${diagnosis.severity} · ${diagnosis.leaf_area_pct}% of leaf affected · ${diagnosis.lesions.length} lesion boxes`
@@ -293,7 +297,7 @@ export async function runAgent(
         value: f,
         observation:
           `${f.source === 'open-meteo' ? 'Open-Meteo' : 'Seasonal estimate'} · now ${num1(c.tempC)}°C, humidity ${Math.round(c.humidityPct)}%, wind ${num1(c.windKmh)} km/h · ` +
-          `max rain next 3 h ${rain3}%${f.rainForced ? ' (demo: rain forced)' : ''} · ${f.hours.length} hourly points`,
+          `max rain next 3 h ${rain3 === null ? 'unknown' : `${rain3}%`}${f.rainForced ? ' (demo: rain forced)' : ''} · ${f.hours.length} hourly points`,
         fallbackReason: out.status === 'fallback' ? out.fallbackReason : undefined,
       }
     },
@@ -357,6 +361,8 @@ export async function runAgent(
     at('price_cure'),
     lowConfidence
       ? { thought: LOW_CONF_THOUGHT, call: `price_cure(skip_chemical=true, reason="confidence ${diagnosis.confidence}%")`, branch: 'low-confidence' }
+      : healthy
+      ? { thought: 'The leaf looks healthy: no spray needed, so there is nothing to price.', call: 'price_cure(skip=true, reason="healthy leaf")' }
       : {
           thought: isVirus
             ? 'This is a virus: no spray cures it. Pricing whitefly control and clean planting material instead.'
@@ -370,6 +376,7 @@ export async function runAgent(
           observation: 'Chemical advice skipped. Retake tips shown: daylight, one leaf, fill the frame.',
         }
       }
+      if (healthy) return { value: { organic: null, chemical: null, isVirus: false }, observation: 'No spray needed: nothing to buy.' }
       const organic = cureCalc(diagnosis.organic, input)
       const chemical = cureCalc(diagnosis.chemical, input)
       const part = (label: string, c: CureCalc | null) =>
@@ -408,7 +415,7 @@ export async function runAgent(
   const report = await step<RunResult['report']>(
     at('route_to_extension_desk'),
     {
-      thought: lowConfidence ? 'Escalating to the extension desk so an officer can check this farm.' : 'Logging the outbreak and routing it to the LGA extension desk.',
+      thought: healthy ? 'Healthy leaf: checking whether there is anything to report.' : lowConfidence ? 'The diagnosis is uncertain: saving it for the extension desk only if it is clear enough.' : 'Logging the outbreak and routing it to the LGA extension desk.',
       call: `route_to_extension_desk(lga=${q(place.name)}, disease=${q(diagnosis.disease)}, severity=${q(diagnosis.severity)}, confidence=${diagnosis.confidence})`,
     },
     async () => {
@@ -430,8 +437,10 @@ export async function runAgent(
       const shouldSave = !diagnosis.healthy && diagnosis.confidence >= SAVE_MIN_CONFIDENCE
       if (!shouldSave) {
         return {
-          value: { id, desk, status: 'Received' as const, savedTo: 'not saved' as const, nearbyCount: countNearby() },
-          observation: `${id} → ${desk} · Received · escalated for a field visit (confidence below ${SAVE_MIN_CONFIDENCE}%, not logged on the radar)`,
+          value: { id, desk, status: 'Not sent' as const, savedTo: 'not saved' as const, nearbyCount: countNearby() },
+          observation: diagnosis.healthy
+            ? 'No report sent: no disease or pest found'
+            : `Not sent: confidence is below ${SAVE_MIN_CONFIDENCE}%. Retake the photo or show the leaf to your LGA extension officer`,
           fallbackReason: listed?.status === 'fallback' ? listed.fallbackReason : undefined,
         }
       }
@@ -459,8 +468,8 @@ export async function runAgent(
       if (savedTo === 'device') saveLocalReport({ ...base, id: finalId, createdAtMs: nowMs, sample: true })
       const count = countNearby(finalId) + 1
       return {
-        value: { id: finalId, desk, status: 'Received' as const, savedTo, nearbyCount: count },
-        observation: `${finalId.length > 12 ? finalId.slice(0, 8) : finalId} → ${desk} · Received · saved ${savedTo === 'supabase' ? 'to Supabase' : 'on this device'} · ${count} ${diagnosis.disease} report${count === 1 ? '' : 's'} within 30 km in 7 days`,
+        value: { id: finalId, desk, status: savedTo === 'supabase' ? ('Received' as const) : ('Not sent' as const), savedTo, nearbyCount: count },
+        observation: `${finalId.length > 12 ? finalId.slice(0, 8) : finalId} → ${desk} · ${savedTo === 'supabase' ? 'Received · saved to Supabase' : 'Not sent · saved on this device only'} · ${count} ${diagnosis.disease} report${count === 1 ? '' : 's'} within 30 km in 7 days`,
         fallbackReason: out.status === 'fallback' ? out.fallbackReason : listed?.status === 'fallback' ? listed.fallbackReason : undefined,
       }
     },
@@ -468,7 +477,7 @@ export async function runAgent(
   if (handle.cancelled) return null
 
   /* 7. teach_farmer -------------------------------------------------- */
-  const lessonTitle = lowConfidence ? 'Take a clear leaf photo' : (sample?.lessonTitle ?? `Spot ${diagnosis.disease} early`)
+  const lessonTitle = lowConfidence ? 'Take a clear leaf photo' : healthy ? 'Check your crop every week' : (sample?.lessonTitle ?? `Spot ${diagnosis.disease} early`)
   await step(
     at('teach_farmer'),
     { thought: 'Turning this case into a 3-card lesson so the farmer can spot it early next time.', call: `teach_farmer(topic=${q(lessonTitle)}, lang=${q(input.lang)}, cards=3, quiz=3)` },
@@ -492,7 +501,9 @@ export async function runAgent(
   const knapsacks = sprayCure?.dose.knapsacks ?? 0
   const labour = labourCost(knapsacks, LABOUR_PER_KNAPSACK)
   const productCost = sprayCure ? Math.round((sprayCure.dose.costMin + sprayCure.dose.costMax) / 2) : 0
-  const delayRecommended = !lowConfidence && !plan.safeNow
+  // Waiting only "saves" money when bad weather is known, not when the rain forecast is missing.
+  const rainKnown = maxRainAhead(forecast.hours, forecast.nowIndex) !== null
+  const delayRecommended = !lowConfidence && !healthy && rainKnown && !plan.safeNow
   const acres = toAcres(input.farmSize, input.unit)
   const value = cropValue(acres, econ.bagsPerAcre, econ.farmgatePerBag)
   const protect = lowConfidence ? 0 : costOfInaction(value, diagnosis.yield_loss_pct)
@@ -503,6 +514,7 @@ export async function runAgent(
     imageUrl,
     diagnosis,
     lowConfidence,
+    healthy,
     place,
     forecast,
     plan,
@@ -517,7 +529,8 @@ export async function runAgent(
       delayRecommended,
       cropValue: value,
       protect,
-      roi: returnOnSpend(productCost + labour, protect),
+      // No spray cures a virus, so spraying has no "return": spend 0 gives multiple = null, which hides it.
+      roi: returnOnSpend(cures.isVirus ? 0 : productCost + labour, protect),
       market: marketOut.market,
       bags,
       inputHub: marketOut.inputHub,

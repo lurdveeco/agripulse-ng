@@ -35,16 +35,21 @@ export interface SprayFacts {
   place: string
   safeNow: boolean
   windowLabel: string | null
-  rainPct: number
+  /** Null when the forecast has no rain value */
+  rainPct: number | null
   windKmh: number
   tempC: number
   night: boolean
   estimate: boolean
   savedNaira?: number
+  /** Set when the last photo gives no reason to spray, whatever the weather */
+  hold?: SprayHold
 }
 
+export type SprayHold = 'healthy' | 'unclear'
+
 /** The facts behind the spray decision, from the same forecast and plan the app uses. */
-export function sprayFacts(place: string, forecast: Forecast, plan: SprayPlan, savedNaira?: number): SprayFacts {
+export function sprayFacts(place: string, forecast: Forecast, plan: SprayPlan, savedNaira?: number, hold?: SprayHold): SprayFacts {
   const now = forecast.hours[forecast.nowIndex]
   const nowTime = now?.time ?? forecast.observedAt
   return {
@@ -57,11 +62,14 @@ export function sprayFacts(place: string, forecast: Forecast, plan: SprayPlan, s
     night: isNight(nowTime),
     estimate: forecast.source !== 'open-meteo',
     savedNaira,
+    hold,
   }
 }
 
 /** Option 2: the real spray decision on one screen. */
 export function sprayScreen(f: SprayFacts): string {
+  if (f.hold === 'healthy') return fitScreen(`${f.place}: NO SPRAY NEEDED\nYour last leaf photo looks healthy.\n0. Back`)
+  if (f.hold === 'unclear') return fitScreen(`${f.place}: DO NOT SPRAY YET\nThe leaf photo was not clear. Retake it in daylight.\n0. Back`)
   const est = f.estimate ? ' (estimate)' : ''
   if (f.safeNow) {
     return fitScreen(
@@ -71,7 +79,7 @@ export function sprayScreen(f: SprayFacts): string {
     )
   }
   const reason =
-    f.rainPct >= SPRAY_RULES.rainUnsafePct
+    f.rainPct !== null && f.rainPct >= SPRAY_RULES.rainUnsafePct
       ? `Rain ${f.rainPct}% in next 3h`
       : f.windKmh >= SPRAY_RULES.windUnsafeKmh
         ? `Wind ${f.windKmh}km/h, spray drifts`
@@ -79,7 +87,9 @@ export function sprayScreen(f: SprayFacts): string {
           ? `Too hot (${f.tempC}C)`
           : f.night
             ? 'Too dark now'
-            : 'Weather not safe'
+            : f.rainPct === null
+              ? 'Rain forecast missing'
+              : 'Weather not safe'
   return fitScreen(
     [
       `${f.place}: DO NOT SPRAY NOW${est}`,
@@ -105,15 +115,19 @@ export function marketScreen(crop: string, farmgatePerBag: number, market: BestM
   return fitScreen(lines.join('\n'))
 }
 
-/** Option 1 result: the routing receipt. */
-export function reportScreen(id: string, disease: string, lga: string): string {
+/** Option 1 result: the routing receipt. Says "sent" only when the report was saved online. */
+export function reportScreen(id: string, disease: string, lga: string, saved: boolean): string {
+  if (!saved) return fitScreen([`Not sent. Report ${id}`, `${disease} in ${lga}: kept on this phone only (no connection).`, '0. Main menu'].join('\n'))
   return fitScreen([`Received. Report ${id}`, `${disease} sent to ${lga} Extension Desk (sample).`, 'Scout 20 plants in a W today.', '0. Main menu'].join('\n'))
 }
 
 /** The plan compressed to ONE SMS of 160 characters or fewer. */
 export function smsPartsFromPlan(p: PlanInput): SmsPlanParts {
   if (p.lowConfidence) {
-    return { problem: `Unclear photo of ${p.crop}`, when: 'Retake 1 leaf in daylight', safety: 'Sent to your LGA extension desk' }
+    return { problem: `Unclear photo of ${p.crop}`, when: 'Retake 1 leaf in daylight', safety: 'Or show it to your LGA extension officer' }
+  }
+  if (p.healthy) {
+    return { problem: `${p.crop} leaf looks healthy`, when: 'No spray needed', safety: 'Check 20 plants in a W every week' }
   }
   const cure = p.chemical ?? p.organic
   const when = p.isVirus

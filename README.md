@@ -5,10 +5,64 @@
 **Autonomous Crop Health & Farm Wealth Agent** for smallholder farmers in Kwara State, Nigeria.
 Kwara AI Summit hackathon. Theme: *Agentic AI: Building Skills, Creating Wealth*.
 
-It works with **no API keys**. Every external call (Open-Meteo, Supabase, and Gemini inside the
-Edge Functions) has an 8 s timeout and a labelled fallback ("Fallback used", in amber), so the
+It works with **no API keys**. Every external call has a timeout (8 s, or 30 s for diagnosing an
+uploaded photo) and a labelled fallback ("Fallback used", in amber), so the
 3 built-in samples always give complete results offline. Press **D three times** to force every
 fallback (the Offline demo switch).
+
+## Built with AI agents
+
+- **Claude Code** (Anthropic) wrote the code. I asked it to plan the app, build it in phases, write the
+  tests, set up Supabase and the Vercel deploy, fix problems I found on the live site, run the accuracy
+  check and do the QA review.
+- **Gemini** (`gemini-3.1-flash-lite`) is the AI inside the app. It diagnoses leaf photos and reads
+  pesticide labels. It did not write code.
+
+What I asked for, what the agent did, how it was checked and what was fixed is logged step by step on the
+[build log page](https://agripulse-ng.vercel.app/build-log) (data in `src/data/buildLog.json`).
+
+How the work was checked:
+
+- 221 automated tests pass (Vitest).
+- I tried real leaf photos on the live site and reported what failed.
+- Accuracy check on 15 labelled photos: 12 correct (80%). All 3 misses were 90 to 95% confident. Details
+  and limits are in `eval/README.md`.
+- QA review: 42 problems found and ranked in `docs/qa-review.md`. I chose six to fix before judging; the
+  rest are listed there as still open.
+
+## Open-source code, APIs and data
+
+| Open-source package | Used for | Licence |
+| --- | --- | --- |
+| React, React DOM | User interface | MIT |
+| React Router | Pages | MIT |
+| Supabase JS | Database and live updates in the browser | MIT |
+| Lucide React | Icons | ISC |
+| qrcode.react | "Open on your phone" QR code | ISC |
+| Plus Jakarta Sans, JetBrains Mono (Fontsource) | Fonts | OFL-1.1 |
+| Tailwind CSS and its Vite plugin | Styling | MIT |
+| Vite and its React plugin | Dev server and build | MIT |
+| TypeScript | Type checking | Apache-2.0 |
+| Vitest | Tests | MIT |
+| oxlint | Code checks | MIT |
+| DefinitelyTyped (`@types/*`) | Type definitions | MIT |
+
+The Supabase CLI is run with `npx` to set up the database and deploy the Edge Functions.
+
+**APIs and services:** Google Gemini API (diagnosis and label reading), Open-Meteo (weather), Supabase
+(Postgres, Edge Functions, Realtime), Vercel (hosting), Google Maps links, WhatsApp `wa.me` links, and the
+browser's Web Speech API (reads the plan aloud).
+
+**Data:**
+
+- Prices, seeded outbreak reports and extension desks are sample data. Place coordinates are approximate.
+- The accuracy check used 13 photos from the
+  [PlantVillage dataset](https://github.com/spMohanty/PlantVillage-Dataset) (its repository states no
+  licence), one
+  [Wikimedia Commons photo](https://commons.wikimedia.org/wiki/File:Zea_mays_damaged_by_Spodoptera_frugiperda_(200218-0814).jpg)
+  by Wee Hong (CC BY-SA 4.0) and one of my own. The photos are not in this repository; their links are in
+  `eval/photos.json`.
+- No secret keys are in the repository. The Supabase address and public key in the code are meant to be public.
 
 ## Run it
 
@@ -91,7 +145,7 @@ it lives only in Supabase secrets.
   (`responseMimeType: application/json` + `responseSchema`) → `validateDiagnosis` (clamps numbers,
   whitelists enums, requires 3+ steps; on failure returns a structured fallback). Saves a report
   when not healthy and confidence ≥ 40. Built-in samples skip Gemini and save with `source = preset`.
-  Gemini gets 7 s on the server so a fallback still arrives inside the browser's 8 s budget.
+  Gemini gets 25 s on the server so a fallback still arrives inside the browser's 30 s budget.
 - **check-label**: Gemini Vision reads the label fields → `labelCheck` verdict, using today's date
   in Africa/Lagos. Each check is logged in `label_checks`.
 - **mark-visited**: sets a report's status to `visited`. **Demo only: it has no authentication in

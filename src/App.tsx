@@ -150,7 +150,7 @@ export default function App() {
               <KpiRow r={result} />
               <DiagnosisCard key={result.report.id} r={result} />
               <CureTabs r={result} />
-              <LabelGuard key={'label-' + result.report.id} r={result} />
+              {!result.healthy && <LabelGuard key={'label-' + result.report.id} r={result} />}
               <SprayPlanner r={result} />
               <MarketCard key={'market-' + result.report.id} r={result} />
               <PlanCard key={'plan-' + result.report.id} r={result} uiLang={lang} />

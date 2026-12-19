@@ -19,13 +19,13 @@ describe('Open-Meteo', () => {
     )
   })
 
-  it('parses hours, finds the current hour, treats nulls as 0', () => {
+  it('parses hours, finds the current hour, keeps missing rain as unknown', () => {
     const f = parseOpenMeteo(sampleJson)
     expect(f.hours).toHaveLength(48)
     expect(f.nowIndex).toBe(10)
     expect(f.current.tempC).toBe(29.4)
     expect(f.current.humidityPct).toBe(31)
-    expect(f.hours[3].precipProb).toBe(0)
+    expect(f.hours[3].precipProb).toBeNull()
     expect(f.source).toBe('open-meteo')
   })
 
@@ -43,7 +43,7 @@ describe('seasonal estimate', () => {
     const t6 = f.hours[6].tempC
     const t15 = f.hours[15].tempC
     expect(t15).toBeGreaterThan(t6)
-    expect(Math.max(...f.hours.map((h) => h.precipProb))).toBeLessThan(40)
+    expect(Math.max(...f.hours.map((h) => h.precipProb ?? 100))).toBeLessThan(40)
   })
 })
 

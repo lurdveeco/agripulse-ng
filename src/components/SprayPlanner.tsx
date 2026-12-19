@@ -1,7 +1,7 @@
 import { CloudRain, Droplets, Thermometer, Wind } from 'lucide-react'
 import type { RunResult } from '../agent/runAgent'
 import { formatNaira } from '../lib/format'
-import { hourOf, SPRAY_RULES, type HourRating } from '../lib/sprayWindow'
+import { hourOf, maxRainAhead, SPRAY_RULES, type HourRating } from '../lib/sprayWindow'
 
 function Gauge({ icon, label, value, unit, pct, warn }: { icon: React.ReactNode; label: string; value: string; unit: string; pct: number; warn: boolean }) {
   return (
@@ -30,10 +30,12 @@ const BLOCK: Record<HourRating, string> = {
 export function SprayPlanner({ r }: { r: RunResult }) {
   const f = r.forecast
   const c = f.current
-  const rain3 = Math.max(...f.hours.slice(f.nowIndex, f.nowIndex + 3).map((h) => h.precipProb), 0)
+  const rain3 = maxRainAhead(f.hours, f.nowIndex)
   const w = r.window
-  const inWindow = (i: number) => w !== null && i >= w.startIndex && i < w.startIndex + w.durationH
-  const safeNow = r.plan.safeNow
+  // Good weather is not advice to spray: only say "safe to spray" when there is a clear problem to treat.
+  const hold = r.healthy ? 'NO SPRAY NEEDED · this leaf looks healthy' : r.lowConfidence ? 'DO NOT SPRAY YET · the diagnosis is not clear' : null
+  const safeNow = r.plan.safeNow && !hold
+  const inWindow = (i: number) => w !== null && !hold && i >= w.startIndex && i < w.startIndex + w.durationH
 
   return (
     <section className="glass fade-up p-4 sm:p-5" style={{ animationDelay: '200ms' }} aria-labelledby="spray-h">
@@ -45,7 +47,9 @@ export function SprayPlanner({ r }: { r: RunResult }) {
         }`}
         role="status"
       >
-        {safeNow ? (
+        {hold ? (
+          <span>{hold}</span>
+        ) : safeNow ? (
           <span>SAFE TO SPRAY NOW{w ? <span className="naira font-medium"> · until {w.end.slice(11, 16)}</span> : null}</span>
         ) : (
           <span>
@@ -60,6 +64,8 @@ export function SprayPlanner({ r }: { r: RunResult }) {
               <>
                 Best window: <span className="naira">{r.windowLabel}</span>
               </>
+            ) : rain3 === null ? (
+              'Rain forecast missing: check the sky and try again later'
             ) : (
               'No safe 2-hour window in the next 48 h'
             )}
@@ -71,7 +77,7 @@ export function SprayPlanner({ r }: { r: RunResult }) {
         <Gauge icon={<Thermometer className="size-3.5" aria-hidden />} label="Temperature" value={c.tempC.toFixed(1)} unit="°C" pct={(c.tempC / 45) * 100} warn={c.tempC > SPRAY_RULES.tempUnsafeC} />
         <Gauge icon={<Droplets className="size-3.5" aria-hidden />} label="Humidity" value={String(Math.round(c.humidityPct))} unit="%" pct={c.humidityPct} warn={false} />
         <Gauge icon={<Wind className="size-3.5" aria-hidden />} label="Wind" value={c.windKmh.toFixed(1)} unit="km/h" pct={(c.windKmh / 30) * 100} warn={c.windKmh >= SPRAY_RULES.windUnsafeKmh} />
-        <Gauge icon={<CloudRain className="size-3.5" aria-hidden />} label="Rain chance (3 h)" value={String(rain3)} unit="%" pct={rain3} warn={rain3 >= SPRAY_RULES.rainUnsafePct} />
+        <Gauge icon={<CloudRain className="size-3.5" aria-hidden />} label="Rain chance (3 h)" value={rain3 === null ? '?' : String(rain3)} unit={rain3 === null ? 'unknown' : '%'} pct={rain3 ?? 0} warn={rain3 === null || rain3 >= SPRAY_RULES.rainUnsafePct} />
       </div>
 
       <p className="mt-4 mb-1.5 text-sm font-semibold">Next 48 hours</p>
