@@ -42,6 +42,13 @@
     "what_i_fixed_or_decided": "Agreed to keep farmer notes in a private table so live updates can't leak them. Asked for every phase to be pushed to GitHub and created the repo lurdveeco/agripulse-ng."
   },
   {
+    "time": "2026-12-18 14:12",
+    "prompt_to_agent": "I NEED TO UPLOAD EACH PHASE ON GITHUB / yes i approved it",
+    "what_agent_did": "Problem: the GitHub sign-in from the laptop got stuck, so nothing was pushed. Fix: switched to the GitHub device-code sign-in (8-character code at github.com/login/device). Then pushed all phases so far, each with its own tag.",
+    "how_i_checked": "I created the repo, approved the GitHub sign-in and entered the code myself, then saw the phases on GitHub.",
+    "what_i_fixed_or_decided": "Decided every phase must be pushed and tagged on GitHub as it is finished."
+  },
+  {
     "time": "2026-12-18 14:22",
     "prompt_to_agent": "go for Phase 5, the radar map and the /officer view.",
     "what_agent_did": "SVG map of Kwara's 16 LGAs with pulsing hotspots, live reports, toast and routing receipt, 'Simulate a report from another phone', and the extension officer view with Mark visited.",
@@ -63,38 +70,73 @@
     "what_i_fixed_or_decided": "Decided to add my real Gemini and Supabase keys before deploying, so the judges see the live version."
   },
   {
+    "time": "2026-12-18 15:05",
+    "prompt_to_agent": "OPEN THE TERMINAL PANEL LET ME LOG IN / UNABLE TO DO IT AND HOW DO I FIX IT",
+    "what_agent_did": "Problem: the Supabase login window on my laptop didn't work for me. Fix: used a Supabase access token instead, pasted into a git-ignored file on my laptop, so the agent could create the tables, store the Gemini secret and deploy the functions.",
+    "how_i_checked": "I generated the token myself on the Supabase dashboard; the agent then deployed and a real tomato photo was diagnosed.",
+    "what_i_fixed_or_decided": "Asked whether to grant full access; chose a token limited to this one project (shown as 'High risk', 1 project) with a short expiry, to delete after the hackathon."
+  },
+  {
     "time": "2026-12-18 15:17",
-    "prompt_to_agent": "Connect Supabase and deploy the Edge Functions. Tell me which commands to run for the secrets.",
+    "prompt_to_agent": "I NEED TO ADD THE GEMINI API KEY AND SUPABASE KEYS NOW",
     "what_agent_did": "Linked Supabase, applied the schema, stored the Gemini key as a Supabase secret and deployed the functions.",
     "how_i_checked": "I entered my own keys on my laptop, not in chat. A real tomato photo came back as Early Blight at 95% with lesion boxes, and the report appeared on the officer view without a refresh.",
     "what_i_fixed_or_decided": "Gemini 2.5 Flash isn't offered to new keys, so the model is gemini-3.1-flash-lite. Created a Supabase token limited to this one project with a short expiry."
   },
   {
     "time": "2026-12-18 16:25",
-    "prompt_to_agent": "Deploy this to Netlify and give me the public link.",
+    "prompt_to_agent": "deploy AgriPulse NG to a public Netlify link now?",
     "what_agent_did": "Netlify failed because my team had no build credits, so the app was deployed to Vercel at https://agripulse-ng.vercel.app with the public Supabase settings shipped in the code.",
     "how_i_checked": "The live site shows the 'Live: Gemini + Supabase' status; I used it to test my own leaf photo.",
     "what_i_fixed_or_decided": "Chose Vercel instead of Netlify. Only the public Supabase key is in the browser; the Gemini key stays in Supabase secrets."
   },
   {
-    "time": "2026-12-18 17:05",
-    "prompt_to_agent": "On the live site, my Fall Armyworm maize photo returns 0% / Unable to diagnose. Check it out.",
-    "what_agent_did": "Reproduced it with my photo and found the server stopped waiting for Gemini after 7 seconds, while a real photo takes 9-15 seconds. Raised the limit to 25 s on the server and 30 s in the browser, and redeployed.",
-    "how_i_checked": "I found the bug myself by testing my own leaf photo on the live site. After the fix the same photo returned Fall Armyworm at 98%, Critical, with 3 lesion boxes. 199 tests passed.",
-    "what_i_fixed_or_decided": "Approved deploying the fixed functions to Supabase and signed in to the Supabase CLI myself."
+    "time": "2026-12-18 16:58",
+    "prompt_to_agent": "0% / Unable to diagnose / Unknown / Low -- on the live site, using this picture -- retry -- check and re run -- check it out and stop wasting my time",
+    "what_agent_did": "Problem: every real photo on the live site came back as 0% 'Unable to diagnose'. Cause: the server stopped waiting for Gemini after 7 seconds, but a real leaf photo with the full answer (4 languages, lesion boxes) takes 9-15 seconds; the samples skip Gemini, so the demo looked fine. Fix: server timeout 7 s -> 25 s, browser timeout for photo and label steps 8 s -> 30 s (commit 120da2e).",
+    "how_i_checked": "I found it by uploading my own Fall Armyworm maize photo on the live site. After the fix the same photo returned Fall Armyworm, 98% confidence, Critical, 3 lesion boxes in about 10 s. 199 tests passed.",
+    "what_i_fixed_or_decided": "Reported the bug with my photo and approved deploying the fixed Edge Functions to Supabase."
   },
   {
-    "time": "2026-12-18 17:49",
-    "prompt_to_agent": "Now it is not letting me upload a picture.",
-    "what_agent_did": "Split the photo button into Take photo and Choose photo, accepted Windows files with no type (.jfif, .heic), showed a clear message for unreadable images, and made the photo box clickable.",
-    "how_i_checked": "Tried uploading again on the live site after the change.",
+    "time": "2026-12-18 17:32",
+    "prompt_to_agent": "{\"_tag\":\"Error\",\"error\":{\"code\":\"LoginMissingTokenError\",...}} -- open the terminal -- i logged in",
+    "what_agent_did": "Problem: deploying the fixed functions failed with 'Access token not provided' because the Supabase CLI wasn't signed in. The first login window then failed with LoginMissingTokenError because it was started from the agent's session. Fix: opened a clean terminal window for the login; after I signed in, deployed analyze-farm and check-label.",
+    "how_i_checked": "I pasted the error I saw, signed in to Supabase myself in the browser, and the deploy succeeded.",
+    "what_i_fixed_or_decided": "Chose to sign in myself rather than paste any token into the chat."
+  },
+  {
+    "time": "2026-12-18 17:41",
+    "prompt_to_agent": "now it is not letting me upload picture",
+    "what_agent_did": "Problem: the single 'Take or choose photo' button was set to open the camera, so phones open the camera only with no gallery. Fix: two buttons, 'Take photo' (camera) and 'Choose photo' (gallery or files) (commit 0a4f71f).",
+    "how_i_checked": "I tried again after this change and it still failed for me, which led to the next fix.",
     "what_i_fixed_or_decided": "Reported the problem from my own testing."
   },
   {
+    "time": "2026-12-18 17:49",
+    "prompt_to_agent": "still not working",
+    "what_agent_did": "Problem: some Windows photos (.jfif, .heic) arrive with no file type and were refused, and errors were not clear. Fix: accept untyped image files, show a clear message when the browser can't open a HEIC photo, and make the whole photo box open the picker (commit 081c366).",
+    "how_i_checked": "I tried uploading again on the live site and photos uploaded.",
+    "what_i_fixed_or_decided": "Reported that it was still not working instead of accepting the first fix."
+  },
+  {
     "time": "2026-12-19 06:26",
-    "prompt_to_agent": "It is not diagnosing other leaves.",
-    "what_agent_did": "Found that healthy-leaf answers with a short 'no spray needed' treatment were rejected and shown as 'Unable to diagnose', and changed the check to accept them, with a new test.",
-    "how_i_checked": "Tested other leaf photos on the live site and it worked. 200 tests passed.",
-    "what_i_fixed_or_decided": "Asked for the fix to be pushed, the live link added to the README, and the repo tagged final."
+    "prompt_to_agent": "it is not diagnosing other leafs",
+    "what_agent_did": "Checked first whether the Crop box was the cause: sent my maize photo labelled Cassava and Tomato and both still came back Fall Armyworm at 95%, so it was not. Problem found: for a healthy leaf Gemini sends a short 'no spray needed' treatment, which the checker rejected and showed as 'Unable to diagnose'. Fix: accept healthy answers with a thin treatment, plus a new test (commit 9a54553), and redeployed analyze-farm.",
+    "how_i_checked": "I tested other leaves on the live site and wrote 'it is working perfectly'. 200 tests passed.",
+    "what_i_fixed_or_decided": "The crop-setting idea was ruled out by the test, so it was not changed. The two test reports this added (Cassava and Tomato, Ilorin West) are on the radar."
+  },
+  {
+    "time": "2026-12-19 06:29",
+    "prompt_to_agent": "push the fix, add the live link to the top of the README and tag it final",
+    "what_agent_did": "Pushed the healthy-leaf fix, added 'Live demo: https://agripulse-ng.vercel.app' under the README title, and tagged the commit final.",
+    "how_i_checked": "The agent checked GitHub and reported that main had the fix, the README started with the live link, and the final tag was there.",
+    "what_i_fixed_or_decided": "Asked first whether the repo was ready; the check found the fix unpushed, no live link and no tag after phase-7, so I asked for all three."
+  },
+  {
+    "time": "2026-12-19 09:00",
+    "prompt_to_agent": "fill the build log from what was built in each phase... include all the problems you fixed and what I asked you to fix and how it is fixed",
+    "what_agent_did": "Filled this build log from the real history: my messages, the phase results, test counts and every problem I reported with its cause and fix. Updated the test badge to 200/200.",
+    "how_i_checked": "Asked for every problem I reported to be listed with my own words.",
+    "what_i_fixed_or_decided": "Decided the log should show my exact requests for each fix."
   }
 ]
