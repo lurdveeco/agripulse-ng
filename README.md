@@ -173,7 +173,7 @@ it lives only in Supabase secrets.
 - **mark-visited**: sets a report's status to `visited`. **Demo only: it has no authentication in
   this prototype**, so anyone with the URL can mark a report visited. A real deployment needs
   extension-officer sign-in.
-- The model name comes from the `GEMINI_MODEL` secret (code default `gemini-2.5-flash`, but Google no longer offers it to new keys, so set `gemini-3.1-flash-lite`: about 4 s per diagnosis in testing); the key from
+- The model name comes from the `GEMINI_MODEL` secret (code default `gemini-2.5-flash`, but Google no longer offers it to new keys, so set `gemini-3.1-flash-lite`: about 4 s for the AI answer and 9 to 10 s for the whole run on the live site in testing); the key from
   `GEMINI_API_KEY`, server-side only.
 
 ### Data and privacy
