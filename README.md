@@ -1,5 +1,7 @@
 # AgriPulse NG
 
+**Live demo:** https://agripulse-ng.vercel.app
+
 **Autonomous Crop Health & Farm Wealth Agent** for smallholder farmers in Kwara State, Nigeria.
 Kwara AI Summit hackathon. Theme: *Agentic AI: Building Skills, Creating Wealth*.
 
