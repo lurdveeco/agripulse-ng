@@ -62,6 +62,13 @@ describe('buildPlan', () => {
     })
   }
 
+  it('a possible look-alike asks for confirmation before buying, in every language', () => {
+    for (const lang of ['en', 'pcm', 'yo', 'ha'] as const) {
+      expect(buildPlan({ ...base, confirm: true }, lang)[0].length).toBeGreaterThan(buildPlan(base, lang)[0].length)
+      expect(buildPlan({ ...base, confirm: true }, lang)[0]).toContain('LGA')
+    }
+  })
+
   it('virus: remove sick plants first', () => {
     expect(buildPlan({ ...base, isVirus: true }, 'en')[1].startsWith('Pull out and burn sick plants')).toBe(true)
   })

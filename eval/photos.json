@@ -115,5 +115,125 @@
     "crop": "Maize",
     "expected": "Fall Armyworm",
     "local": true
+  },
+  {
+    "file": "plantvillage-maize-northern-leaf-blight-3.jpg",
+    "crop": "Maize",
+    "expected": "Northern Leaf Blight",
+    "folder": "Corn_(maize)___Northern_Leaf_Blight",
+    "pick": 2,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Corn_(maize)___Northern_Leaf_Blight/008d9af0-7568-4a67-bb1a-0e915836ddc0___RS_NLB%204165%20copy%202.jpg"
+  },
+  {
+    "file": "plantvillage-maize-common-rust-3.jpg",
+    "crop": "Maize",
+    "expected": "Common Rust",
+    "folder": "Corn_(maize)___Common_rust_",
+    "pick": 2,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Corn_(maize)___Common_rust_/RS_Rust%201565.JPG"
+  },
+  {
+    "file": "plantvillage-maize-gray-leaf-spot-2.jpg",
+    "crop": "Maize",
+    "expected": "Gray Leaf Spot",
+    "folder": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "pick": 1,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Corn_(maize)___Cercospora_leaf_spot%20Gray_leaf_spot/00a20f6f-e8bd-4453-9e25-36ea70feb626___RS_GLSp%204655.JPG"
+  },
+  {
+    "file": "plantvillage-maize-gray-leaf-spot-3.jpg",
+    "crop": "Maize",
+    "expected": "Gray Leaf Spot",
+    "folder": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "pick": 2,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Corn_(maize)___Cercospora_leaf_spot%20Gray_leaf_spot/0140764c-6157-4995-9ada-9c10b81af3b8___RS_GLSp%204378.JPG"
+  },
+  {
+    "file": "plantvillage-tomato-early-blight-3.jpg",
+    "crop": "Tomato",
+    "expected": "Early Blight",
+    "folder": "Tomato___Early_blight",
+    "pick": 2,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___Early_blight/004cbe60-8ff9-4965-92df-e86694d5e9ba___RS_Erly.B%208253.JPG"
+  },
+  {
+    "file": "plantvillage-tomato-late-blight-3.jpg",
+    "crop": "Tomato",
+    "expected": "Late Blight",
+    "folder": "Tomato___Late_blight",
+    "pick": 2,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___Late_blight/005a2c1f-4e15-49e4-9e5c-61dc3ecf9708___RS_Late.B%205096.JPG"
+  },
+  {
+    "file": "plantvillage-tomato-healthy-3.jpg",
+    "crop": "Tomato",
+    "expected": "Healthy",
+    "folder": "Tomato___healthy",
+    "pick": 2,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___healthy/0031da2a-8edd-468f-a8b1-106657717a32___RS_HL%200105.JPG"
+  },
+  {
+    "file": "icassava-mosaic-1.jpg",
+    "crop": "Cassava",
+    "expected": "Cassava Mosaic Disease",
+    "icassava": "cmd",
+    "pick": 0,
+    "source": "https://huggingface.co/datasets/dpdl-benchmark/cassava test row 1 (test-cmd-265.jpg)"
+  },
+  {
+    "file": "icassava-mosaic-2.jpg",
+    "crop": "Cassava",
+    "expected": "Cassava Mosaic Disease",
+    "icassava": "cmd",
+    "pick": 1,
+    "source": "https://huggingface.co/datasets/dpdl-benchmark/cassava test row 4 (test-cmd-259.jpg)"
+  },
+  {
+    "file": "icassava-brown-streak-1.jpg",
+    "crop": "Cassava",
+    "expected": "Cassava Brown Streak Disease",
+    "icassava": "cbsd",
+    "pick": 0,
+    "source": "https://huggingface.co/datasets/dpdl-benchmark/cassava test row 3 (test-cbsd-382.jpg)"
+  },
+  {
+    "file": "icassava-brown-streak-2.jpg",
+    "crop": "Cassava",
+    "expected": "Cassava Brown Streak Disease",
+    "icassava": "cbsd",
+    "pick": 1,
+    "source": "https://huggingface.co/datasets/dpdl-benchmark/cassava test row 13 (test-cbsd-22.jpg)"
+  },
+  {
+    "file": "icassava-bacterial-blight-1.jpg",
+    "crop": "Cassava",
+    "expected": "Cassava Bacterial Blight",
+    "icassava": "cbb",
+    "pick": 0,
+    "source": "https://huggingface.co/datasets/dpdl-benchmark/cassava test row 0 (test-cbb-151.jpg)"
+  },
+  {
+    "file": "icassava-bacterial-blight-2.jpg",
+    "crop": "Cassava",
+    "expected": "Cassava Bacterial Blight",
+    "icassava": "cbb",
+    "pick": 1,
+    "source": "https://huggingface.co/datasets/dpdl-benchmark/cassava test row 15 (test-cbb-61.jpg)"
+  },
+  {
+    "file": "icassava-healthy-1.jpg",
+    "crop": "Cassava",
+    "expected": "Healthy",
+    "icassava": "healthy",
+    "pick": 0,
+    "source": "https://huggingface.co/datasets/dpdl-benchmark/cassava test row 22 (test-healthy-11.jpg)"
+  },
+  {
+    "file": "icassava-healthy-2.jpg",
+    "crop": "Cassava",
+    "expected": "Healthy",
+    "icassava": "healthy",
+    "pick": 1,
+    "source": "https://huggingface.co/datasets/dpdl-benchmark/cassava test row 32 (test-healthy-99.jpg)"
   }
 ]

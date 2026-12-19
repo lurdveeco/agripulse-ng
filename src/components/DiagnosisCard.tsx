@@ -112,6 +112,18 @@ export function DiagnosisCard({ r }: { r: RunResult }) {
               )}
             </>
           )}
+          {d.alternatives && (
+            <div className="mt-3 rounded-xl border border-gold/40 bg-gold/10 p-3 text-sm" data-testid="alternatives">
+              <ul className="space-y-1.5">
+                {d.alternatives.map((a) => (
+                  <li key={a.disease}>
+                    <span className="font-semibold text-gold">Could also be: {a.disease}.</span> Check: {a.how_to_tell}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 font-semibold">Confirm with your extension officer before you buy or spray.</p>
+            </div>
+          )}
           <p className="mt-2 text-[11px] text-ink-muted">
             Source: {d.source === 'preset' ? 'offline sample answer' : d.source === 'gemini' ? 'Gemini Vision' : 'fallback'}
           </p>

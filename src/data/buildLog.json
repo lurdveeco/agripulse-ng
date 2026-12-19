@@ -145,5 +145,12 @@
     "what_agent_did": "The review found 42 problems: 3 critical, 9 high, 22 medium and 8 low (docs/qa-review.md). Fixed six. (1) A healthy leaf now shows 'No spray needed' instead of a buy and spray plan. (3) The app says a report was received only when it was really saved; otherwise it says 'Not sent'. (4) Uploaded photos now say to check the label for the days to wait before harvest. (7) 'SAFE TO SPRAY NOW' is hidden when the diagnosis is unclear or the leaf is healthy. (8) Missing rain data is unknown, not 0%. (12) No return figure is shown for a virus that no spray cures. Added tests for each.",
     "how_i_checked": "Read the ranked QA list and chose which fixes to make.",
     "what_i_fixed_or_decided": "Chose to fix 1, 3, 4, 7, 8 and 12 before judging (the unsafe or misleading ones); left the rest listed in docs/qa-review.md."
+  },
+  {
+    "time": "2026-12-19 09:55",
+    "prompt_to_agent": "CAN THE Feasibility PROBLEM BE FIXED? ... YES (to three improvements: be honest about doubt, a bigger accuracy test with cassava, and a 'How this scales' note in the README)",
+    "what_agent_did": "(1) Photo answers now show at most 90% confidence and name up to 2 look-alike diseases with a simple check, and the plan asks the farmer to confirm with the extension officer before buying. (2) Doubled the accuracy check to 30 photos, including 8 cassava photos. (3) Added 'How this scales' to the README with the measured cost per photo. Problem found: the first version of the new prompt made a healthy maize leaf come back as Maize Streak Virus, because the prompt named that disease as an example. Fix: removed the examples and ran the whole test again.",
+    "how_i_checked": "Accuracy check: 23 of 30 correct (maize 10/13, tomato 8/9, cassava 5/8). 226 tests passed. The agent compared the old and new prompts on the same 30 photos (22 and 23 correct).",
+    "what_i_fixed_or_decided": "Approved the three improvements. Still open: one sick cassava leaf was called healthy, and the app warns about look-alikes on every disease, not only the doubtful ones."
   }
 ]

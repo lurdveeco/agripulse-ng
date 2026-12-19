@@ -2,7 +2,7 @@
 
 Date: 19 December 2026. Commit reviewed: `571c31b`.
 
-**Fixed since the review (19 December 2026):** C1, C3, H1, H4, H5 (rain only), H9 and M15. Itiola chose the first six; M15 is the same problem as C1. Everything else is still open. The evidence column describes the app before the fixes.
+**Fixed since the review (19 December 2026):** C1, C3, H1, H4, H5 (rain only), H9 and M15. C2 is partly fixed. Itiola chose the first six; M15 is the same problem as C1. Everything else is still open. The evidence column describes the app before the fixes.
 
 How it was checked:
 
@@ -16,7 +16,7 @@ Layout was checked at 360 px (local build), 390 px and 1366 px (live site).
 | # | Problem | Evidence | Suggested fix |
 |---|---|---|---|
 | C1 | **A healthy leaf gets a spray plan.** The plan says "Problem: Healthy on your maize", then "Buy", "Mix" and "spray now". For the two healthy tomato photos Gemini's answer included mancozeb and copper hydroxide, which the app would print as things to buy and spray. | Reproduced | If healthy, show "No spray needed" in the plan, SMS, cure tabs, invoice and spray banner. **Fixed:** Healthy leaves show "No spray needed" in the plan, SMS, cure tabs, KPIs, spray banner and phone menu, with no invoice or label check. A "healthy" answer below 60% confidence is treated as unclear. |
-| C2 | **Wrong diagnoses look certain.** All 3 misses in the accuracy check came back at 90-95% confidence, so the "below 60%" safety branch never ran. One fungal disease was called a virus and given an insecticide. | Reproduced | Show the second most likely disease, ask the farmer to confirm symptoms, and say "AI estimate, confirm before buying". |
+| C2 | **Wrong diagnoses look certain.** All 3 misses in the accuracy check came back at 90-95% confidence, so the "below 60%" safety branch never ran. One fungal disease was called a virus and given an insecticide. | Reproduced | Show the second most likely disease, ask the farmer to confirm symptoms, and say "AI estimate, confirm before buying". **Partly fixed:** photo confidence is capped at 90%, and the app names up to 2 look-alike diseases and asks the farmer to confirm first. A sick leaf called healthy still gets no warning. |
 | C3 | **"Sent to LGA extension desk" sends nothing.** The button makes no network call. Below 40% confidence the report is not saved anywhere, but the receipt says "Received" and "desk notified", and the plan says an officer will check. | Reproduced | Save low-confidence reports for the officer view, or change the words to "Not sent: show this to your extension officer". **Fixed:** The fake button is gone. The app says "Received" only when the report was saved online; otherwise it says "Not sent" and tells the farmer to show the leaf to an extension officer. |
 
 ## High

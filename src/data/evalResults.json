@@ -4,28 +4,28 @@
     "expected": "Northern Leaf Blight",
     "agent_answer": "Southern Corn Leaf Blight",
     "correct": false,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "plantvillage-maize-northern-leaf-blight-2.jpg",
     "expected": "Northern Leaf Blight",
     "agent_answer": "Northern Corn Leaf Blight",
     "correct": true,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "plantvillage-maize-common-rust-1.jpg",
     "expected": "Common Rust",
     "agent_answer": "Common Rust",
     "correct": true,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "plantvillage-maize-common-rust-2.jpg",
     "expected": "Common Rust",
     "agent_answer": "Common Rust",
     "correct": true,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "plantvillage-maize-gray-leaf-spot-1.jpg",
@@ -39,69 +39,174 @@
     "expected": "Healthy",
     "agent_answer": "Healthy",
     "correct": true,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "plantvillage-maize-healthy-2.jpg",
     "expected": "Healthy",
     "agent_answer": "Healthy",
     "correct": true,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "plantvillage-tomato-early-blight-1.jpg",
     "expected": "Early Blight",
     "agent_answer": "Early Blight",
     "correct": true,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "plantvillage-tomato-early-blight-2.jpg",
     "expected": "Early Blight",
     "agent_answer": "Late Blight",
     "correct": false,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "plantvillage-tomato-late-blight-1.jpg",
     "expected": "Late Blight",
     "agent_answer": "Late Blight",
     "correct": true,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "plantvillage-tomato-late-blight-2.jpg",
     "expected": "Late Blight",
     "agent_answer": "Late Blight",
     "correct": true,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "plantvillage-tomato-healthy-1.jpg",
     "expected": "Healthy",
     "agent_answer": "Healthy",
     "correct": true,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "plantvillage-tomato-healthy-2.jpg",
     "expected": "Healthy",
     "agent_answer": "Healthy",
     "correct": true,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "wikimedia-maize-fall-armyworm-1.jpg",
     "expected": "Fall Armyworm",
     "agent_answer": "Fall Armyworm",
     "correct": true,
-    "confidence": 95
+    "confidence": 90
   },
   {
     "image": "own-maize-fall-armyworm-1.jpg",
     "expected": "Fall Armyworm",
     "agent_answer": "Fall Armyworm",
     "correct": true,
-    "confidence": 98
+    "confidence": 90
+  },
+  {
+    "image": "plantvillage-maize-northern-leaf-blight-3.jpg",
+    "expected": "Northern Leaf Blight",
+    "agent_answer": "Maize Streak Virus",
+    "correct": false,
+    "confidence": 90
+  },
+  {
+    "image": "plantvillage-maize-common-rust-3.jpg",
+    "expected": "Common Rust",
+    "agent_answer": "Common Rust",
+    "correct": true,
+    "confidence": 90
+  },
+  {
+    "image": "plantvillage-maize-gray-leaf-spot-2.jpg",
+    "expected": "Gray Leaf Spot",
+    "agent_answer": "Gray Leaf Spot",
+    "correct": true,
+    "confidence": 90
+  },
+  {
+    "image": "plantvillage-maize-gray-leaf-spot-3.jpg",
+    "expected": "Gray Leaf Spot",
+    "agent_answer": "Gray Leaf Spot",
+    "correct": true,
+    "confidence": 90
+  },
+  {
+    "image": "plantvillage-tomato-early-blight-3.jpg",
+    "expected": "Early Blight",
+    "agent_answer": "Early Blight",
+    "correct": true,
+    "confidence": 90
+  },
+  {
+    "image": "plantvillage-tomato-late-blight-3.jpg",
+    "expected": "Late Blight",
+    "agent_answer": "Late Blight",
+    "correct": true,
+    "confidence": 90
+  },
+  {
+    "image": "plantvillage-tomato-healthy-3.jpg",
+    "expected": "Healthy",
+    "agent_answer": "Healthy",
+    "correct": true,
+    "confidence": 90
+  },
+  {
+    "image": "icassava-mosaic-1.jpg",
+    "expected": "Cassava Mosaic Disease",
+    "agent_answer": "Cassava Mosaic Disease",
+    "correct": true,
+    "confidence": 90
+  },
+  {
+    "image": "icassava-mosaic-2.jpg",
+    "expected": "Cassava Mosaic Disease",
+    "agent_answer": "Cassava Mosaic Disease",
+    "correct": true,
+    "confidence": 90
+  },
+  {
+    "image": "icassava-brown-streak-1.jpg",
+    "expected": "Cassava Brown Streak Disease",
+    "agent_answer": "Cassava Mosaic Disease",
+    "correct": false,
+    "confidence": 90
+  },
+  {
+    "image": "icassava-brown-streak-2.jpg",
+    "expected": "Cassava Brown Streak Disease",
+    "agent_answer": "Cassava Mosaic Disease",
+    "correct": false,
+    "confidence": 90
+  },
+  {
+    "image": "icassava-bacterial-blight-1.jpg",
+    "expected": "Cassava Bacterial Blight",
+    "agent_answer": "Healthy",
+    "correct": false,
+    "confidence": 90
+  },
+  {
+    "image": "icassava-bacterial-blight-2.jpg",
+    "expected": "Cassava Bacterial Blight",
+    "agent_answer": "Cassava Bacterial Blight",
+    "correct": true,
+    "confidence": 90
+  },
+  {
+    "image": "icassava-healthy-1.jpg",
+    "expected": "Healthy",
+    "agent_answer": "Healthy",
+    "correct": true,
+    "confidence": 90
+  },
+  {
+    "image": "icassava-healthy-2.jpg",
+    "expected": "Healthy",
+    "agent_answer": "Healthy",
+    "correct": true,
+    "confidence": 90
   }
 ]

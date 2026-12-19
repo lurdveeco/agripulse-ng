@@ -12,6 +12,8 @@
  *   (treatments may be omitted only when healthy is true)
  * - other numbers are clamped: leaf_area_pct and yield_loss_pct to 0–100,
  *   prices to ≥ 0 with min ≤ max, box_2d to 0–1000 with min ≤ max
+ * - a photo answer never shows more than MAX_PHOTO_CONFIDENCE: in the accuracy check wrong answers came back at 90-95%
+ * - alternatives (look-alike diseases) are optional; malformed ones are dropped, at most 2 are kept
  * - missing pcm / yo / ha messages fall back to the English message
  */
 
@@ -43,6 +45,12 @@ export interface Messages {
   ha: string
 }
 
+/** Another disease the photo could show, and how the farmer can tell them apart. */
+export interface Alternative {
+  disease: string
+  how_to_tell: string
+}
+
 export interface Diagnosis {
   healthy: boolean
   disease: string
@@ -57,6 +65,8 @@ export interface Diagnosis {
   chemical: Treatment | null
   spray_cost_per_acre_naira: number
   messages: Messages
+  /** Set only when look-alikes were given; samples and old answers have none */
+  alternatives?: Alternative[]
   source: DiagnosisSource
 }
 
@@ -66,6 +76,8 @@ export type ValidationResult =
 
 export const MIN_STEPS = 3
 export const MAX_STEPS = 6
+export const MAX_PHOTO_CONFIDENCE = 90
+export const MAX_ALTERNATIVES = 2
 
 const FALLBACK_STEPS = [
   'Take a clearer photo in daylight: one leaf, filling the frame.',
@@ -161,6 +173,23 @@ function validateLesions(v: unknown, warnings: string[]): Lesion[] {
   return out
 }
 
+function validateAlternatives(v: unknown, disease: string, warnings: string[]): Alternative[] {
+  if (!Array.isArray(v)) return []
+  const seen = new Set([disease.toLowerCase()])
+  const out: Alternative[] = []
+  for (const a of v) {
+    const name = isObj(a) ? str(a.disease).slice(0, 80) : ''
+    const how = isObj(a) ? str(a.how_to_tell).slice(0, 200) : ''
+    if (!name || !how || seen.has(name.toLowerCase())) {
+      warnings.push('dropped an unusable alternative')
+      continue
+    }
+    seen.add(name.toLowerCase())
+    out.push({ disease: name, how_to_tell: how })
+  }
+  return out.slice(0, MAX_ALTERNATIVES)
+}
+
 export function validateDiagnosis(raw: unknown, source: DiagnosisSource = 'gemini'): ValidationResult {
   const errors: string[] = []
   const warnings: string[] = []
@@ -198,11 +227,13 @@ export function validateDiagnosis(raw: unknown, source: DiagnosisSource = 'gemin
 
   if (errors.length) return { ok: false, diagnosis: fallbackDiagnosis(), errors }
 
+  const alternatives = validateAlternatives(raw.alternatives, disease, warnings)
+  const rounded = Math.round(confidence as number)
   const diagnosis: Diagnosis = {
     healthy,
     disease,
     pathogen: str(raw.pathogen, 'Unknown'),
-    confidence: Math.round(confidence as number),
+    confidence: source === 'gemini' ? Math.min(rounded, MAX_PHOTO_CONFIDENCE) : rounded,
     severity: severity as Severity,
     symptoms: Array.isArray(raw.symptoms) ? raw.symptoms.map((s) => str(s)).filter(Boolean) : [],
     leaf_area_pct: Math.round(clampedNum(raw.leaf_area_pct, 0, 100, 'leaf_area_pct', warnings)),
@@ -217,6 +248,7 @@ export function validateDiagnosis(raw: unknown, source: DiagnosisSource = 'gemin
       yo: str(m.yo) || en,
       ha: str(m.ha) || en,
     },
+    ...(alternatives.length ? { alternatives } : {}),
     source,
   }
   return { ok: true, diagnosis, warnings }

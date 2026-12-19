@@ -23,12 +23,31 @@ What I asked for, what the agent did, how it was checked and what was fixed is l
 
 How the work was checked:
 
-- 221 automated tests pass (Vitest).
+- 226 automated tests pass (Vitest).
 - I tried real leaf photos on the live site and reported what failed.
-- Accuracy check on 15 labelled photos: 12 correct (80%). All 3 misses were 90 to 95% confident. Details
-  and limits are in `eval/README.md`.
+- Accuracy check on 30 labelled photos: 23 correct (77%). Maize 10 of 13, tomato 8 of 9, cassava 5 of 8.
+  All 7 wrong answers sounded sure, so the app now caps its confidence at 90% and names look-alike diseases to
+  confirm with an extension officer. Details and limits are in `eval/README.md`.
 - QA review: 42 problems found and ranked in `docs/qa-review.md`. I chose six to fix before judging; the
   rest are listed there as still open.
+
+## How this scales
+
+- **Cost per photo:** about $0.0018, or $1.83 for 1,000 diagnoses. Over the 30 test photos, `gemini-3.1-flash-lite`
+  used 1,547 input and 962 output tokens on average. The
+  [published price](https://ai.google.dev/gemini-api/docs/pricing) on 19 December 2026 was $0.25 per million input
+  tokens and $1.50 per million output tokens. Hosting and database costs are extra. Half of the test photos were
+  answered in under 4.4 seconds.
+- **Weak or no internet:** the 3 built-in samples run offline once the page is open. If live weather fails, the app
+  uses a labelled seasonal estimate. Diagnosing a new photo needs internet.
+- **Farmers without smartphones:** the app includes a working mock-up of a USSD menu (`*347*24#`) and fits the plan
+  into one 160-character SMS. Real use needs a USSD code and an SMS provider.
+- **Extension officers:** `/officer` groups saved reports by LGA, so one officer can see where a disease is spreading.
+  It needs sign-in before real use.
+- **Hosting:** the app is a static site plus three Edge Functions and a Postgres database. It can start on the Vercel
+  and Supabase free plans. Wider use needs paid plans and a limit on requests per person.
+- **Before farmers rely on it:** an agronomist should check the doses, native speakers should check the Yorùbá and
+  Hausa, and accuracy should be tested on local farm photos.
 
 ## Open-source code, APIs and data
 
@@ -56,9 +75,10 @@ browser's Web Speech API (reads the plan aloud).
 **Data:**
 
 - Prices, seeded outbreak reports and extension desks are sample data. Place coordinates are approximate.
-- The accuracy check used 13 photos from the
+- The accuracy check used 20 photos from the
   [PlantVillage dataset](https://github.com/spMohanty/PlantVillage-Dataset) (its repository states no
-  licence), one
+  licence), 8 cassava photos from the iCassava 2019 dataset
+  ([Hugging Face copy](https://huggingface.co/datasets/dpdl-benchmark/cassava), which states no licence), one
   [Wikimedia Commons photo](https://commons.wikimedia.org/wiki/File:Zea_mays_damaged_by_Spodoptera_frugiperda_(200218-0814).jpg)
   by Wee Hong (CC BY-SA 4.0) and one of my own. The photos are not in this repository; their links are in
   `eval/photos.json`.

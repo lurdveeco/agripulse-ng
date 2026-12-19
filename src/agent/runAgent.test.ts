@@ -120,6 +120,17 @@ describe('uploaded photo of a sick leaf', () => {
   })
 })
 
+describe('look-alike diseases', () => {
+  it('a confident answer with a look-alike keeps its advice but asks for confirmation', async () => {
+    const { r, plan } = await run({ ...answer('own-maize'), alternatives: [{ disease: 'Stem Borer', how_to_tell: 'Look for rows of small round holes.' }] })
+    expect(r.lowConfidence).toBe(false)
+    expect(r.diagnosis.confidence).toBeLessThanOrEqual(90)
+    expect(r.diagnosis.alternatives).toHaveLength(1)
+    expect(plan).toContain('confirm with your LGA extension officer before you buy')
+    expect(plan).toContain('Mix:')
+  })
+})
+
 describe('virus', () => {
   it('shows no return on spraying', async () => {
     const { r } = await run(null, { sampleId: 'cassava-mosaic', crop: 'Cassava' })

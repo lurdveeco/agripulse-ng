@@ -42,6 +42,29 @@ describe('validateDiagnosis: valid input', () => {
   })
 })
 
+describe('validateDiagnosis: honest about doubt', () => {
+  const alt = (disease: string, how_to_tell = 'Look under the leaf.') => ({ disease, how_to_tell })
+
+  it('caps photo answers at 90% but leaves samples alone', () => {
+    expect(validateDiagnosis({ ...good(), confidence: 98 }).diagnosis.confidence).toBe(90)
+    expect(validateDiagnosis({ ...good(), confidence: 72 }).diagnosis.confidence).toBe(72)
+    expect(validateDiagnosis({ ...good(), confidence: 98 }, 'preset').diagnosis.confidence).toBe(98)
+  })
+
+  it('old answers without alternatives are still valid', () => {
+    const r = validateDiagnosis(good())
+    expect(r.ok).toBe(true)
+    expect(r.diagnosis).not.toHaveProperty('alternatives')
+    expect(validateDiagnosis({ ...good(), alternatives: 'none' }).ok).toBe(true)
+  })
+
+  it('keeps at most 2 usable look-alikes and drops repeats of the diagnosis', () => {
+    const r = validateDiagnosis({ ...good(), alternatives: [alt('fall armyworm'), alt('Stem Borer'), alt('No hint', ''), 7, alt('Stem borer'), alt('Grasshopper'), alt('Cutworm')] })
+    expect(r.ok).toBe(true)
+    expect(r.diagnosis.alternatives?.map((a) => a.disease)).toEqual(['Stem Borer', 'Grasshopper'])
+  })
+})
+
 describe('validateDiagnosis: fallback cases', () => {
   it('bad severity → fallback', () => {
     const r = validateDiagnosis({ ...good(), severity: 'Severe' })

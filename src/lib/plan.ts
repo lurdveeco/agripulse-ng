@@ -26,6 +26,8 @@ export interface PlanInput {
   lowConfidence: boolean
   /** A confident "healthy" answer: nothing to buy or spray */
   healthy?: boolean
+  /** A look-alike disease is possible: ask for confirmation before buying */
+  confirm?: boolean
   isVirus: boolean
   chemical: PlanCure | null
   organic: PlanCure | null
@@ -82,6 +84,8 @@ type T = {
   safetyWait: string
   /** Added when the days to wait before harvest are not known */
   phiUnknown: string
+  /** Added to the problem step when another disease looks similar */
+  confirmFirst: string
   healthy: (crop: string) => string[]
 }
 
@@ -107,6 +111,7 @@ const TEXT: Record<PlanLang, T> = {
     safety: (phi) => `Safety: wear gloves and a mask, keep children away.${phi ? ` Wait ${phi} days before harvest.` : ''}`,
     safetyWait: 'Safety: keep chemicals locked away until the problem is confirmed.',
     phiUnknown: 'Check the label for how many days to wait before harvest.',
+    confirmFirst: 'It could be another disease: confirm with your LGA extension officer before you buy.',
     healthy: (crop) => [
       `Your ${crop.toLowerCase()} leaf looks healthy.`,
       'No spray needed. Buy nothing.',
@@ -135,6 +140,7 @@ const TEXT: Record<PlanLang, T> = {
     safety: (phi) => `Safety: wear glove and mask, make pikin no come near.${phi ? ` Wait ${phi} days before you harvest.` : ''}`,
     safetyWait: 'Safety: lock the chemical for one place until dem confirm the problem.',
     phiUnknown: 'Check the label for how many days to wait before you harvest.',
+    confirmFirst: 'E fit be another sickness: confirm with your LGA extension officer before you buy.',
     healthy: (crop) => [
       `Your ${crop.toLowerCase()} leaf dey healthy.`,
       'No need to spray. No buy anything.',
@@ -163,6 +169,7 @@ const TEXT: Record<PlanLang, T> = {
     safety: (phi) => `Ààbò: wọ ìbọ̀wọ́ àti ìbòmú, pa àwọn ọmọdé mọ́ kúrò.${phi ? ` Dúró ọjọ́ ${phi} kí o tó kórè.` : ''}`,
     safetyWait: 'Ààbò: ti oògùn pa mọ́ títí a ó fi mọ ìṣòro náà dájú.',
     phiUnknown: 'Wo àkọlé ara oògùn náà fún iye ọjọ́ tí o máa dúró kí o tó kórè.',
+    confirmFirst: 'Ó lè jẹ́ àrùn mìíràn: jẹ́ kí òṣìṣẹ́ àgbẹ̀ LGA rẹ jẹ́rìí sí i kí o tó ra oògùn.',
     healthy: (crop) => [
       `Ewé ${crop} rẹ dára, kò sí àmì àrùn.`,
       'Kò nílò fífọ́n oògùn. Má ṣe ra nǹkankan.',
@@ -191,6 +198,7 @@ const TEXT: Record<PlanLang, T> = {
     safety: (phi) => `Tsaro: saka safar hannu da takunkumi, ka nisantar da yara.${phi ? ` Jira kwana ${phi} kafin girbi.` : ''}`,
     safetyWait: 'Tsaro: ajiye magunguna a kulle har sai an tabbatar da cutar.',
     phiUnknown: 'Duba takardar maganin don sanin kwanakin da za ka jira kafin girbi.',
+    confirmFirst: "Zai iya zama wata cuta dabam: tabbatar da jami'in gona na LGA kafin ka saya.",
     healthy: (crop) => [
       `Ganyen ${crop} ɗinka yana da lafiya.`,
       'Ba a bukatar feshi. Kada ka sayi komai.',
@@ -212,7 +220,7 @@ export function buildPlan(p: PlanInput, lang: PlanLang): string[] {
   const buy = (p.isVirus ? `${t.virusFirst} ` : '') + (p.chemical || p.organic ? t.buy(p.chemical, p.organic) : '')
   const when = p.safeNow && p.windowEnd ? t.whenNow(p.windowEnd) : p.windowLabel ? t.when(localizeWindow(p.windowLabel, lang)) : t.whenNone
   return [
-    t.problem(p, crop, SEV[lang][p.severity]),
+    t.problem(p, crop, SEV[lang][p.severity]) + (p.confirm ? ` ${t.confirmFirst}` : ''),
     buy.trim(),
     spray ? t.mix(spray, p.farm) : t.mixNone,
     when,

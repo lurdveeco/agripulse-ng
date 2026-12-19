@@ -26,6 +26,7 @@ export function toPlanInput(r: RunResult): PlanInput {
     severity: r.diagnosis.severity,
     lowConfidence: r.lowConfidence,
     healthy: r.healthy,
+    confirm: Boolean(r.diagnosis.alternatives?.length),
     isVirus: r.cures.isVirus,
     chemical: planCure(r.cures.chemical, r.sample?.cures.chemical),
     organic: planCure(r.cures.organic, r.sample?.cures.organic),

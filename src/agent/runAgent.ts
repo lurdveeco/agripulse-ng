@@ -275,7 +275,7 @@ export async function runAgent(
   const healthy = diagnosis.healthy && !lowConfidence
   steps[0].observation = diagnosis.source === 'fallback'
     ? `No reliable diagnosis · confidence 0% · ${steps[0].fallbackReason ?? 'fallback'}`
-    : `${diagnosis.disease} (${diagnosis.pathogen}) · ${diagnosis.confidence}% confidence · ${diagnosis.severity} · ${diagnosis.leaf_area_pct}% of leaf affected · ${diagnosis.lesions.length} lesion boxes`
+    : `${diagnosis.disease} (${diagnosis.pathogen}) · ${diagnosis.confidence}% confidence · ${diagnosis.severity} · ${diagnosis.leaf_area_pct}% of leaf affected · ${diagnosis.lesions.length} lesion boxes${diagnosis.alternatives ? ` · could also be ${diagnosis.alternatives.map((a) => a.disease).join(' or ')}` : ''}`
   emit()
 
   /* 2. get_forecast ------------------------------------------------- */

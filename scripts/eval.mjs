@@ -21,6 +21,9 @@ const ACCEPT = {
   'Early Blight': /early blight/i,
   'Late Blight': /late blight/i,
   'Fall Armyworm': /fall armyworm/i,
+  'Cassava Mosaic Disease': /mosaic/i,
+  'Cassava Brown Streak Disease': /brown streak/i,
+  'Cassava Bacterial Blight': /bacterial (leaf )?blight|xanthomonas/i,
 }
 const isCorrect = (expected, d) =>
   expected === 'Healthy' ? d.healthy === true : d.healthy === false && ACCEPT[expected].test(d.disease)
@@ -39,14 +42,24 @@ async function fetchPhotos() {
     folders[p.folder] ??= getJson(base + encodeURIComponent(p.folder)).then((fs) =>
       fs.filter((f) => /\.jpe?g$/i.test(f.name)).sort((a, b) => (a.name < b.name ? -1 : 1)),
     )
+  // iCassava 2019 test split, in dataset order. The true class is in each original file name (test-cmd-12.jpg).
+  const IC = 'dpdl-benchmark/cassava'
+  const ic = list.some((p) => p.icassava)
+    ? (await getJson(`https://datasets-server.huggingface.co/rows?dataset=${IC}&config=default&split=test&offset=0&length=100`)).rows
+    : []
   await Promise.all(
     list.map(async (p) => {
-      if (p.local) return
+      if (p.local || existsSync(`${PHOTOS}/${p.file}`)) return
       let url
       if (p.folder) {
         const f = (await folders[p.folder])[p.pick]
         p.source = f.html_url
         url = f.download_url
+      } else if (p.icassava) {
+        const x = ic.filter((q) => q.row['image/filename'].includes(`test-${p.icassava}-`))[p.pick]
+        if (!x) throw new Error(`No ${p.icassava} photo ${p.pick} in the first 100 rows`)
+        p.source = `https://huggingface.co/datasets/${IC} test row ${x.row_idx} (${x.row['image/filename'].replace(/^b'|'$/g, '')})`
+        url = x.row.image.src
       } else {
         const q = new URLSearchParams({ action: 'query', format: 'json', titles: p.commons, prop: 'imageinfo', iiprop: 'url', iiurlwidth: '960' })
         const info = Object.values((await getJson(`https://commons.wikimedia.org/w/api.php?${q}`)).query.pages)[0].imageinfo[0]
@@ -78,6 +91,7 @@ async function run(envPath) {
       const t0 = Date.now()
       let d
       let error
+      let tokens
       try {
         const r = await fetch(g.geminiUrl(model), {
           method: 'POST',
@@ -86,7 +100,9 @@ async function run(envPath) {
           signal: AbortSignal.timeout(25_000), // same limit as the Edge Function
         })
         if (!r.ok) throw new Error(`Gemini HTTP ${r.status}`)
-        const v = validateDiagnosis(g.parseGeminiJson(await r.json()), 'gemini')
+        const reply = await r.json()
+        tokens = reply.usageMetadata
+        const v = validateDiagnosis(g.parseGeminiJson(reply), 'gemini')
         d = v.diagnosis
         if (!v.ok) error = v.errors.join('; ')
       } catch (e) {
@@ -95,13 +111,23 @@ async function run(envPath) {
       }
       const row = { image: p.file, expected: p.expected, agent_answer: d.disease, correct: !error && isCorrect(p.expected, d), confidence: d.confidence }
       console.log(`${row.correct ? 'OK ' : 'NO '} ${p.file} | ${p.expected} | ${d.disease} (${d.pathogen}) | ${d.confidence}% | ${((Date.now() - t0) / 1000).toFixed(1)} s${error ? ` | ${error}` : ''}`)
-      return { row, raw: { image: p.file, ms: Date.now() - t0, error, diagnosis: d } }
+      return { row, raw: { image: p.file, ms: Date.now() - t0, error, tokens, diagnosis: d }, crop: p.crop }
     }
     const out = []
-    for (let i = 0; i < list.length; i += 3) out.push(...(await Promise.all(list.slice(i, i + 3).map(ask))))
+    for (let i = 0; i < list.length; i += 3) {
+      const t = Date.now()
+      out.push(...(await Promise.all(list.slice(i, i + 3).map(ask))))
+      // Stay under 15 requests a minute, so a rate limit is not counted as a wrong diagnosis.
+      if (i + 3 < list.length) await new Promise((r) => setTimeout(r, Math.max(0, 12_500 - (Date.now() - t))))
+    }
     writeFileSync('src/data/evalResults.json', JSON.stringify(out.map((o) => o.row), null, 2) + '\n')
     writeFileSync('eval/raw-answers.json', JSON.stringify({ model, ran_at: new Date().toISOString(), answers: out.map((o) => o.raw) }, null, 2) + '\n')
-    console.log(`${out.filter((o) => o.row.correct).length}/${out.length} correct with ${model}`)
+    const score = (xs) => `${xs.filter((o) => o.row.correct).length}/${xs.length}`
+    console.log(`${score(out)} correct with ${model}`)
+    for (const c of new Set(out.map((o) => o.crop))) console.log(`  ${c}: ${score(out.filter((o) => o.crop === c))}`)
+    const used = out.map((o) => o.raw.tokens).filter(Boolean)
+    const avg = (f) => Math.round(used.reduce((a, u) => a + f(u), 0) / used.length)
+    console.log(`Average tokens over ${used.length} answers: ${avg((u) => u.promptTokenCount ?? 0)} in, ${avg((u) => (u.candidatesTokenCount ?? 0) + (u.thoughtsTokenCount ?? 0))} out`)
   } finally {
     await vite.close()
   }

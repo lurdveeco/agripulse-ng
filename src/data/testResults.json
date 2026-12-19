@@ -1,14 +1,14 @@
 {
-  "passed": 221,
+  "passed": 226,
   "failed": 0,
-  "total": 221,
+  "total": 226,
   "test_files": 25,
-  "ran_at": "2026-12-19T08:28:40.130Z",
+  "ran_at": "2026-12-19T08:55:18.068Z",
   "tool": "vitest",
   "files": [
     {
       "file": "runAgent.test.ts",
-      "passed": 8,
+      "passed": 9,
       "failed": 0
     },
     {
@@ -78,7 +78,7 @@
     },
     {
       "file": "plan.test.ts",
-      "passed": 23,
+      "passed": 24,
       "failed": 0
     },
     {
@@ -118,7 +118,7 @@
     },
     {
       "file": "validateDiagnosis.test.ts",
-      "passed": 14,
+      "passed": 17,
       "failed": 0
     },
     {
