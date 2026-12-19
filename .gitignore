@@ -45,3 +45,6 @@ desktop.ini
 
 # Raw Vitest JSON report (summary goes to src/data/testResults.json)
 .vitest-results.json
+
+# Accuracy-check photos (sources are in eval/photos.json; fetch with: node scripts/eval.mjs --fetch)
+eval/photos/

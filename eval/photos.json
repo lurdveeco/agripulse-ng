@@ -1,0 +1,119 @@
+[
+  {
+    "file": "plantvillage-maize-northern-leaf-blight-1.jpg",
+    "crop": "Maize",
+    "expected": "Northern Leaf Blight",
+    "folder": "Corn_(maize)___Northern_Leaf_Blight",
+    "pick": 0,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Corn_(maize)___Northern_Leaf_Blight/005318c8-a5fa-4420-843b-23bdda7322c2___RS_NLB%203853%20copy.jpg"
+  },
+  {
+    "file": "plantvillage-maize-northern-leaf-blight-2.jpg",
+    "crop": "Maize",
+    "expected": "Northern Leaf Blight",
+    "folder": "Corn_(maize)___Northern_Leaf_Blight",
+    "pick": 1,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Corn_(maize)___Northern_Leaf_Blight/0079c731-80f5-4fea-b6a2-4ff23a7ce139___RS_NLB%204121.JPG"
+  },
+  {
+    "file": "plantvillage-maize-common-rust-1.jpg",
+    "crop": "Maize",
+    "expected": "Common Rust",
+    "folder": "Corn_(maize)___Common_rust_",
+    "pick": 0,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Corn_(maize)___Common_rust_/RS_Rust%201563.JPG"
+  },
+  {
+    "file": "plantvillage-maize-common-rust-2.jpg",
+    "crop": "Maize",
+    "expected": "Common Rust",
+    "folder": "Corn_(maize)___Common_rust_",
+    "pick": 1,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Corn_(maize)___Common_rust_/RS_Rust%201564.JPG"
+  },
+  {
+    "file": "plantvillage-maize-gray-leaf-spot-1.jpg",
+    "crop": "Maize",
+    "expected": "Gray Leaf Spot",
+    "folder": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+    "pick": 0,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Corn_(maize)___Cercospora_leaf_spot%20Gray_leaf_spot/00120a18-ff90-46e4-92fb-2b7a10345bd3___RS_GLSp%209357.JPG"
+  },
+  {
+    "file": "plantvillage-maize-healthy-1.jpg",
+    "crop": "Maize",
+    "expected": "Healthy",
+    "folder": "Corn_(maize)___healthy",
+    "pick": 0,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Corn_(maize)___healthy/00031d74-076e-4aef-b040-e068cd3576eb___R.S_HL%208315%20copy%202.jpg"
+  },
+  {
+    "file": "plantvillage-maize-healthy-2.jpg",
+    "crop": "Maize",
+    "expected": "Healthy",
+    "folder": "Corn_(maize)___healthy",
+    "pick": 1,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Corn_(maize)___healthy/00665f92-adb0-41eb-bba7-9eeadecfe10e___R.S_HL%208325%20copy%202.jpg"
+  },
+  {
+    "file": "plantvillage-tomato-early-blight-1.jpg",
+    "crop": "Tomato",
+    "expected": "Early Blight",
+    "folder": "Tomato___Early_blight",
+    "pick": 0,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___Early_blight/0012b9d2-2130-4a06-a834-b1f3af34f57e___RS_Erly.B%208389.JPG"
+  },
+  {
+    "file": "plantvillage-tomato-early-blight-2.jpg",
+    "crop": "Tomato",
+    "expected": "Early Blight",
+    "folder": "Tomato___Early_blight",
+    "pick": 1,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___Early_blight/0034a551-9512-44e5-ba6c-827f85ecc688___RS_Erly.B%209432.JPG"
+  },
+  {
+    "file": "plantvillage-tomato-late-blight-1.jpg",
+    "crop": "Tomato",
+    "expected": "Late Blight",
+    "folder": "Tomato___Late_blight",
+    "pick": 0,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___Late_blight/0003faa8-4b27-4c65-bf42-6d9e352ca1a5___RS_Late.B%204946.JPG"
+  },
+  {
+    "file": "plantvillage-tomato-late-blight-2.jpg",
+    "crop": "Tomato",
+    "expected": "Late Blight",
+    "folder": "Tomato___Late_blight",
+    "pick": 1,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___Late_blight/00355ec2-f12c-4015-b8f9-94354f69ce22___RS_Late.B%205311.JPG"
+  },
+  {
+    "file": "plantvillage-tomato-healthy-1.jpg",
+    "crop": "Tomato",
+    "expected": "Healthy",
+    "folder": "Tomato___healthy",
+    "pick": 0,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___healthy/000146ff-92a4-4db6-90ad-8fce2ae4fddd___GH_HL%20Leaf%20259.1.JPG"
+  },
+  {
+    "file": "plantvillage-tomato-healthy-2.jpg",
+    "crop": "Tomato",
+    "expected": "Healthy",
+    "folder": "Tomato___healthy",
+    "pick": 1,
+    "source": "https://github.com/spMohanty/PlantVillage-Dataset/blob/master/raw/color/Tomato___healthy/000bf685-b305-408b-91f4-37030f8e62db___GH_HL%20Leaf%20308.1.JPG"
+  },
+  {
+    "file": "wikimedia-maize-fall-armyworm-1.jpg",
+    "crop": "Maize",
+    "expected": "Fall Armyworm",
+    "commons": "File:Zea mays damaged by Spodoptera frugiperda (200218-0814).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Zea_mays_damaged_by_Spodoptera_frugiperda_(200218-0814).jpg"
+  },
+  {
+    "file": "own-maize-fall-armyworm-1.jpg",
+    "crop": "Maize",
+    "expected": "Fall Armyworm",
+    "local": true
+  }
+]

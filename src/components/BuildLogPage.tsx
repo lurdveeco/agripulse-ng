@@ -81,7 +81,7 @@ export function BuildLogPage() {
       <section className="glass p-4 sm:p-5" aria-labelledby="eval-h">
         <h3 id="eval-h" className="mb-1 text-lg font-bold">Accuracy check</h3>
         <p className="mb-3 text-sm text-ink-muted">
-          Real leaf photos I tested, from <code className="naira">src/data/evalResults.json</code>.
+          Labelled leaf photos (PlantVillage, Wikimedia Commons and one of my own) sent through the app's own prompt and checks, from <code className="naira">src/data/evalResults.json</code>.
           {evals.length === 0 && ' None yet; the greyed row shows the format.'}
         </p>
         <div className="overflow-x-auto rounded-xl border border-emerald/15">

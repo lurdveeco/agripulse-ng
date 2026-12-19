@@ -1,0 +1,1226 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "ran_at": "2026-12-19T08:12:53.734Z",
+  "answers": [
+    {
+      "image": "plantvillage-maize-northern-leaf-blight-1.jpg",
+      "ms": 4002,
+      "diagnosis": {
+        "healthy": false,
+        "disease": "Southern Corn Leaf Blight",
+        "pathogen": "Bipolaris maydis",
+        "confidence": 95,
+        "severity": "Critical",
+        "symptoms": [
+          "elongated tan lesions",
+          "necrotic leaf tissue",
+          "blighting of leaf surface",
+          "brown fungal sporulation"
+        ],
+        "leaf_area_pct": 75,
+        "lesions": [
+          {
+            "box_2d": [
+              100,
+              200,
+              400,
+              500
+            ],
+            "label": "necrotic lesion"
+          },
+          {
+            "box_2d": [
+              500,
+              100,
+              800,
+              400
+            ],
+            "label": "necrotic lesion"
+          },
+          {
+            "box_2d": [
+              200,
+              600,
+              500,
+              900
+            ],
+            "label": "necrotic lesion"
+          },
+          {
+            "box_2d": [
+              600,
+              500,
+              950,
+              850
+            ],
+            "label": "necrotic lesion"
+          }
+        ],
+        "yield_loss_pct": 60,
+        "organic": {
+          "product": "Neem oil extract",
+          "active_ingredient": "Azadirachtin",
+          "registration_note": "Organic alternative, NAFDAC registration not required for raw botanical extracts.",
+          "price_min": 3500,
+          "price_max": 5000,
+          "unit": "1 liter bottle",
+          "dose_per_15l": "50 ml",
+          "steps": [
+            "Mix 50ml of neem oil with 15L of water.",
+            "Add a small amount of mild soap as an emulsifier.",
+            "Spray thoroughly on leaves during early morning.",
+            "Repeat application every 7 days until symptoms subside.",
+            "Always wear protective gloves and mask during application."
+          ]
+        },
+        "chemical": {
+          "product": "Fungicide (Triazole group)",
+          "active_ingredient": "Propiconazole",
+          "registration_note": "Active ingredient is NAFDAC registered for use on maize in Nigeria.",
+          "price_min": 8000,
+          "price_max": 12000,
+          "unit": "250 ml bottle",
+          "dose_per_15l": "15 ml",
+          "steps": [
+            "Mix 15ml of fungicide in 15L of clean water.",
+            "Wear full protective gear including mask and boots.",
+            "Spray evenly on all leaves during cool morning hours.",
+            "Do not harvest for at least 14 days after spraying.",
+            "Dispose of empty containers safely away from water sources."
+          ]
+        },
+        "spray_cost_per_acre_naira": 15000,
+        "messages": {
+          "en": "Your maize is suffering from Southern Corn Leaf Blight, a severe fungal infection. Apply a fungicide like Propiconazole immediately and ensure good field sanitation to prevent further spread.",
+          "pcm": "Your maize get Southern Corn Leaf Blight, e serious fungal infection. Use fungicide like Propiconazole sharp-sharp and make sure you clean your farm well so e no go spread.",
+          "yo": "Àgbàdo rẹ ní àrùn Southern Corn Leaf Blight, èyí jẹ́ àrùn olú tó le koko. Lo oògùn apakòkòrò bí Propiconazole lẹ́sẹ̀kẹsẹ̀ kí o sì tọ́jú oko rẹ dáadáa kí àrùn náà má baà tàn kálẹ̀.",
+          "ha": "Masararka na fama da cutar Southern Corn Leaf Blight, wata mummunar cutar fungal. Yi amfani da maganin fungal kamar Propiconazole nan take kuma tabbatar da tsaftace gonarka don hana yaduwar cutar."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-maize-northern-leaf-blight-2.jpg",
+      "ms": 3917,
+      "diagnosis": {
+        "healthy": false,
+        "disease": "Northern Corn Leaf Blight",
+        "pathogen": "Exserohilum turcicum",
+        "confidence": 95,
+        "severity": "Moderate",
+        "symptoms": [
+          "Cigar-shaped necrotic lesions",
+          "Greyish-tan discoloration",
+          "Leaf tissue death"
+        ],
+        "leaf_area_pct": 15,
+        "lesions": [
+          {
+            "box_2d": [
+              128,
+              252,
+              915,
+              455
+            ],
+            "label": "necrotic lesion"
+          },
+          {
+            "box_2d": [
+              138,
+              506,
+              252,
+              555
+            ],
+            "label": "small lesion"
+          }
+        ],
+        "yield_loss_pct": 25,
+        "organic": {
+          "product": "Neem oil extract",
+          "active_ingredient": "Azadirachtin",
+          "registration_note": "Organic biopesticide, generally exempt from NAFDAC registration for small-scale use.",
+          "price_min": 3500,
+          "price_max": 5000,
+          "unit": "1 liter bottle",
+          "dose_per_15l": "50 ml",
+          "steps": [
+            "Mix 50ml of neem oil with 15L of water.",
+            "Add a small amount of mild soap as an emulsifier.",
+            "Spray early in the morning or late evening.",
+            "Repeat every 7-10 days until symptoms subside.",
+            "Wear protective clothing during application."
+          ]
+        },
+        "chemical": {
+          "product": "Fungicide (Triazole group)",
+          "active_ingredient": "Azoxystrobin or Propiconazole",
+          "registration_note": "NAFDAC registered fungicide for maize leaf diseases in Nigeria.",
+          "price_min": 6000,
+          "price_max": 9000,
+          "unit": "250 ml bottle",
+          "dose_per_15l": "20 ml",
+          "steps": [
+            "Mix 20ml of fungicide in 15L of water.",
+            "Apply thoroughly to cover all leaf surfaces.",
+            "Wear gloves, mask, and boots during application.",
+            "Observe a 14-day pre-harvest interval.",
+            "Dispose of empty containers safely away from water sources."
+          ]
+        },
+        "spray_cost_per_acre_naira": 18000,
+        "messages": {
+          "en": "Your maize has Northern Corn Leaf Blight. Apply a fungicide immediately and ensure good field sanitation to prevent further spread.",
+          "pcm": "Your maize get Northern Corn Leaf Blight. Use fungicide sharp-sharp and make sure you clean your farm well so e no go spread.",
+          "yo": "Àgbàdo rẹ ní àrùn Northern Corn Leaf Blight. Lo oògùn apakòkòrò lẹ́sẹ̀kẹsẹ̀ kí o sì tọ́jú oko rẹ dáadáa láti dènà ìtànkálẹ̀ rẹ̀.",
+          "ha": "Masararka tana dauke da cutar Northern Corn Leaf Blight. Yi amfani da maganin kwayoyin cuta nan take kuma tabbatar da tsaftace gonarka don hana yaduwar cutar."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-maize-common-rust-1.jpg",
+      "ms": 4269,
+      "diagnosis": {
+        "healthy": false,
+        "disease": "Common Rust",
+        "pathogen": "Puccinia sorghi",
+        "confidence": 95,
+        "severity": "Moderate",
+        "symptoms": [
+          "Small reddish-brown pustules on leaf surface",
+          "Chlorotic halos around lesions",
+          "Leaf yellowing and drying"
+        ],
+        "leaf_area_pct": 25,
+        "lesions": [
+          {
+            "box_2d": [
+              150,
+              400,
+              300,
+              550
+            ],
+            "label": "rust pustules"
+          },
+          {
+            "box_2d": [
+              550,
+              450,
+              900,
+              950
+            ],
+            "label": "rust pustules"
+          },
+          {
+            "box_2d": [
+              350,
+              100,
+              600,
+              300
+            ],
+            "label": "rust pustules"
+          }
+        ],
+        "yield_loss_pct": 15,
+        "organic": {
+          "product": "Neem oil extract",
+          "active_ingredient": "Azadirachtin",
+          "registration_note": "Organic alternative, generally safe for use.",
+          "price_min": 3500,
+          "price_max": 5000,
+          "unit": "1 liter bottle",
+          "dose_per_15l": "50 ml",
+          "steps": [
+            "Mix 50ml of neem oil with 15L of water.",
+            "Spray early in the morning or late evening.",
+            "Repeat application every 7 days if symptoms persist.",
+            "Wear protective clothing during application.",
+            "Dispose of empty containers safely away from water sources."
+          ]
+        },
+        "chemical": {
+          "product": "Fungicide (Triazole group)",
+          "active_ingredient": "Tebuconazole",
+          "registration_note": "NAFDAC registered for use on maize in Nigeria.",
+          "price_min": 6000,
+          "price_max": 9000,
+          "unit": "250 ml bottle",
+          "dose_per_15l": "20 ml",
+          "steps": [
+            "Mix 20ml of fungicide in 15L of water.",
+            "Apply thoroughly to cover both sides of leaves.",
+            "Wear gloves, mask, and boots during spraying.",
+            "Do not harvest for at least 14 days after spraying.",
+            "Triple rinse containers and dispose of properly."
+          ]
+        },
+        "spray_cost_per_acre_naira": 12000,
+        "messages": {
+          "en": "Your maize is affected by Common Rust. Apply a fungicide like Tebuconazole or neem oil to manage the spread, and ensure good field sanitation.",
+          "pcm": "Your maize get Common Rust. Use fungicide like Tebuconazole or neem oil to stop am, and make sure you clean your farm well.",
+          "yo": "Àgbàdo rẹ ní àrùn Common Rust. Lo oògùn apakòkòrò bí Tebuconazole tàbí òróró neem láti dènà rẹ̀, kí o sì ríi dájú pé oko rẹ mọ́ tónítóní.",
+          "ha": "Masararka na fama da cutar tsatsa (Common Rust). Yi amfani da maganin fungal kamar Tebuconazole ko man neem don dakatar da yaduwar cutar, kuma tabbatar da tsaftace gonarka."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-maize-common-rust-2.jpg",
+      "ms": 3245,
+      "diagnosis": {
+        "healthy": false,
+        "disease": "Common Rust",
+        "pathogen": "Puccinia sorghi",
+        "confidence": 95,
+        "severity": "Moderate",
+        "symptoms": [
+          "Small cinnamon-brown pustules on leaf surfaces",
+          "Chlorotic halos around lesions",
+          "Leaf tissue necrosis"
+        ],
+        "leaf_area_pct": 25,
+        "lesions": [
+          {
+            "box_2d": [
+              150,
+              200,
+              350,
+              450
+            ],
+            "label": "rust pustules"
+          },
+          {
+            "box_2d": [
+              400,
+              300,
+              600,
+              550
+            ],
+            "label": "rust pustules"
+          },
+          {
+            "box_2d": [
+              650,
+              400,
+              850,
+              700
+            ],
+            "label": "rust pustules"
+          }
+        ],
+        "yield_loss_pct": 15,
+        "organic": {
+          "product": "Neem oil extract",
+          "active_ingredient": "Azadirachtin",
+          "registration_note": "Organic biopesticide, generally exempt from NAFDAC registration for small-scale use.",
+          "price_min": 3500,
+          "price_max": 5000,
+          "unit": "1 liter bottle",
+          "dose_per_15l": "50 ml",
+          "steps": [
+            "Mix 50ml of neem oil with a mild soap emulsifier in 15L of water.",
+            "Spray thoroughly on both sides of leaves during early morning or late evening.",
+            "Repeat application every 7 days until symptoms subside.",
+            "Wear protective gloves and mask during application.",
+            "Dispose of empty containers safely away from water sources."
+          ]
+        },
+        "chemical": {
+          "product": "Fungicide (Triazole group)",
+          "active_ingredient": "Tebuconazole",
+          "registration_note": "NAFDAC registered fungicide for maize rust control.",
+          "price_min": 4500,
+          "price_max": 7000,
+          "unit": "250 ml bottle",
+          "dose_per_15l": "30 ml",
+          "steps": [
+            "Mix 30ml of Tebuconazole in 15L of water in a clean knapsack sprayer.",
+            "Apply evenly to all leaves, ensuring full coverage.",
+            "Wear full PPE including boots, gloves, and face mask.",
+            "Do not harvest for at least 14 days after the last application.",
+            "Triple rinse containers and dispose of them according to local regulations."
+          ]
+        },
+        "spray_cost_per_acre_naira": 12000,
+        "messages": {
+          "en": "Your maize has Common Rust. Apply a fungicide like Tebuconazole or neem oil to stop the spread and protect your yield.",
+          "pcm": "Your maize get Common Rust. Use fungicide like Tebuconazole or neem oil make you stop the spread and protect your harvest.",
+          "yo": "Àgbàdo rẹ ní àrùn Common Rust. Lo oògùn apakòkòrò bí Tebuconazole tàbí òróró neem láti dá àrùn náà dúró kí ó má bàa ba ìkórè rẹ jẹ́.",
+          "ha": "Masararka na dauke da cutar Common Rust. Yi amfani da maganin kwayoyin cuta kamar Tebuconazole ko man neem don dakatar da yaduwar cutar da kuma kare amfanin gonarka."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-maize-gray-leaf-spot-1.jpg",
+      "ms": 3810,
+      "diagnosis": {
+        "healthy": false,
+        "disease": "Maize Streak Virus",
+        "pathogen": "Maize streak virus (MSV)",
+        "confidence": 90,
+        "severity": "Critical",
+        "symptoms": [
+          "Chlorotic streaks parallel to leaf veins",
+          "Stunted plant growth",
+          "Reduced cob development",
+          "Yellowing of leaves"
+        ],
+        "leaf_area_pct": 45,
+        "lesions": [
+          {
+            "box_2d": [
+              150,
+              100,
+              850,
+              450
+            ],
+            "label": "chlorotic streaks"
+          },
+          {
+            "box_2d": [
+              200,
+              600,
+              900,
+              950
+            ],
+            "label": "chlorotic streaks"
+          }
+        ],
+        "yield_loss_pct": 70,
+        "organic": {
+          "product": "Neem oil extract",
+          "active_ingredient": "Azadirachtin",
+          "registration_note": "Organic biopesticide, generally accepted for use.",
+          "price_min": 3500,
+          "price_max": 5000,
+          "unit": "1 liter bottle",
+          "dose_per_15l": "50 ml",
+          "steps": [
+            "Mix 50ml of neem oil with 15L of water.",
+            "Spray early in the morning or late evening.",
+            "Repeat application every 7 days to deter leafhoppers.",
+            "Wear protective clothing while spraying.",
+            "Dispose of empty containers safely away from water sources."
+          ]
+        },
+        "chemical": {
+          "product": "Lambda-cyhalothrin",
+          "active_ingredient": "Lambda-cyhalothrin",
+          "registration_note": "Registered by NAFDAC for control of maize insect vectors.",
+          "price_min": 2500,
+          "price_max": 4000,
+          "unit": "250 ml bottle",
+          "dose_per_15l": "20 ml",
+          "steps": [
+            "Mix 20ml of insecticide in 15L of water.",
+            "Spray thoroughly to target leafhopper vectors.",
+            "Wear gloves, mask, and boots during application.",
+            "Observe a 14-day pre-harvest interval.",
+            "Do not spray near water bodies or beehives."
+          ]
+        },
+        "spray_cost_per_acre_naira": 8000,
+        "messages": {
+          "en": "Your maize is infected with Maize Streak Virus, which is spread by leafhoppers. There is no cure for the virus, so remove and destroy infected plants immediately to protect healthy ones. Use insecticides to control the leafhopper population and plant resistant maize varieties next season.",
+          "pcm": "Your maize get Maize Streak Virus, wey leafhoppers dey spread. No medicine fit cure the virus, so comot and burn all the sick plants make dem no infect the healthy ones. Use insecticide to kill the leafhoppers and plant better seeds next time.",
+          "yo": "Àgbàdo rẹ ní àrùn Maize Streak Virus, èyí tí àwọn kòkòrò leafhopper ń tàn kálẹ̀. Kò sí oògùn fún àrùn yìí, nítorí náà fa àwọn ewéko tí ó ti ní àrùn náà tu kí o sì sun wọ́n láti dáàbò bo àwọn tí ó wà lára. Lo oògùn apakòkòrò láti pa àwọn leafhopper kí o sì gbin irúgbìn tí ó lágbára ní àsìkò tí ó ń bọ̀.",
+          "ha": "Masararka na dauke da cutar Maize Streak Virus, wadda kwari masu tsalle (leafhoppers) suke yadawa. Babu maganin da zai warkar da cutar, don haka ka cire kuma ka kona shuke-shuken da suka kamu da cutar nan take don kare sauran. Yi amfani da maganin kashe kwari don rage yawan kwarin kuma ka shuka iri masu jure cutar a kakar mai zuwa."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-maize-healthy-1.jpg",
+      "ms": 3463,
+      "diagnosis": {
+        "healthy": true,
+        "disease": "Healthy",
+        "pathogen": "None",
+        "confidence": 95,
+        "severity": "Low",
+        "symptoms": [],
+        "leaf_area_pct": 0,
+        "lesions": [],
+        "yield_loss_pct": 0,
+        "organic": {
+          "product": "Neem oil extract",
+          "active_ingredient": "Azadirachtin",
+          "registration_note": "Organic preventative measure, generally exempt from NAFDAC registration for small-scale use.",
+          "price_min": 2500,
+          "price_max": 4000,
+          "unit": "1 liter bottle",
+          "dose_per_15l": "30 ml",
+          "steps": [
+            "Mix 30ml of neem oil with 15L of water.",
+            "Add a small amount of mild soap as an emulsifier.",
+            "Spray early in the morning or late evening.",
+            "Apply every 14 days to maintain plant health."
+          ]
+        },
+        "chemical": {
+          "product": "General foliar fertilizer",
+          "active_ingredient": "NPK 20-20-20",
+          "registration_note": "Fertilizers are regulated by the Federal Ministry of Agriculture and Rural Development in Nigeria.",
+          "price_min": 15000,
+          "price_max": 25000,
+          "unit": "25 kg bag",
+          "dose_per_15l": "50 g",
+          "steps": [
+            "Dissolve 50g of fertilizer in 15L of water.",
+            "Ensure thorough mixing before filling the sprayer.",
+            "Wear protective gloves and mask during application.",
+            "Apply evenly to leaves during cool hours of the day."
+          ]
+        },
+        "spray_cost_per_acre_naira": 5000,
+        "messages": {
+          "en": "Your maize leaf appears healthy with no signs of disease. Continue with good agricultural practices like proper spacing and regular weeding to maintain this status.",
+          "pcm": "Your maize leaf dey fine, no sign of any sickness. Make you continue with good farming practice like correct spacing and make you dey remove weed so that e go continue to dey healthy.",
+          "yo": "Ewe àgbàdo rẹ dára, kò sí àmì àrùn kankan. Tẹ̀síwájú pẹ̀lú iṣẹ́ àgbẹ̀ tó dára bíi gbígbin sí ààyè tó tọ́ àti yíyọ koríko láti jẹ́ kí ó wà ní ìlera.",
+          "ha": "Ganyen masaraka yana da lafiya, babu alamun wata cuta. Ci gaba da kyawawan dabarun noma kamar ba da tazara mai kyau da cire ciyawa don kiyaye wannan lafiyar."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-maize-healthy-2.jpg",
+      "ms": 3514,
+      "diagnosis": {
+        "healthy": true,
+        "disease": "Healthy",
+        "pathogen": "None",
+        "confidence": 95,
+        "severity": "Low",
+        "symptoms": [],
+        "leaf_area_pct": 0,
+        "lesions": [],
+        "yield_loss_pct": 0,
+        "organic": {
+          "product": "Neem oil extract",
+          "active_ingredient": "Azadirachtin",
+          "registration_note": "Organic preventative measure, generally exempt from NAFDAC registration for small-scale use.",
+          "price_min": 2500,
+          "price_max": 4000,
+          "unit": "1 liter bottle",
+          "dose_per_15l": "30 ml",
+          "steps": [
+            "Mix 30ml of neem oil with 15L of water.",
+            "Apply early in the morning or late evening.",
+            "Ensure thorough coverage of both leaf surfaces.",
+            "Repeat every 14 days as a preventative measure."
+          ]
+        },
+        "chemical": {
+          "product": "General foliar fertilizer",
+          "active_ingredient": "NPK 20-20-20",
+          "registration_note": "Registered by NAFDAC for agricultural use in Nigeria.",
+          "price_min": 3500,
+          "price_max": 5000,
+          "unit": "1 kg pack",
+          "dose_per_15l": "50 g",
+          "steps": [
+            "Dissolve 50g of fertilizer in 15L of water.",
+            "Wear gloves and mask during application.",
+            "Spray evenly on leaves during cool hours.",
+            "Store remaining fertilizer in a dry, cool place."
+          ]
+        },
+        "spray_cost_per_acre_naira": 4500,
+        "messages": {
+          "en": "Your maize leaf appears healthy with no signs of disease. Continue with good farm management practices like regular weeding and proper fertilization to maintain crop vigor.",
+          "pcm": "Your maize leaf dey healthy, no sign of any sickness. Continue to dey weed your farm well and use fertilizer so your crop go grow strong.",
+          "yo": "Ewe àgbàdo rẹ dára, kò sí àmì àrùn kankan. Tẹ̀síwájú pẹ̀lú ṣíṣe àbójútó oko rẹ dáadáa, bíi yíyọ koríko àti lílo àjílẹ̀ láti jẹ́ kí àgbàdo rẹ dàgbà dáadáa.",
+          "ha": "Ganyen masararka yana da lafiya, babu alamun wata cuta. Ci gaba da kula da gonarka yadda ya kamata, kamar cire ciyawa da amfani da taki don tabbatar da amfanin gonarka ya girma da kyau."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-tomato-early-blight-1.jpg",
+      "ms": 3807,
+      "diagnosis": {
+        "healthy": false,
+        "disease": "Early Blight",
+        "pathogen": "Alternaria solani",
+        "confidence": 95,
+        "severity": "Critical",
+        "symptoms": [
+          "Concentric rings within dark brown lesions",
+          "Yellowing (chlorosis) around spots",
+          "Leaf necrosis",
+          "Leaf drop"
+        ],
+        "leaf_area_pct": 45,
+        "lesions": [
+          {
+            "box_2d": [
+              10,
+              550,
+              250,
+              850
+            ],
+            "label": "necrotic lesion"
+          },
+          {
+            "box_2d": [
+              350,
+              650,
+              520,
+              820
+            ],
+            "label": "concentric lesion"
+          },
+          {
+            "box_2d": [
+              550,
+              830,
+              680,
+              940
+            ],
+            "label": "necrotic lesion"
+          },
+          {
+            "box_2d": [
+              380,
+              260,
+              520,
+              380
+            ],
+            "label": "necrotic lesion"
+          },
+          {
+            "box_2d": [
+              700,
+              340,
+              780,
+              420
+            ],
+            "label": "small lesion"
+          }
+        ],
+        "yield_loss_pct": 60,
+        "organic": {
+          "product": "Copper-based fungicide",
+          "active_ingredient": "Copper hydroxide",
+          "registration_note": "Approved for organic use in Nigeria",
+          "price_min": 4500,
+          "price_max": 6000,
+          "unit": "500g pack",
+          "dose_per_15l": "30g",
+          "steps": [
+            "Mix 30g in 15L of water",
+            "Spray early morning or late evening",
+            "Repeat every 7-10 days",
+            "Wear protective clothing",
+            "Dispose of containers safely"
+          ]
+        },
+        "chemical": {
+          "product": "Chlorothalonil",
+          "active_ingredient": "Chlorothalonil",
+          "registration_note": "NAFDAC registered for use on tomatoes in Nigeria",
+          "price_min": 5500,
+          "price_max": 8000,
+          "unit": "1 liter bottle",
+          "dose_per_15l": "25ml",
+          "steps": [
+            "Mix 25ml in 15L of water",
+            "Apply thoroughly to both leaf sides",
+            "Repeat every 7-14 days",
+            "Observe 7-day pre-harvest interval",
+            "Wear mask and gloves",
+            "Do not reuse empty containers"
+          ]
+        },
+        "spray_cost_per_acre_naira": 15000,
+        "messages": {
+          "en": "Your tomato plant has Early Blight. Remove and burn heavily infected leaves, then apply a fungicide like Chlorothalonil or Copper hydroxide to stop the spread.",
+          "pcm": "Your tomato get Early Blight. Remove all di bad leaf dem and burn dem, den use fungicide like Chlorothalonil or Copper hydroxide to stop di disease from spread.",
+          "yo": "Àrùn 'Early Blight' ló kọ lu àwọn tomato rẹ. Yọ àwọn ewé tó ti bàjẹ́ kúrò kí o sì sun wọ́n, lẹ́yìn náà lo oògùn apakòkòrò bíi Chlorothalonil tàbí Copper hydroxide láti dènà rẹ̀.",
+          "ha": "Tumatur dinka na dauke da cutar 'Early Blight'. Cire ganyen da suka lalace sosai ka kona su, sannan ka fesa maganin fungal kamar Chlorothalonil ko Copper hydroxide don dakatar da yaduwar cutar."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-tomato-early-blight-2.jpg",
+      "ms": 3803,
+      "diagnosis": {
+        "healthy": false,
+        "disease": "Late Blight",
+        "pathogen": "Phytophthora infestans",
+        "confidence": 95,
+        "severity": "Critical",
+        "symptoms": [
+          "Dark water-soaked lesions",
+          "Leaf necrosis",
+          "Leaf curling",
+          "Rapid tissue death"
+        ],
+        "leaf_area_pct": 60,
+        "lesions": [
+          {
+            "box_2d": [
+              42,
+              325,
+              663,
+              545
+            ],
+            "label": "necrotic lesion"
+          },
+          {
+            "box_2d": [
+              635,
+              565,
+              785,
+              735
+            ],
+            "label": "necrotic lesion"
+          },
+          {
+            "box_2d": [
+              655,
+              765,
+              835,
+              955
+            ],
+            "label": "necrotic lesion"
+          }
+        ],
+        "yield_loss_pct": 90,
+        "organic": {
+          "product": "Copper-based fungicide",
+          "active_ingredient": "Copper hydroxide",
+          "registration_note": "Organic-certified copper products are widely available and effective for preventative control.",
+          "price_min": 4500,
+          "price_max": 7000,
+          "unit": "500g pack",
+          "dose_per_15l": "30g",
+          "steps": [
+            "Mix 30g in 15L of clean water.",
+            "Spray early morning or late evening.",
+            "Repeat every 7 days during wet weather.",
+            "Wear gloves and mask during application.",
+            "Wait 3 days before harvesting."
+          ]
+        },
+        "chemical": {
+          "product": "Systemic fungicide",
+          "active_ingredient": "Metalaxyl + Mancozeb",
+          "registration_note": "This combination is NAFDAC registered for late blight control in Nigeria.",
+          "price_min": 6000,
+          "price_max": 9500,
+          "unit": "1kg pack",
+          "dose_per_15l": "40g",
+          "steps": [
+            "Dissolve 40g in 15L of water.",
+            "Apply thoroughly to both sides of leaves.",
+            "Spray every 7-10 days.",
+            "Use protective gear (PPE).",
+            "Observe 7-day pre-harvest interval.",
+            "Dispose of empty containers safely away from water."
+          ]
+        },
+        "spray_cost_per_acre_naira": 18000,
+        "messages": {
+          "en": "Your tomato plants have Late Blight, a severe fungal disease that spreads rapidly in wet conditions. Remove and burn infected plants immediately and apply a fungicide to protect the remaining crop.",
+          "pcm": "Your tomato plant get Late Blight, e dey spread quick quick for wet weather. Comot all the sick plants burn dem, then use fungicide spray the remaining ones sharp sharp.",
+          "yo": "Àwọn tomato rẹ ní àrùn Late Blight, àrùn olú tó ń tàn kánkán nígbà òjò. Yọ àwọn ewé tó ti bàjẹ́ kúrò kí o sì sun wọ́n, lẹ́yìn náà lo oògùn apakòkòrò láti dáàbò bo àwọn tó kù.",
+          "ha": "Tumaturka suna dauke da cutar Late Blight, wadda ke saurin yaduwa a lokacin damina. Cire shuke-shuken da suka kamu da cutar ka kona su nan take, sannan ka fesa maganin fungal don kare sauran amfanin gona."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-tomato-late-blight-1.jpg",
+      "ms": 3622,
+      "diagnosis": {
+        "healthy": false,
+        "disease": "Late Blight",
+        "pathogen": "Phytophthora infestans",
+        "confidence": 95,
+        "severity": "Critical",
+        "symptoms": [
+          "Large water-soaked lesions",
+          "Dark brown to black necrotic patches",
+          "Leaf curling and wilting",
+          "Rapid tissue decay"
+        ],
+        "leaf_area_pct": 45,
+        "lesions": [
+          {
+            "box_2d": [
+              280,
+              540,
+              680,
+              850
+            ],
+            "label": "necrotic lesion"
+          }
+        ],
+        "yield_loss_pct": 80,
+        "organic": {
+          "product": "Copper-based fungicide",
+          "active_ingredient": "Copper hydroxide",
+          "registration_note": "Approved for organic use in Nigeria",
+          "price_min": 3500,
+          "price_max": 5000,
+          "unit": "500g pack",
+          "dose_per_15l": "30g",
+          "steps": [
+            "Mix 30g of copper powder in 15L of water",
+            "Spray early morning or late evening",
+            "Repeat every 7 days until symptoms stop",
+            "Wear protective gloves and mask",
+            "Wait 3 days before harvesting"
+          ]
+        },
+        "chemical": {
+          "product": "Metalaxyl + Mancozeb",
+          "active_ingredient": "Metalaxyl + Mancozeb",
+          "registration_note": "Registered by NAFDAC for use in Nigeria",
+          "price_min": 4500,
+          "price_max": 6500,
+          "unit": "1kg pack",
+          "dose_per_15l": "40g",
+          "steps": [
+            "Dissolve 40g of fungicide in 15L of water",
+            "Apply thoroughly to all leaf surfaces",
+            "Spray every 7-10 days depending on weather",
+            "Always wear full protective gear",
+            "Observe 7-day pre-harvest interval",
+            "Dispose of empty containers safely"
+          ]
+        },
+        "spray_cost_per_acre_naira": 15000,
+        "messages": {
+          "en": "Your tomato plant has Late Blight, a very destructive disease. Remove and burn all infected leaves immediately to stop the spread, then apply a fungicide like Metalaxyl + Mancozeb.",
+          "pcm": "Your tomato plant get Late Blight, e dey kill plant quick. Comot all di bad leaf dem burn dem sharp sharp, den spray fungicide like Metalaxyl plus Mancozeb.",
+          "yo": "Àrùn Late Blight ló kọ lu àwọn tomato rẹ, ó lè pa gbogbo oko run. Yọ àwọn ewé tó ti bà jẹ́ kúrò kí o sì sun wọ́n, lẹ́yìn náà lo oògùn apakòkòrò bíi Metalaxyl àti Mancozeb.",
+          "ha": "Tumaturinka na fama da cutar Late Blight, wadda take da saurin lalata amfanin gona. Cire dukkan ganyen da suka kamu da cutar ka kona su nan take, sannan ka fesa maganin fungal kamar Metalaxyl da Mancozeb."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-tomato-late-blight-2.jpg",
+      "ms": 3862,
+      "diagnosis": {
+        "healthy": false,
+        "disease": "Late Blight",
+        "pathogen": "Phytophthora infestans",
+        "confidence": 95,
+        "severity": "Critical",
+        "symptoms": [
+          "Large, dark, water-soaked lesions",
+          "Rapid tissue necrosis",
+          "Fungal growth on leaf undersides"
+        ],
+        "leaf_area_pct": 45,
+        "lesions": [
+          {
+            "box_2d": [
+              120,
+              220,
+              350,
+              450
+            ],
+            "label": "necrotic lesion"
+          },
+          {
+            "box_2d": [
+              500,
+              20,
+              850,
+              450
+            ],
+            "label": "necrotic lesion"
+          },
+          {
+            "box_2d": [
+              550,
+              500,
+              850,
+              850
+            ],
+            "label": "necrotic lesion"
+          }
+        ],
+        "yield_loss_pct": 80,
+        "organic": {
+          "product": "Copper-based fungicide",
+          "active_ingredient": "Copper hydroxide",
+          "registration_note": "Approved for organic use under NAFDAC guidelines",
+          "price_min": 3500,
+          "price_max": 5000,
+          "unit": "500g pack",
+          "dose_per_15l": "30g",
+          "steps": [
+            "Mix 30g in 15L water",
+            "Spray early morning or late evening",
+            "Repeat every 7 days",
+            "Wear protective gear",
+            "Wait 3 days before harvest"
+          ]
+        },
+        "chemical": {
+          "product": "Systemic fungicide",
+          "active_ingredient": "Metalaxyl + Mancozeb",
+          "registration_note": "Registered by NAFDAC for use on vegetables in Nigeria",
+          "price_min": 4500,
+          "price_max": 6500,
+          "unit": "500g pack",
+          "dose_per_15l": "40g",
+          "steps": [
+            "Mix 40g in 15L water",
+            "Apply thoroughly to all leaves",
+            "Repeat every 10 days",
+            "Wear gloves and mask",
+            "Wait 7 days before harvest",
+            "Dispose of empty containers safely"
+          ]
+        },
+        "spray_cost_per_acre_naira": 15000,
+        "messages": {
+          "en": "Your tomato plant has Late Blight, a severe fungal disease. Remove and burn infected plants immediately and apply a fungicide to protect the remaining crop.",
+          "pcm": "Your tomato get Late Blight, e serious fungal disease. Comot and burn all the sick plants quick-quick and spray fungicide to save the ones wey still dey.",
+          "yo": "Àrùn Late Blight ló kọ lu àwọn tòmátì rẹ, ó jẹ́ àrùn olú tó le gan-an. Yọ àwọn ewé tó ti bàjẹ́ kúrò kí o sì sun wọ́n lẹ́sẹ̀kẹsẹ̀, kí o sì lo oògùn olú láti dáàbò bo àwọn tó kù.",
+          "ha": "Tumatur dinka na fama da cutar Late Blight, wata mummunar cutar fungal. Cire kuma ƙone shuke-shuken da suka kamu da cutar nan take, sannan a fesa maganin fungal don kare sauran amfanin gona."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-tomato-healthy-1.jpg",
+      "ms": 3081,
+      "diagnosis": {
+        "healthy": true,
+        "disease": "Healthy",
+        "pathogen": "None",
+        "confidence": 95,
+        "severity": "Low",
+        "symptoms": [],
+        "leaf_area_pct": 0,
+        "lesions": [],
+        "yield_loss_pct": 0,
+        "organic": {
+          "product": "Neem oil",
+          "active_ingredient": "Azadirachtin",
+          "registration_note": "Standard organic preventative measure",
+          "price_min": 2500,
+          "price_max": 4000,
+          "unit": "1 liter",
+          "dose_per_15l": "30 ml",
+          "steps": [
+            "Mix 30ml of neem oil with a little soap in 15L of water.",
+            "Spray early in the morning or late evening.",
+            "Apply every 14 days to maintain plant health."
+          ]
+        },
+        "chemical": {
+          "product": "General fungicide",
+          "active_ingredient": "Mancozeb",
+          "registration_note": "NAFDAC registered for use on tomatoes in Nigeria",
+          "price_min": 3500,
+          "price_max": 5000,
+          "unit": "1 kg pack",
+          "dose_per_15l": "40 g",
+          "steps": [
+            "Wear protective gloves and mask before mixing.",
+            "Dissolve 40g of powder in 15L of water.",
+            "Spray foliage thoroughly during cool hours.",
+            "Observe a 7-day pre-harvest interval before picking.",
+            "Dispose of empty containers safely away from water sources."
+          ]
+        },
+        "spray_cost_per_acre_naira": 15000,
+        "messages": {
+          "en": "Your tomato leaf appears healthy and shows no signs of disease. Continue with good agricultural practices like proper spacing and regular monitoring to keep your crop thriving.",
+          "pcm": "Your tomato leaf dey fine, e no get any sickness. Make you continue to dey monitor your farm well-well and maintain good spacing so your tomato go grow beta.",
+          "yo": "Ewe tomato rẹ dára, kò sì ní àmì àìsàn kankan. Tẹ̀síwájú nínú ṣíṣe àtọ́jú oko rẹ dáadáa kí àwọn ohun ọ̀gbìn rẹ lè dàgbà dáadáa.",
+          "ha": "Ganyen tumatir ɗinka yana da lafiya kuma babu alamun cuta. Ci gaba da kula da gonarka yadda ya kamata don tabbatar da cewa amfanin gonarka ya girma yadda ya kamata."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "plantvillage-tomato-healthy-2.jpg",
+      "ms": 3502,
+      "diagnosis": {
+        "healthy": true,
+        "disease": "Healthy",
+        "pathogen": "None",
+        "confidence": 95,
+        "severity": "Low",
+        "symptoms": [],
+        "leaf_area_pct": 0,
+        "lesions": [],
+        "yield_loss_pct": 0,
+        "organic": {
+          "product": "Neem oil",
+          "active_ingredient": "Azadirachtin",
+          "registration_note": "Organic preventative measure, generally exempt from NAFDAC registration for small-scale use.",
+          "price_min": 2500,
+          "price_max": 4000,
+          "unit": "1 liter",
+          "dose_per_15l": "30 ml",
+          "steps": [
+            "Mix 30ml of neem oil with a mild soap solution in 15L of water.",
+            "Spray early in the morning or late evening to avoid leaf burn.",
+            "Apply every 14 days as a preventative measure against pests.",
+            "Wear gloves and a mask during application.",
+            "Dispose of empty containers safely away from water sources."
+          ]
+        },
+        "chemical": {
+          "product": "Copper-based fungicide",
+          "active_ingredient": "Copper hydroxide",
+          "registration_note": "Registered by NAFDAC for use on vegetable crops in Nigeria.",
+          "price_min": 3500,
+          "price_max": 5500,
+          "unit": "500g pack",
+          "dose_per_15l": "40 g",
+          "steps": [
+            "Dissolve 40g of copper hydroxide in 15L of water.",
+            "Apply thoroughly to both sides of the leaves.",
+            "Always wear protective clothing including boots and gloves.",
+            "Do not harvest for at least 7 days after spraying.",
+            "Rinse equipment thoroughly and store safely."
+          ]
+        },
+        "spray_cost_per_acre_naira": 12000,
+        "messages": {
+          "en": "Your tomato leaf appears healthy with no signs of disease. Continue monitoring your plants regularly and maintain good field hygiene to keep them this way.",
+          "pcm": "Your tomato leaf dey fine, no sign of any sickness. Make you continue to dey check your farm well-well and keep the place clean so that e go continue to dey healthy.",
+          "yo": "Ewe tomato rẹ dára, kò sí àmì àìsàn kankan. Máa bá a lọ láti máa ṣàyẹ̀wò àwọn ohun ọ̀gbìn rẹ déédéé kí o sì pa oko rẹ mọ́ ní mímọ́.",
+          "ha": "Ganyen tumatir ɗinka yana da lafiya, babu alamun wata cuta. Ci gaba da duba gonarka akai-akai kuma ka kiyaye tsaftar gona don su kasance cikin koshin lafiya."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "wikimedia-maize-fall-armyworm-1.jpg",
+      "ms": 5516,
+      "diagnosis": {
+        "healthy": false,
+        "disease": "Fall Armyworm",
+        "pathogen": "Spodoptera frugiperda",
+        "confidence": 95,
+        "severity": "Critical",
+        "symptoms": [
+          "Ragged leaf edges",
+          "Irregular holes in leaves",
+          "Window-paning of leaf tissue",
+          "Severe defoliation"
+        ],
+        "leaf_area_pct": 45,
+        "lesions": [
+          {
+            "box_2d": [
+              145,
+              415,
+              345,
+              525
+            ],
+            "label": "leaf damage"
+          },
+          {
+            "box_2d": [
+              330,
+              425,
+              465,
+              515
+            ],
+            "label": "leaf damage"
+          },
+          {
+            "box_2d": [
+              585,
+              415,
+              795,
+              525
+            ],
+            "label": "leaf damage"
+          },
+          {
+            "box_2d": [
+              595,
+              480,
+              635,
+              505
+            ],
+            "label": "leaf damage"
+          },
+          {
+            "box_2d": [
+              665,
+              470,
+              715,
+              495
+            ],
+            "label": "leaf damage"
+          },
+          {
+            "box_2d": [
+              360,
+              570,
+              415,
+              625
+            ],
+            "label": "leaf damage"
+          },
+          {
+            "box_2d": [
+              445,
+              625,
+              505,
+              670
+            ],
+            "label": "leaf damage"
+          },
+          {
+            "box_2d": [
+              235,
+              465,
+              275,
+              495
+            ],
+            "label": "leaf damage"
+          }
+        ],
+        "yield_loss_pct": 60,
+        "organic": {
+          "product": "Neem oil extract",
+          "active_ingredient": "Azadirachtin",
+          "registration_note": "Organic biopesticide, generally exempt from NAFDAC registration for small-scale use.",
+          "price_min": 3500,
+          "price_max": 5000,
+          "unit": "1 liter bottle",
+          "dose_per_15l": "50 ml",
+          "steps": [
+            "Mix 50ml of neem oil with 15L of water.",
+            "Spray early in the morning or late evening.",
+            "Apply directly into the maize whorl.",
+            "Repeat application every 7 days.",
+            "Wear protective gloves and mask."
+          ]
+        },
+        "chemical": {
+          "product": "Emamectin benzoate",
+          "active_ingredient": "Emamectin benzoate",
+          "registration_note": "NAFDAC registered insecticide for lepidopteran pests in Nigeria.",
+          "price_min": 2500,
+          "price_max": 4000,
+          "unit": "100g sachet",
+          "dose_per_15l": "10 g",
+          "steps": [
+            "Dissolve 10g of powder in 15L of water.",
+            "Spray during cool hours to avoid evaporation.",
+            "Target the whorl where larvae hide.",
+            "Always wear full PPE during application.",
+            "Observe a 14-day pre-harvest interval.",
+            "Triple rinse containers and dispose safely."
+          ]
+        },
+        "spray_cost_per_acre_naira": 12000,
+        "messages": {
+          "en": "Your maize is heavily infested with Fall Armyworm. Apply an insecticide like Emamectin benzoate directly into the whorl immediately to save the remaining crop.",
+          "pcm": "Your maize get Fall Armyworm infestation. Make you use insecticide like Emamectin benzoate spray am inside the middle of the plant sharp sharp to save the remaining one.",
+          "yo": "Àgbàdo rẹ ti ní àrùn Fall Armyworm. Lo oògùn apakòkòrò bí Emamectin benzoate, kí o sì fún sí àárín ewé àgbàdo náà kíákíá láti gba èyí tó kù là.",
+          "ha": "Masararka tana dauke da cutar Fall Armyworm. Yi amfani da maganin feshi irin su Emamectin benzoate ka fesa a tsakiyar ganyen masarar nan take don kare sauran amfanin gona."
+        },
+        "source": "gemini"
+      }
+    },
+    {
+      "image": "own-maize-fall-armyworm-1.jpg",
+      "ms": 5032,
+      "diagnosis": {
+        "healthy": false,
+        "disease": "Fall Armyworm",
+        "pathogen": "Spodoptera frugiperda",
+        "confidence": 98,
+        "severity": "Critical",
+        "symptoms": [
+          "Ragged leaf edges",
+          "Irregular holes in leaves",
+          "Presence of larvae",
+          "Frass (larval excrement) on leaves"
+        ],
+        "leaf_area_pct": 35,
+        "lesions": [
+          {
+            "box_2d": [
+              452,
+              111,
+              562,
+              266
+            ],
+            "label": "larva"
+          },
+          {
+            "box_2d": [
+              153,
+              239,
+              373,
+              514
+            ],
+            "label": "leaf damage"
+          },
+          {
+            "box_2d": [
+              296,
+              665,
+              998,
+              911
+            ],
+            "label": "leaf damage"
+          }
+        ],
+        "yield_loss_pct": 40,
+        "organic": {
+          "product": "Neem oil extract",
+          "active_ingredient": "Azadirachtin",
+          "registration_note": "Organic biopesticide, generally exempt from NAFDAC registration for small-scale use.",
+          "price_min": 3500,
+          "price_max": 5000,
+          "unit": "1 liter bottle",
+          "dose_per_15l": "50 ml",
+          "steps": [
+            "Mix 50ml of neem oil with a little soap in 15L of water.",
+            "Spray early in the morning or late evening.",
+            "Apply directly into the maize whorl where larvae hide.",
+            "Repeat every 7 days until infestation subsides.",
+            "Wear protective gloves and mask during application."
+          ]
+        },
+        "chemical": {
+          "product": "Emamectin benzoate",
+          "active_ingredient": "Emamectin benzoate",
+          "registration_note": "Registered by NAFDAC for use on maize in Nigeria.",
+          "price_min": 2500,
+          "price_max": 4000,
+          "unit": "100g sachet",
+          "dose_per_15l": "10 g",
+          "steps": [
+            "Dissolve 10g of powder in 15L of water.",
+            "Apply in the evening to avoid direct sunlight degradation.",
+            "Target the whorl and young leaves.",
+            "Wear full PPE including boots and gloves.",
+            "Observe a 14-day pre-harvest interval.",
+            "Dispose of empty sachets safely away from water sources."
+          ]
+        },
+        "spray_cost_per_acre_naira": 8000,
+        "messages": {
+          "en": "Your maize is infested with Fall Armyworm, which causes severe damage. Apply Emamectin benzoate or Neem oil directly into the whorl of the plant immediately to save your crop.",
+          "pcm": "Your maize get Fall Armyworm wey dey chop am finish. Use Emamectin benzoate or Neem oil spray am inside the middle of the plant sharp sharp make you fit save your farm.",
+          "yo": "Àgbàdo rẹ ní kòkòrò Fall Armyworm tó ń jẹ ẹ́ jẹ. Fi oògùn Emamectin benzoate tàbí òróró Neem sọ́nà sínú àárín ewé àgbàdo náà kíákíá láti gba oko rẹ là.",
+          "ha": "Masararka tana dauke da kwaro mai cin ganye (Fall Armyworm) wanda ke haifar da barna mai yawa. Fesa maganin Emamectin benzoate ko man Neem kai tsaye cikin tsakiyar shukar nan take don kare amfanin gonarka."
+        },
+        "source": "gemini"
+      }
+    }
+  ]
+}
