@@ -23,7 +23,7 @@ What I asked for, what the agent did, how it was checked and what was fixed is l
 
 How the work was checked:
 
-- 226 automated tests pass (Vitest).
+- 230 automated tests pass (Vitest).
 - I tried real leaf photos on the live site and reported what failed.
 - Accuracy check on 30 labelled photos: 23 correct (77%). Maize 10 of 13, tomato 8 of 9, cassava 5 of 8.
   All 7 wrong answers sounded sure, so the app now caps its confidence at 90% and names look-alike diseases to
@@ -42,12 +42,14 @@ How the work was checked:
   uses a labelled seasonal estimate. Diagnosing a new photo needs internet.
 - **Farmers without smartphones:** the app includes a working mock-up of a USSD menu (`*347*24#`) and fits the plan
   into one 160-character SMS. Real use needs a USSD code and an SMS provider.
+- **Languages:** menus, plans and lessons come in English, Pidgin, Yorùbá, Hausa and Igbo. The Igbo is AI translated.
+  Nupe and Baatonum, also spoken in Kwara, are not included: pesticide advice in them needs a native-speaker translator.
 - **Extension officers:** `/officer` groups saved reports by LGA, so one officer can see where a disease is spreading.
   It needs sign-in before real use.
 - **Hosting:** the app is a static site plus three Edge Functions and a Postgres database. It can start on the Vercel
   and Supabase free plans. Wider use needs paid plans and a limit on requests per person.
-- **Before farmers rely on it:** an agronomist should check the doses, native speakers should check the Yorùbá and
-  Hausa, and accuracy should be tested on local farm photos.
+- **Before farmers rely on it:** an agronomist should check the doses, native speakers should check the Yorùbá,
+  Hausa and Igbo, and accuracy should be tested on local farm photos.
 
 ## Open-source code, APIs and data
 

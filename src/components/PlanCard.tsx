@@ -12,6 +12,7 @@ const TABS: { id: Lang; label: string; htmlLang: string }[] = [
   { id: 'pcm', label: 'Pidgin', htmlLang: 'pcm' },
   { id: 'yo', label: 'Yorùbá', htmlLang: 'yo' },
   { id: 'ha', label: 'Hausa', htmlLang: 'ha' },
+  { id: 'ig', label: 'Igbo', htmlLang: 'ig' },
 ]
 
 export function PlanCard({ r, uiLang }: { r: RunResult; uiLang: Lang }) {
@@ -46,7 +47,7 @@ export function PlanCard({ r, uiLang }: { r: RunResult; uiLang: Lang }) {
   return (
     <section className="glass fade-up p-4 sm:p-5" aria-labelledby="plan-h">
       <h2 id="plan-h" className="mb-3 text-lg font-bold">Your plan</h2>
-      <div role="tablist" aria-label="Plan language" className="mb-3 grid grid-cols-4 gap-1 rounded-xl bg-black/20 p-1 light:bg-emerald/10">
+      <div role="tablist" aria-label="Plan language" className="mb-3 grid grid-cols-5 gap-1 rounded-xl bg-black/20 p-1 light:bg-emerald/10">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -85,7 +86,7 @@ export function PlanCard({ r, uiLang }: { r: RunResult; uiLang: Lang }) {
         </button>
       </div>
       {msg && <p className="mt-2 text-sm text-gold" role="status">{msg}</p>}
-      <p className="mt-2 text-[11px] text-ink-muted">Sample advice. Yorùbá and Hausa text pending native-speaker review.</p>
+      <p className="mt-2 text-[11px] text-ink-muted">Sample advice. Igbo is AI translated. Yorùbá, Hausa and Igbo text pending native-speaker review.</p>
     </section>
   )
 }

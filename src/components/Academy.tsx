@@ -137,6 +137,8 @@ export function Academy({ r, lang }: { r: RunResult; lang: Lang }) {
         </button>
       </div>
 
+      {lang === 'ig' && <p className="mt-1 text-[11px] text-ink-muted" lang="en">Igbo is AI translated, pending native-speaker review.</p>}
+
       <h3 className="mt-4 mb-2 font-bold">{ui('quiz')}</h3>
       <ol className="space-y-3">
         {QUIZ.map((q, qi) => (

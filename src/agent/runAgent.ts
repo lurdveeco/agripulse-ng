@@ -65,7 +65,7 @@ export interface RunInput {
   forceRain: boolean
   /** F3 Offline demo switch: force every fallback */
   offline: boolean
-  lang: 'en' | 'pcm' | 'yo' | 'ha'
+  lang: 'en' | 'pcm' | 'yo' | 'ha' | 'ig'
 }
 
 export interface CureCalc {

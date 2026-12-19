@@ -8,6 +8,7 @@ const VOICE_PREFIX: Record<Lang, string[]> = {
   pcm: ['en-NG', 'pcm', 'en-GB', 'en'],
   yo: ['yo'],
   ha: ['ha'],
+  ig: ['ig'],
 }
 
 function loadVoices(): Promise<SpeechSynthesisVoice[]> {

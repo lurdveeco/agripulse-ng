@@ -1,12 +1,12 @@
 /**
- * The farmer's numbered plan in English, Pidgin, Yorùbá and Hausa. Pure.
+ * The farmer's numbered plan in English, Pidgin, Yorùbá, Hausa and Igbo. Pure.
  * Steps: problem, what to buy, how to mix, WHEN to spray, safety.
- * Yorùbá and Hausa should be checked by a native speaker before judging.
+ * Igbo is AI translated. Yorùbá, Hausa and Igbo should be checked by a native speaker before judging.
  */
 import { formatNaira } from './format'
 import type { Severity } from './validateDiagnosis'
 
-export type PlanLang = 'en' | 'pcm' | 'yo' | 'ha'
+export type PlanLang = 'en' | 'pcm' | 'yo' | 'ha' | 'ig'
 
 export interface PlanCure {
   active: string
@@ -45,6 +45,7 @@ const CROP: Record<PlanLang, Record<string, string>> = {
   pcm: {},
   yo: { Maize: 'àgbàdo', Cassava: 'ẹ̀gẹ́', Yam: 'iṣu', Rice: 'ìrẹsì', Tomato: 'tòmátì', Soybeans: 'sóyà', Sorghum: 'ọkà bàbà', Cowpea: 'ẹ̀wà' },
   ha: { Maize: 'masara', Cassava: 'rogo', Yam: 'doya', Rice: 'shinkafa', Tomato: 'tumatir', Soybeans: 'waken soya', Sorghum: 'dawa', Cowpea: 'wake' },
+  ig: { Maize: 'ọka', Cassava: 'akpụ', Yam: 'ji', Rice: 'osikapa', Cowpea: 'agwa' },
 }
 
 const SEV: Record<PlanLang, Record<Severity, string>> = {
@@ -52,6 +53,7 @@ const SEV: Record<PlanLang, Record<Severity, string>> = {
   pcm: { Low: 'small', Moderate: 'medium', Critical: 'serious' },
   yo: { Low: 'kékeré', Moderate: 'àárín', Critical: 'líle' },
   ha: { Low: 'kaɗan', Moderate: 'matsakaici', Critical: 'mai tsanani' },
+  ig: { Low: 'obere', Moderate: 'nke ọkara', Critical: 'dị oke njọ' },
 }
 
 const DAY: Record<PlanLang, { Today: string; Tomorrow: string }> = {
@@ -59,6 +61,7 @@ const DAY: Record<PlanLang, { Today: string; Tomorrow: string }> = {
   pcm: { Today: 'Today', Tomorrow: 'Tomorrow' },
   yo: { Today: 'Lónìí', Tomorrow: 'Lọ́la' },
   ha: { Today: 'Yau', Tomorrow: 'Gobe' },
+  ig: { Today: 'Taa', Tomorrow: 'Echi' },
 }
 
 /** Translate the leading "Today"/"Tomorrow" of a window label. */
@@ -206,6 +209,36 @@ const TEXT: Record<PlanLang, T> = {
       'Ɗauki sabon hoto idan ka ga tabo, ramuka ko ganye mai rawaya.',
     ],
   },
+  // AI translated; needs a native speaker's check.
+  ig: {
+    problem: (p, crop, sev) => `Nsogbu: ${p.disease} abanyela na ${crop} gị (${sev}).`,
+    problemUnclear: 'Nsogbu: foto a edoghị anya.',
+    buy: (c, o) =>
+      [
+        c ? `Zụta: ${c.packs} × ${c.packUnit} nke ${c.active} (ihe dị ka ${price(c)})` : null,
+        o ? `${c ? 'ma ọ bụ' : 'Zụta:'} ${o.packs} × ${o.packUnit} nke ${o.active} (nke sitere n’okike, ihe dị ka ${price(o)})` : null,
+      ]
+        .filter(Boolean)
+        .join(' ') + '.',
+    buyNothing: 'Azụla ihe ọ bụla ugbu a. See foto akwụkwọ ahụ ọzọ n’ìhè ụbọchị, ma ọ bụ gosi ya onye ndụmọdụ ọrụ ugbo nke LGA gị.',
+    virusFirst: 'Hopụ osisi ndị na-arịa ọrịa, kpọọ ha ọkụ, wee kụọ osisi dị ọcha nke na-eguzogide ọrịa ahụ.',
+    mix: (c, farm) => `Ngwakọta: tinye ${c.dose} na mmiri lita 15 n’otu igwe mgbasa ọgwụ. Ị ga-ejuputa igwe ahụ ugboro ${c.knapsacks} maka ugbo ${farm}.`,
+    mixNone: 'Ngwakọta: agwakọtala ọgwụ ọ bụla ruo mgbe a matara nsogbu ahụ nke ọma.',
+    when: (w) => `Oge: fesaa ọgwụ ${w}.`,
+    whenNow: (end) => `Oge: fesaa ọgwụ ugbu a, tupu ${end}.`,
+    whenNone: 'Oge: enweghị oge dị mma n’ime awa 48 na-abịa. Lelee ọzọ echi.',
+    whenWait: 'Oge: afesala ọgwụ ugbu a.',
+    safety: (phi) => `Nchekwa: yiri uwe aka na ihe mkpuchi ihu, mee ka ụmụaka nọrọ ebe dị anya.${phi ? ` Chere ụbọchị ${phi} tupu i wee ihe ubi.` : ''}`,
+    safetyWait: 'Nchekwa: kpọchie ọgwụ ruo mgbe a matara nsogbu ahụ nke ọma.',
+    phiUnknown: 'Gụọ ihe e dere n’ahụ ọgwụ ka ị mara ụbọchị ole ị ga-eche tupu i wee ihe ubi.',
+    confirmFirst: 'O nwere ike ịbụ ọrịa ọzọ: jụọ onye ndụmọdụ ọrụ ugbo nke LGA gị tupu ị zụọ ọgwụ.',
+    healthy: (crop) => [
+      `Akwụkwọ ${crop} gị dị mma.`,
+      'Ọ dịghị mkpa ịfesa ọgwụ. Azụla ihe ọ bụla.',
+      'Lelee osisi 20 n’ụdị W kwa izu.',
+      'See foto ọhụrụ ma ọ bụrụ na ị hụ ntụpọ, oghere ma ọ bụ akwụkwọ na-acha odo odo.',
+    ],
+  },
 }
 
 /** The numbered plan steps in one language: 5 for a problem, 4 for a healthy leaf. */
@@ -213,7 +246,7 @@ export function buildPlan(p: PlanInput, lang: PlanLang): string[] {
   const t = TEXT[lang]
   if (p.lowConfidence) return [t.problemUnclear, t.buyNothing, t.mixNone, t.whenWait, t.safetyWait]
 
-  const crop = lang === 'yo' || lang === 'ha' ? (CROP[lang][p.crop] ?? p.crop) : p.crop
+  const crop = CROP[lang][p.crop] ?? p.crop
   if (p.healthy) return t.healthy(crop)
 
   const spray = p.chemical ?? p.organic

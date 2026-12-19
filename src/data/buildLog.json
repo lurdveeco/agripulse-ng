@@ -152,5 +152,12 @@
     "what_agent_did": "(1) Photo answers now show at most 90% confidence and name up to 2 look-alike diseases with a simple check, and the plan asks the farmer to confirm with the extension officer before buying. (2) Doubled the accuracy check to 30 photos, including 8 cassava photos. (3) Added 'How this scales' to the README with the measured cost per photo. Problem found: the first version of the new prompt made a healthy maize leaf come back as Maize Streak Virus, because the prompt named that disease as an example. Fix: removed the examples and ran the whole test again.",
     "how_i_checked": "Accuracy check: 23 of 30 correct (maize 10/13, tomato 8/9, cassava 5/8). 226 tests passed. The agent compared the old and new prompts on the same 30 photos (22 and 23 correct).",
     "what_i_fixed_or_decided": "Approved the three improvements. Still open: one sick cassava leaf was called healthy, and the app warns about look-alikes on every disease, not only the doubtful ones."
+  },
+  {
+    "time": "2026-12-19 10:20",
+    "prompt_to_agent": "YES ADD ALL OTHER LANGUAGES",
+    "what_agent_did": "Added Igbo to the menus, the farmer's plan, the lessons and the quiz, labelled as AI translated. Left out Nupe and Baatonum: the agent could not write them reliably, and a wrong word in a dose or harvest-wait instruction could harm someone.",
+    "how_i_checked": "230 tests passed, including checks that the Igbo plan keeps the dose, spray time and harvest-wait numbers. No Igbo speaker has checked the text yet.",
+    "what_i_fixed_or_decided": "Asked for every other language. Nupe and Baatonum wait for a native-speaker translator."
   }
 ]

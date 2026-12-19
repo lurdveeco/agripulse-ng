@@ -114,7 +114,7 @@ export const DEMO_STEPS: DemoStep[] = [
   {
     id: 'yoruba',
     caption: 'The plan in Yorùbá, read aloud',
-    detail: 'Also in English, Pidgin and Hausa. If the phone has no Yorùbá voice, it says so and shows the text.',
+    detail: 'Also in English, Pidgin, Hausa and Igbo. If the phone has no Yorùbá voice, it says so and shows the text.',
     ms: 7000,
     async run(c) {
       c.spot(SECTION('plan-h'))

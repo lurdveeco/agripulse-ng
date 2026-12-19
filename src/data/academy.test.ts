@@ -2,12 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { ACADEMY_UI, QUIZ, SAFE_SPRAY, SCOUT_W, SPOT_EARLY, SPOT_GENERIC } from './academy'
 import { SAMPLES } from './samples'
 
-const LANGS = ['en', 'pcm', 'yo', 'ha'] as const
+const LANGS = ['en', 'pcm', 'yo', 'ha', 'ig'] as const
 
 describe('Farmer Academy content', () => {
   const lessons = [...Object.values(SPOT_EARLY), SPOT_GENERIC, SCOUT_W, SAFE_SPRAY]
 
-  it('every lesson has a title and body in all 4 languages', () => {
+  it('every lesson has a title and body in all 5 languages', () => {
     for (const l of lessons) for (const lang of LANGS) {
       expect(l.title[lang].length).toBeGreaterThan(5)
       expect(l.body[lang].length).toBeGreaterThan(40)

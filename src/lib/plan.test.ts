@@ -16,7 +16,7 @@ const base: PlanInput = {
 }
 
 describe('buildPlan', () => {
-  for (const lang of ['en', 'pcm', 'yo', 'ha'] as const) {
+  for (const lang of ['en', 'pcm', 'yo', 'ha', 'ig'] as const) {
     it(`${lang}: 5 steps with problem, buy, mix, when, safety`, () => {
       const steps = buildPlan(base, lang)
       expect(steps).toHaveLength(5)
@@ -33,6 +33,8 @@ describe('buildPlan', () => {
     expect(buildPlan(base, 'ha')[0]).toContain('masara')
     expect(buildPlan(base, 'yo')[3]).toContain('Lọ́la 07:00')
     expect(buildPlan(base, 'ha')[3]).toContain('Gobe 07:00')
+    expect(buildPlan(base, 'ig')[0]).toContain('ọka')
+    expect(buildPlan(base, 'ig')[3]).toContain('Echi 07:00')
   })
 
   it('says spray now when it is safe now', () => {
@@ -50,7 +52,7 @@ describe('buildPlan', () => {
     expect(steps.join(' ')).not.toContain('emamectin')
   })
 
-  for (const lang of ['en', 'pcm', 'yo', 'ha'] as const) {
+  for (const lang of ['en', 'pcm', 'yo', 'ha', 'ig'] as const) {
     it(`${lang}: healthy leaf has nothing to buy, mix or spray`, () => {
       const text = buildPlan({ ...base, healthy: true }, lang).join(' ')
       expect(text).not.toMatch(/₦|emamectin|20 ml|07:00|undefined/)
@@ -63,10 +65,16 @@ describe('buildPlan', () => {
   }
 
   it('a possible look-alike asks for confirmation before buying, in every language', () => {
-    for (const lang of ['en', 'pcm', 'yo', 'ha'] as const) {
+    for (const lang of ['en', 'pcm', 'yo', 'ha', 'ig'] as const) {
       expect(buildPlan({ ...base, confirm: true }, lang)[0].length).toBeGreaterThan(buildPlan(base, lang)[0].length)
       expect(buildPlan({ ...base, confirm: true }, lang)[0]).toContain('LGA')
     }
+  })
+
+  it('Igbo safety steps keep the numbers and never say to spray when unsure', () => {
+    expect(buildPlan(base, 'ig')[2]).toMatch(/20 ml.*15.*6/)
+    expect(buildPlan(base, 'ig')[4]).toContain('ụbọchị 14')
+    expect(buildPlan({ ...base, lowConfidence: true }, 'ig').join(' ')).not.toMatch(/emamectin|fesaa/i)
   })
 
   it('virus: remove sick plants first', () => {
