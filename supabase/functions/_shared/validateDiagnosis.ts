@@ -181,8 +181,16 @@ export function validateDiagnosis(raw: unknown, source: DiagnosisSource = 'gemin
 
   let organic: Treatment | null = null
   let chemical: Treatment | null = null
-  if (!healthy || raw.organic !== undefined) organic = validateTreatment(raw.organic, 'organic', errors, warnings)
-  if (!healthy || raw.chemical !== undefined) chemical = validateTreatment(raw.chemical, 'chemical', errors, warnings)
+  if (healthy) {
+    // A healthy leaf needs no spray: a thin or empty treatment is dropped, not a reason to fail the whole answer.
+    const soft: string[] = []
+    if (raw.organic !== undefined) organic = validateTreatment(raw.organic, 'organic', soft, warnings)
+    if (raw.chemical !== undefined) chemical = validateTreatment(raw.chemical, 'chemical', soft, warnings)
+    warnings.push(...soft.map((e) => `${e} (dropped, leaf is healthy)`))
+  } else {
+    organic = validateTreatment(raw.organic, 'organic', errors, warnings)
+    chemical = validateTreatment(raw.chemical, 'chemical', errors, warnings)
+  }
 
   const m = isObj(raw.messages) ? raw.messages : {}
   const en = str(m.en)

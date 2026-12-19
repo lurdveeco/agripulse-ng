@@ -116,6 +116,12 @@ describe('validateDiagnosis: clamping', () => {
     expect(r.diagnosis.messages.ha).toBe('Spray tomorrow.')
   })
 
+  it('a healthy leaf with a thin chemical answer is still accepted', () => {
+    const r = validateDiagnosis({ ...good(), healthy: true, disease: 'Healthy', severity: 'Low', chemical: { ...good().chemical, steps: [] } })
+    expect(r.ok).toBe(true)
+    if (r.ok) expect(r.diagnosis.chemical).toBeNull()
+  })
+
   it('a healthy leaf needs no treatment', () => {
     const { organic: _o, chemical: _c, ...rest } = good()
     const r = validateDiagnosis({ ...rest, healthy: true, disease: 'Healthy', severity: 'Low' })
