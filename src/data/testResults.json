@@ -1,9 +1,9 @@
 {
-  "passed": 199,
+  "passed": 200,
   "failed": 0,
-  "total": 199,
+  "total": 200,
   "test_files": 24,
-  "ran_at": "2026-12-18T15:25:28.022Z",
+  "ran_at": "2026-12-19T05:44:43.707Z",
   "tool": "vitest",
   "files": [
     {
@@ -113,7 +113,7 @@
     },
     {
       "file": "validateDiagnosis.test.ts",
-      "passed": 13,
+      "passed": 14,
       "failed": 0
     },
     {

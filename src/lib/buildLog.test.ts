@@ -12,8 +12,9 @@ const entry = {
 }
 
 describe('build log', () => {
-  it('ships empty, with a valid template row', () => {
-    expect(buildLog).toEqual([])
+  it('ships only well-formed entries, with a valid template row', () => {
+    expect(buildLog.length).toBeGreaterThan(0)
+    expect(cleanLog(buildLog)).toEqual(buildLog)
     expect(cleanLog([template])).toHaveLength(1)
   })
 

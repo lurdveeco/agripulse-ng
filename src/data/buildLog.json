@@ -1,1 +1,100 @@
-[]
+[
+  {
+    "time": "2026-12-18 12:23",
+    "prompt_to_agent": "Set up git in this folder, then make a step-by-step build plan from my master prompt. Don't write code until I approve the plan.",
+    "what_agent_did": "Set up git in the AgriPlus NG folder and wrote a 7-phase build plan (about 20 hours), starting with the core logic and tests.",
+    "how_i_checked": "Reviewed the plan the agent produced before approving it.",
+    "what_i_fixed_or_decided": "Approved the plan and told the agent to build one step at a time. Added my F1-F8 follow-up prompts so they were placed into the plan."
+  },
+  {
+    "time": "2026-12-18 12:50",
+    "prompt_to_agent": "Approved. Build step 1 only, run it, and show me it working.",
+    "what_agent_did": "Phase 0: Vite + React + TypeScript + Tailwind scaffold, dark/light theme with emerald glass cards, local fonts, formatNaira helper with tests.",
+    "how_i_checked": "Looked at the agent's screenshots of the app running on localhost: desktop dark, desktop light and mobile 360px with no sideways scroll. 5 tests passed and the build was clean.",
+    "what_i_fixed_or_decided": "Accepted it and chose the core logic and tests (F7) as the next step, because the Agent Brain and demo depend on those numbers."
+  },
+  {
+    "time": "2026-12-18 13:02",
+    "prompt_to_agent": "go F7: write Vitest tests for every function in src/lib, run them, fix failures and write the pass count to testResults.json.",
+    "what_agent_did": "Pure functions for spray window, savings, market, dose, diagnosis validation, label check and SMS, plus timeout and lesion box helpers. 92 tests.",
+    "how_i_checked": "92/92 tests passed, including my own example of +₦190,000 extra market profit for 20 bags.",
+    "what_i_fixed_or_decided": "Reviewed the assumptions the agent flagged: night is before 06:00 or from 19:00, one plot is about 0.115 acre, and the SMS drops Yoruba and Hausa tone marks to fit 160 characters."
+  },
+  {
+    "time": "2026-12-18 13:23",
+    "prompt_to_agent": "go for Phase 2, the offline demo core with F1 (Agent Brain) and F2 (lesion boxes).",
+    "what_agent_did": "Agent Brain with 8 tools, real arguments, observations and timings, rain re-plan and low-confidence branches; 3 drawn sample leaves with lesion boxes; offline switch (press D three times); farmer input, KPI row, diagnosis, cures and spray planner.",
+    "how_i_checked": "Screenshots of the results page, the rain re-plan, an upload with low confidence, lesion boxes at 390px and the tomato sample offline. 109 tests passed.",
+    "what_i_fixed_or_decided": "Night now ends at 07:00 to match Ilorin sunrise (about 06:45 in December). Yoruba and Hausa text is flagged for a native speaker check."
+  },
+  {
+    "time": "2026-12-18 13:39",
+    "prompt_to_agent": "go for Phase 3: market and invoice, label check, the 4-language plan with read aloud, and the Academy.",
+    "what_agent_did": "Plan in English, Pidgin, Yoruba and Hausa with read aloud; market card and order invoice; fake-chemical label guard with 2 sample labels; Farmer Academy with lessons, quiz and badge.",
+    "how_i_checked": "Screenshots: expired label caught at 360px, invoice, market with Yoruba plan, Academy badge, Hausa plan at 390px. Best market for Ilorin West maize was Mile 12 Lagos at +₦281,000 for 20 bags. 138 tests passed.",
+    "what_i_fixed_or_decided": "Chrome on Windows has no Yoruba or Hausa voice, so read aloud shows 'voice not available' for those instead of a wrong-sounding English voice."
+  },
+  {
+    "time": "2026-12-18 13:52",
+    "prompt_to_agent": "go for Phase 4 (Supabase and Gemini).",
+    "what_agent_did": "Database schema with RLS, seed of 12 sample reports, Edge Functions analyze-farm, check-label and mark-visited, Gemini called server-side only with a strict JSON schema.",
+    "how_i_checked": "162 tests passed, with the Edge Function logic tested against a fake Gemini and database. The app kept working in Demo mode with no keys.",
+    "what_i_fixed_or_decided": "Agreed to keep farmer notes in a private table so live updates can't leak them. Asked for every phase to be pushed to GitHub and created the repo lurdveeco/agripulse-ng."
+  },
+  {
+    "time": "2026-12-18 14:22",
+    "prompt_to_agent": "go for Phase 5, the radar map and the /officer view.",
+    "what_agent_did": "SVG map of Kwara's 16 LGAs with pulsing hotspots, live reports, toast and routing receipt, 'Simulate a report from another phone', and the extension officer view with Mark visited.",
+    "how_i_checked": "Screenshots of a new report rippling onto the radar, the officer view, and both at 390px and 360px. 173 tests passed.",
+    "what_i_fixed_or_decided": "LGA shapes are approximate, so the map is labelled 'shapes approximate'."
+  },
+  {
+    "time": "2026-12-18 14:33",
+    "prompt_to_agent": "go for Phase 6: the 60-second Judge Demo, the QR code and the build log page.",
+    "what_agent_did": "Judge Demo (F6): a timed 10-step script that drives the real app with captions and Pause/Skip; phone QR code; /build-log page.",
+    "how_i_checked": "Screenshots of the demo's Agent Brain, rain re-plan, end screen with QR code, lesion boxes at 360px, and the build log page. 184 tests passed.",
+    "what_i_fixed_or_decided": "Lesion boxes drifted below the photo when the text was taller than the image; that was fixed in this phase."
+  },
+  {
+    "time": "2026-12-18 14:43",
+    "prompt_to_agent": "go for Phase 7: polish, feature-phone mode and deploying.",
+    "what_agent_did": "Feature-phone USSD mode (*347*24#) with report, spray weather and market menus; the plan as one SMS of 160 characters or fewer; leaf favicon; deploy settings.",
+    "how_i_checked": "Screenshots of the feature phone with the spray SMS, also at 360px. 192 tests passed.",
+    "what_i_fixed_or_decided": "Decided to add my real Gemini and Supabase keys before deploying, so the judges see the live version."
+  },
+  {
+    "time": "2026-12-18 15:17",
+    "prompt_to_agent": "Connect Supabase and deploy the Edge Functions. Tell me which commands to run for the secrets.",
+    "what_agent_did": "Linked Supabase, applied the schema, stored the Gemini key as a Supabase secret and deployed the functions.",
+    "how_i_checked": "I entered my own keys on my laptop, not in chat. A real tomato photo came back as Early Blight at 95% with lesion boxes, and the report appeared on the officer view without a refresh.",
+    "what_i_fixed_or_decided": "Gemini 2.5 Flash isn't offered to new keys, so the model is gemini-3.1-flash-lite. Created a Supabase token limited to this one project with a short expiry."
+  },
+  {
+    "time": "2026-12-18 16:25",
+    "prompt_to_agent": "Deploy this to Netlify and give me the public link.",
+    "what_agent_did": "Netlify failed because my team had no build credits, so the app was deployed to Vercel at https://agripulse-ng.vercel.app with the public Supabase settings shipped in the code.",
+    "how_i_checked": "The live site shows the 'Live: Gemini + Supabase' status; I used it to test my own leaf photo.",
+    "what_i_fixed_or_decided": "Chose Vercel instead of Netlify. Only the public Supabase key is in the browser; the Gemini key stays in Supabase secrets."
+  },
+  {
+    "time": "2026-12-18 17:05",
+    "prompt_to_agent": "On the live site, my Fall Armyworm maize photo returns 0% / Unable to diagnose. Check it out.",
+    "what_agent_did": "Reproduced it with my photo and found the server stopped waiting for Gemini after 7 seconds, while a real photo takes 9-15 seconds. Raised the limit to 25 s on the server and 30 s in the browser, and redeployed.",
+    "how_i_checked": "I found the bug myself by testing my own leaf photo on the live site. After the fix the same photo returned Fall Armyworm at 98%, Critical, with 3 lesion boxes. 199 tests passed.",
+    "what_i_fixed_or_decided": "Approved deploying the fixed functions to Supabase and signed in to the Supabase CLI myself."
+  },
+  {
+    "time": "2026-12-18 17:49",
+    "prompt_to_agent": "Now it is not letting me upload a picture.",
+    "what_agent_did": "Split the photo button into Take photo and Choose photo, accepted Windows files with no type (.jfif, .heic), showed a clear message for unreadable images, and made the photo box clickable.",
+    "how_i_checked": "Tried uploading again on the live site after the change.",
+    "what_i_fixed_or_decided": "Reported the problem from my own testing."
+  },
+  {
+    "time": "2026-12-19 06:26",
+    "prompt_to_agent": "It is not diagnosing other leaves.",
+    "what_agent_did": "Found that healthy-leaf answers with a short 'no spray needed' treatment were rejected and shown as 'Unable to diagnose', and changed the check to accept them, with a new test.",
+    "how_i_checked": "Tested other leaf photos on the live site and it worked. 200 tests passed.",
+    "what_i_fixed_or_decided": "Asked for the fix to be pushed, the live link added to the README, and the repo tagged final."
+  }
+]
